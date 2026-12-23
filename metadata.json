@@ -1,0 +1,6 @@
+{
+  "name": "Presensi Nawasena",
+  "description": "Aplikasi web Presensi Karyawan Nawasena berbasis mobile dengan validasi lokasi GPS, kamera selfie langsung, cuti, jadwal kerja, dan panel koreksi admin.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
