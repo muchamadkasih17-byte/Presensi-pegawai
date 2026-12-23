@@ -3027,17 +3027,46 @@
                 );
               }
 
-              // Validasi tambahan opsional ke endpoint cekLokasi server
+              // Validasi ke endpoint cekLokasi server (Apps Script membutuhkan field latitude & longitude)
               try {
-                await apiPost({
+                const cekRes = await apiPost({
                   action: 'cekLokasi',
                   nama: state.user ? state.user.nama : '',
+                  latitude: lat,
+                  longitude: lng,
                   lat,
                   lng,
+                  accuracy: Math.round(accuracy || 0),
                   jarak: distRound
                 });
+                const serverJarak = cekRes && cekRes.jarak !== undefined ? Math.round(Number(cekRes.jarak)) : distRound;
+                const serverRadius = cekRes && cekRes.radius !== undefined ? Number(cekRes.radius) : state.config.radius;
+                if (!isNaN(serverJarak) && !isNaN(serverRadius)) {
+                  const serverInside = serverJarak <= serverRadius;
+                  state.gps.distance = serverJarak;
+                  state.gps.inside = serverInside;
+                  state.config.radius = serverRadius;
+                  bar.className = 'distance-bar tabular ' + (serverInside ? 'inside' : 'outside');
+                  $('distance-text').textContent =
+                    'Jarak kamu: ' + serverJarak + 'm dari Yayasan' +
+                    (accuracy ? ' (±' + Math.round(accuracy) + 'm)' : '');
+                  $('radius-text').textContent =
+                    serverInside ? 'Di dalam area (≤ ' + serverRadius + 'm)' : 'Di luar area (> ' + serverRadius + 'm)';
+                  if (!serverInside) {
+                    state.lastPhotoDataUrl = '';
+                    stopCamera();
+                    showAlert(
+                      'presensi-feedback',
+                      'error',
+                      cekRes.message || ('Lokasi tidak sesuai (' + serverJarak + 'm dari Yayasan). Tidak bisa lanjut ke tahap foto.')
+                    );
+                  } else {
+                    showAlert('presensi-feedback', '', '');
+                  }
+                  syncPresensiFlowUI();
+                }
               } catch (_) {
-                // Jangan blokir indikator Haversine lokal jika action cekLokasi tidak mengembalikan format wajib
+                // Tetap gunakan hasil Haversine lokal jika koneksi cekLokasi sedang lambat
               }
             },
             (err) => {
@@ -3229,10 +3258,14 @@
               tanggal: todayYMD(),
               shift: myShift.shift || '',
               jamPulangShift: myShift.end || '',
+              latitude: state.gps.lat,
+              longitude: state.gps.lng,
               lat: state.gps.lat,
               lng: state.gps.lng,
+              accuracy: Math.round(state.gps.accuracy || 0),
               jarak: distRound,
               alasanPulangCepat: alasanPulang,
+              alasan: alasanPulang,
               keterangan: alasanPulang,
               foto: photoDataUrl,
               fotoBase64: photoDataUrl
