@@ -8,35 +8,42 @@
     <meta property="og:title" content="Presensi Nawasena" />
     <meta property="og:description" content="Dashboard Presensi • Kerja Lapangan • Sinyal Jelek Bisa Dikoreksi Admin" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#5E217A" />
+    <meta name="theme-color" content="#5B1478" />
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --purple: #5E217A;
-        --purple-dark: #3C1150;
-        --purple-soft: #F3ECF7;
-        --purple-border: #D9C4E4;
-        --green: #8CC63F;
-        --green-dark: #4B7815;
-        --green-ink: #162605;
-        --green-soft: #F1F8E6;
-        --green-border: #CBE0AC;
-        --danger: #B91C1C;
+        --purple: #5B1478;
+        --purple-accent: #7C229E;
+        --purple-dark: #3E0B54;
+        --purple-soft: #F3E8FF;
+        --purple-border: #C084FC;
+        --green: #8DC61E;
+        --green-dark: #598A0D;
+        --green-ink: #1A3103;
+        --green-soft: #ECFCCB;
+        --green-border: #84CC16;
+        --blue-soft: #E0F2FE;
+        --blue-border: #38BDF8;
+        --blue-ink: #0C4A6E;
+        --danger: #DC2626;
         --danger-dark: #991B1B;
-        --danger-soft: #FEF2F2;
-        --danger-border: #FECACA;
+        --danger-soft: #FEE2E2;
+        --danger-border: #F87171;
         --warning: #92400E;
         --warning-soft: #FFFBEB;
         --warning-border: #FDE68A;
-        --bg: #F4F6F2;
+        --bg: #F6F8F3;
         --surface: #FFFFFF;
-        --surface-muted: #F8FAF6;
+        --surface-muted: #F8FAF5;
         --text: #1B2118;
-        --text-muted: #556150;
-        --border: #DCE3D6;
+        --text-muted: #515E4C;
+        --border: #D9E1D2;
         --radius: 16px;
         --radius-sm: 12px;
         --shadow: 0 2px 10px rgba(27, 33, 24, 0.05);
@@ -94,12 +101,25 @@
       .kop-bar-1 {
         background: var(--purple);
         color: #FFFFFF;
-        text-align: center;
-        padding: 10px 14px 9px;
-        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px 14px;
+        font-size: 14.5px;
         font-weight: 800;
         letter-spacing: 0.02em;
-        line-height: 1.25;
+        line-height: 1.2;
+      }
+      .kop-logo {
+        height: 30px;
+        width: auto;
+        background: #FFFFFF;
+        padding: 2px 6px;
+        border-radius: 7px;
+        display: block;
+        flex-shrink: 0;
+        object-fit: contain;
       }
       .kop-bar-2 {
         background: var(--green);
@@ -114,7 +134,12 @@
       @media (min-width: 640px) {
         .kop-bar-1 {
           font-size: 18px;
-          padding: 12px 20px 10px;
+          padding: 10px 20px;
+          gap: 12px;
+        }
+        .kop-logo {
+          height: 36px;
+          padding: 3px 8px;
         }
         .kop-bar-2 {
           font-size: 13.5px;
@@ -389,24 +414,62 @@
         border: 1px solid var(--border);
         border-radius: 20px;
         padding: 24px 20px;
-        box-shadow: 0 8px 28px rgba(94, 33, 122, 0.08);
+        box-shadow: 0 8px 28px rgba(91, 20, 120, 0.10);
       }
       @media (min-width: 640px) {
         .login-card {
           padding: 32px 28px;
         }
       }
+      .login-brand {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 14px;
+      }
+      .login-logo-img {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
       .login-heading {
         margin: 0 0 6px;
         font-size: 24px;
         font-weight: 800;
         color: var(--purple);
+        text-align: center;
         text-wrap: balance;
       }
       .login-desc {
-        margin: 0 0 22px;
-        font-size: 15px;
+        margin: 0 0 20px;
+        font-size: 14.5px;
         color: var(--text-muted);
+        text-align: center;
+      }
+      .pw-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .pw-wrap .input {
+        padding-right: 98px;
+      }
+      .pw-toggle {
+        position: absolute;
+        right: 6px;
+        min-height: 38px;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-muted);
+        color: var(--purple);
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pw-toggle:hover {
+        background: var(--purple-soft);
       }
       .login-meta {
         margin-top: 18px;
@@ -415,6 +478,39 @@
         font-size: 13px;
         color: var(--text-muted);
         text-align: center;
+      }
+      .guide-steps {
+        margin: 10px 0 0;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+      .guide-steps code {
+        background: var(--purple-soft);
+        color: var(--purple-dark);
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .code-gs-box {
+        width: 100%;
+        min-height: 300px;
+        padding: 14px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--purple-border);
+        background: #1E1626;
+        color: #F4F1F8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+        font-size: 12.5px;
+        line-height: 1.5;
+        white-space: pre;
+        overflow: auto;
+        resize: vertical;
+        -webkit-overflow-scrolling: touch;
       }
 
       /* GREETING HEADER */
@@ -768,14 +864,19 @@
         border: 1px solid var(--danger-border);
       }
       .status-libur {
-        background: #EEF1EC;
-        color: #4A5545;
-        border: 1px solid #D5DBD1;
+        background: var(--danger-soft);
+        color: var(--danger-dark);
+        border: 1px solid var(--danger-border);
       }
       .status-mod {
         background: var(--purple-soft);
-        color: var(--purple);
+        color: var(--purple-dark);
         border: 1px solid var(--purple-border);
+      }
+      .status-pm {
+        background: var(--blue-soft);
+        color: var(--blue-ink);
+        border: 1px solid var(--blue-border);
       }
 
       .action-pair {
@@ -803,15 +904,25 @@
         gap: 8px;
         margin-bottom: 14px;
       }
-      @media (min-width: 520px) {
+      @media (min-width: 560px) {
         .admin-tabs {
           grid-template-columns: repeat(4, 1fr);
         }
       }
-      @media (min-width: 960px) {
-        .admin-tabs {
-          grid-template-columns: repeat(7, 1fr);
-        }
+      .admin-lock-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--purple-soft);
+        border: 1px solid var(--purple-border);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--purple-dark);
       }
       .admin-tab {
         min-height: 48px;
@@ -1014,25 +1125,47 @@
         cursor: default;
         pointer-events: none;
       }
-      .cal-cell.has-hadir {
+      .cal-cell.has-hadir,
+      .cal-cell.shift-aktif {
         background: var(--green-soft);
         border-color: var(--green-border);
+      }
+      .cal-cell.shift-aktif .cal-tag {
+        color: var(--green-ink);
       }
       .cal-cell.has-telat {
         background: var(--danger-soft);
         border-color: var(--danger-border);
       }
+      .cal-cell.telat-mark {
+        box-shadow: inset 0 -3px 0 var(--danger);
+      }
       .cal-cell.has-cuti {
         background: var(--warning-soft);
         border-color: var(--warning-border);
       }
-      .cal-cell.has-mod {
+      .cal-cell.has-mod,
+      .cal-cell.shift-mod {
         background: var(--purple-soft);
         border-color: var(--purple-border);
       }
-      .cal-cell.has-libur {
-        background: #F1F3EF;
-        border-color: #E0E4DD;
+      .cal-cell.shift-mod .cal-tag {
+        color: var(--purple-dark);
+      }
+      .cal-cell.shift-pm {
+        background: var(--blue-soft);
+        border-color: var(--blue-border);
+      }
+      .cal-cell.shift-pm .cal-tag {
+        color: var(--blue-ink);
+      }
+      .cal-cell.has-libur,
+      .cal-cell.shift-libur {
+        background: var(--danger-soft);
+        border-color: var(--danger-border);
+      }
+      .cal-cell.shift-libur .cal-tag {
+        color: var(--danger-dark);
       }
       .cal-cell.today {
         border: 2px solid var(--purple);
@@ -1040,6 +1173,49 @@
       .cal-cell.selected {
         box-shadow: 0 0 0 2.5px var(--green-dark);
         border-color: var(--green-dark);
+      }
+      .cal-cell.is-multi-selected {
+        box-shadow: 0 0 0 2.5px var(--purple);
+        border-color: var(--purple-dark);
+        position: relative;
+      }
+      .cal-check {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: var(--purple);
+        color: #FFFFFF;
+        font-size: 10px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+      .cal-quick-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .cal-quick-btn {
+        min-height: 38px;
+        padding: 4px 12px;
+        border-radius: 8px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .cal-quick-btn:hover {
+        border-color: var(--purple);
+        background: var(--purple-soft);
+        color: var(--purple-dark);
       }
       .cal-day-num {
         font-size: 13px;
@@ -1180,31 +1356,37 @@
         color: #FFFFFF;
       }
       .shift-pick-btn.selected small {
-        color: #EDE3F3;
+        color: #F3E8FF;
       }
       .shift-pick-btn.selected-libur {
-        background: #4B5563;
-        border-color: #374151;
+        background: var(--danger);
+        border-color: var(--danger-dark);
         color: #FFFFFF;
       }
       .shift-pick-btn.selected-libur small {
-        color: #E5E7EB;
+        color: #FEE2E2;
+      }
+      .shift-pick-btn.selected-pm {
+        background: #0284C7;
+        border-color: #0369A1;
+        color: #FFFFFF;
+      }
+      .shift-pick-btn.selected-pm small {
+        color: #E0F2FE;
       }
       .shift-pick-btn.selected-green {
         background: var(--green-dark);
-        border-color: #31500B;
+        border-color: var(--green-ink);
         color: #FFFFFF;
       }
       .shift-pick-btn.selected-green small {
-        color: #E8F4D6;
+        color: #ECFCCB;
       }
       .dirty-bar {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
+        flex-direction: column;
         gap: 10px;
-        flex-wrap: wrap;
-        padding: 12px 14px;
+        padding: 14px;
         border-radius: var(--radius-sm);
         background: var(--purple-soft);
         border: 1.5px solid var(--purple-border);
@@ -1212,6 +1394,60 @@
         font-size: 14px;
         font-weight: 700;
         color: var(--purple-dark);
+      }
+      .draft-summary-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .draft-summary-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .draft-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 9px;
+        background: var(--surface);
+        border: 1px solid var(--purple-border);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--purple-dark);
+      }
+      .draft-chip-btn {
+        border: none;
+        background: transparent;
+        color: var(--danger-dark);
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        padding: 0 2px;
+        line-height: 1;
+      }
+      .draft-chip-link {
+        border: none;
+        background: transparent;
+        color: var(--purple-dark);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: underline;
+      }
+      .dirty-bar-empty {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        border: 1.5px dashed var(--border);
+        background: var(--surface-muted);
+        font-size: 13.5px;
+        color: var(--text-muted);
+        text-align: center;
       }
 
       /* ADMIN JADWAL: CARD ON MOBILE, WIDE TABLE ON LAPTOP */
@@ -1378,78 +1614,58 @@
   <body>
     <!-- KOP ATAS DI SEMUA HALAMAN -->
     <header class="kop" role="banner">
-      <div class="kop-bar-1">🌿 NAWASENA • PRESENSI KARYAWAN</div>
+      <div class="kop-bar-1">
+        <img
+          src="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg"
+          alt="Logo Nawasena Arsa Indonesia"
+          class="kop-logo"
+        />
+        <span>NAWASENA • PRESENSI KARYAWAN</span>
+      </div>
       <div class="kop-bar-2">Dashboard Presensi • Kerja Lapangan • Sinyal Jelek Bisa Dikoreksi Admin</div>
     </header>
 
     <!-- HALAMAN LOGIN (1 LAYAR) -->
     <main id="login-view" class="login-wrap">
       <div class="login-card">
+        <div class="login-brand">
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg"
+            alt="Logo Nawasena Arsa Indonesia"
+            class="login-logo-img"
+          />
+        </div>
         <h1 class="login-heading">Masuk Presensi</h1>
-        <p class="login-desc">Pilih nama pegawai untuk mulai presensi harian, pengajuan cuti, dan melihat jadwal shift.</p>
+        <p class="login-desc">Pilih nama pegawai dan masukkan password untuk mulai presensi harian.</p>
 
         <div id="login-error" class="alert alert-error hidden" role="alert"></div>
 
-        <div class="field">
-          <label class="field-label" for="login-nama">Nama Pegawai</label>
-          <select id="login-nama" class="select" aria-label="Pilih nama pegawai"></select>
-        </div>
+        <form id="form-login" novalidate>
+          <div class="field">
+            <label class="field-label" for="login-nama">Nama Pegawai</label>
+            <select id="login-nama" class="select" aria-label="Pilih nama pegawai"></select>
+          </div>
 
-        <button id="btn-login" type="button" class="btn btn-green">MASUK APLIKASI</button>
-
-        <button id="btn-toggle-login-emp" type="button" class="btn btn-outline-purple" style="margin-top:10px">
-          + Tambah / Edit Nama Pegawai
-        </button>
-
-        <div id="login-emp-drawer" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-          <div id="login-emp-feedback" class="alert hidden" role="alert"></div>
-
-          <form id="form-login-add-emp" style="margin-bottom:14px" novalidate>
-            <div style="font-size:15px;font-weight:800;color:var(--purple);margin-bottom:8px">Tambah Pegawai Baru</div>
-            <div class="field">
-              <label class="field-label" for="login-add-nama">Nama Pegawai Baru</label>
-              <input id="login-add-nama" type="text" class="input" placeholder="Contoh: Budi Santoso" />
+          <div class="field">
+            <label class="field-label" for="login-password">Password</label>
+            <div class="pw-wrap">
+              <input
+                id="login-password"
+                type="password"
+                class="input"
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+              />
+              <button type="button" class="pw-toggle" data-toggle-pw="login-password">Lihat</button>
             </div>
-            <div class="form-grid-2">
-              <div class="field">
-                <label class="field-label" for="login-add-bagian">Bagian</label>
-                <select id="login-add-bagian" class="select">
-                  <option value="Konselor">Konselor</option>
-                  <option value="Bag Umum">Bag Umum</option>
-                  <option value="Admin">Admin</option>
-                  <option value="Program Manager">Program Manager</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-              </div>
-              <div class="field">
-                <label class="field-label" for="login-add-role">Role</label>
-                <select id="login-add-role" class="select">
-                  <option value="Staff">Staff</option>
-                  <option value="Admin">Admin</option>
-                </select>
-              </div>
-            </div>
-            <button id="btn-login-add-emp" type="submit" class="btn btn-green">Simpan Pegawai Baru</button>
-          </form>
+            <p class="helper-text">Password awal: <strong>123456</strong>. Dapat diubah setelah masuk.</p>
+          </div>
 
-          <hr class="divider" />
-
-          <form id="form-login-edit-emp" novalidate>
-            <div style="font-size:15px;font-weight:800;color:var(--purple);margin-bottom:8px">Edit Nama Pegawai</div>
-            <div class="field">
-              <label class="field-label" for="login-edit-pilih">Pilih Pegawai</label>
-              <select id="login-edit-pilih" class="select"></select>
-            </div>
-            <div class="field">
-              <label class="field-label" for="login-edit-nama">Nama Baru</label>
-              <input id="login-edit-nama" type="text" class="input" placeholder="Ketik nama baru" />
-            </div>
-            <button id="btn-login-edit-emp" type="submit" class="btn btn-purple">Simpan Perubahan Nama</button>
-          </form>
-        </div>
+          <button id="btn-login" type="submit" class="btn btn-green">MASUK APLIKASI</button>
+        </form>
 
         <div class="login-meta tabular" id="login-location-info">
-          Titik Yayasan: -7.8197548, 112.7242632 · Radius 75m
+          Titik Yayasan: -7.8197548, 112.7242632 · Radius 50m
         </div>
       </div>
     </main>
@@ -1464,8 +1680,8 @@
             <p class="greeting-meta" id="greet-role-date">Staff · Memuat tanggal...</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-            <button id="btn-greet-kelola" type="button" class="btn btn-outline-purple btn-sm-inline hidden">Kelola Pegawai</button>
-            <button id="btn-logout" type="button" class="btn btn-outline btn-sm-inline">Ganti Nama</button>
+            <button id="btn-toggle-my-pw" type="button" class="btn btn-outline-purple btn-sm-inline">Ubah Password</button>
+            <button id="btn-logout" type="button" class="btn btn-outline btn-sm-inline">Keluar</button>
           </div>
         </div>
         <div class="info-strip">
@@ -1482,6 +1698,44 @@
             <div class="info-item-val tabular" id="info-jam-pulang">-</div>
           </div>
         </div>
+      </section>
+
+      <!-- PANEL UBAH PASSWORD PRIBADI (UNTUK SEMUA PEGAWAI) -->
+      <section id="panel-ubah-password" class="card hidden" aria-label="Pengaturan password akun saya">
+        <div class="section-head">
+          <div>
+            <h2 class="card-title">Ubah Password Saya</h2>
+            <p class="card-subtitle" style="margin-bottom:0">Perbarui password masuk untuk akun Anda sendiri.</p>
+          </div>
+          <button id="btn-close-my-pw" type="button" class="btn btn-outline btn-sm-inline">Tutup</button>
+        </div>
+        <div id="my-pw-feedback" class="alert hidden" role="alert"></div>
+        <form id="form-my-pw" novalidate>
+          <div class="form-grid-3">
+            <div class="field">
+              <label class="field-label" for="my-pw-old">Password Lama</label>
+              <div class="pw-wrap">
+                <input id="my-pw-old" type="password" class="input" autocomplete="current-password" placeholder="Default: 123456" />
+                <button type="button" class="pw-toggle" data-toggle-pw="my-pw-old">Lihat</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="my-pw-new">Password Baru</label>
+              <div class="pw-wrap">
+                <input id="my-pw-new" type="password" class="input" autocomplete="new-password" placeholder="Minimal 4 karakter" />
+                <button type="button" class="pw-toggle" data-toggle-pw="my-pw-new">Lihat</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="my-pw-confirm">Ulangi Password Baru</label>
+              <div class="pw-wrap">
+                <input id="my-pw-confirm" type="password" class="input" autocomplete="new-password" placeholder="Ketik ulang" />
+                <button type="button" class="pw-toggle" data-toggle-pw="my-pw-confirm">Lihat</button>
+              </div>
+            </div>
+          </div>
+          <button id="btn-save-my-pw" type="submit" class="btn btn-green">Simpan Password Baru</button>
+        </form>
       </section>
 
       <!-- GLOBAL BANNER -->
@@ -1532,7 +1786,7 @@
 
             <div id="distance-bar" class="distance-bar tabular">
               <span id="distance-text">Lokasi belum dicek.</span>
-              <span id="radius-text">Batas radius: 75m</span>
+              <span id="radius-text">Batas radius: 50m</span>
             </div>
 
             <div class="field">
@@ -1684,24 +1938,55 @@
         </div>
       </section>
 
-      <!-- MENU 4: ADMIN (Hanya Admin 1 & Admin 2) -->
-      <section id="tab-admin" class="tab-panel hidden" aria-label="Menu Admin">
-        <div class="admin-tabs" role="tablist" aria-label="Bagian admin">
-          <button type="button" class="admin-tab active" data-admin-tab="jadwal">Atur Jadwal</button>
-          <button type="button" class="admin-tab" data-admin-tab="mod">Tunjuk MOD</button>
-          <button type="button" class="admin-tab" data-admin-tab="cuti">Approve Cuti</button>
-          <button type="button" class="admin-tab" data-admin-tab="edit">Edit Presensi</button>
-          <button type="button" class="admin-tab" data-admin-tab="rekap">Rekap Hari Ini</button>
-          <button type="button" class="admin-tab" data-admin-tab="pegawai">Kelola Pegawai</button>
-          <button type="button" class="admin-tab" data-admin-tab="kalender">Kalender</button>
+      <!-- MENU 4: PENGATURAN (Khusus Admin, Dilindungi Password Admin) -->
+      <section id="tab-admin" class="tab-panel hidden" aria-label="Pengaturan khusus Admin">
+        <!-- GERBANG PASSWORD ADMIN -->
+        <div id="admin-lock-gate" class="card" style="max-width:460px;margin:0 auto">
+          <h2 class="card-title" style="text-align:center">Pengaturan Khusus Admin</h2>
+          <p class="card-subtitle" style="text-align:center">Masukkan password Admin untuk membuka pengaturan jadwal, pegawai, cuti, rekap, dan koreksi presensi.</p>
+          <div id="admin-gate-error" class="alert alert-error hidden" role="alert"></div>
+          <form id="form-admin-gate" novalidate>
+            <div class="field">
+              <label class="field-label" for="admin-gate-password">Password Admin</label>
+              <div class="pw-wrap">
+                <input
+                  id="admin-gate-password"
+                  type="password"
+                  class="input"
+                  autocomplete="current-password"
+                  placeholder="Masukkan password admin"
+                />
+                <button type="button" class="pw-toggle" data-toggle-pw="admin-gate-password">Lihat</button>
+              </div>
+              <p class="helper-text">Password awal Admin: <strong>123456</strong>. Dapat diubah di tab Pengaturan setelah masuk.</p>
+            </div>
+            <button id="btn-admin-unlock" type="submit" class="btn btn-purple">Masuk Pengaturan Admin</button>
+          </form>
         </div>
+
+        <!-- KONTEN UTAMA ADMIN -->
+        <div id="admin-main-content" class="hidden">
+          <div class="admin-lock-bar">
+            <span>Panel Admin terbuka</span>
+            <button id="btn-admin-lock" type="button" class="btn btn-outline btn-sm-inline">Kunci Admin</button>
+          </div>
+          <div class="admin-tabs" role="tablist" aria-label="Bagian admin">
+            <button type="button" class="admin-tab active" data-admin-tab="jadwal">Atur Jadwal</button>
+            <button type="button" class="admin-tab" data-admin-tab="mod">Tunjuk MOD</button>
+            <button type="button" class="admin-tab" data-admin-tab="cuti">Approve Cuti</button>
+            <button type="button" class="admin-tab" data-admin-tab="edit">Edit Presensi</button>
+            <button type="button" class="admin-tab" data-admin-tab="rekap">Rekap Hari Ini</button>
+            <button type="button" class="admin-tab" data-admin-tab="pegawai">Kelola Pegawai</button>
+            <button type="button" class="admin-tab" data-admin-tab="kalender">Kalender</button>
+            <button type="button" class="admin-tab" data-admin-tab="pengaturan">Pengaturan</button>
+          </div>
 
         <!-- A. ATUR JADWAL PER PEGAWAI -->
         <div id="admin-panel-jadwal" class="admin-subpanel card">
           <div class="section-head">
             <div>
-              <h2 class="card-title">A. Atur Jadwal Per Pegawai</h2>
-              <p class="card-subtitle" id="admin-jadwal-subtitle" style="margin-bottom:0">Pilih nama pegawai untuk mengatur shift lewat kalender, atau beralih ke mode semua pegawai per tanggal.</p>
+              <h2 class="card-title">A. Atur Jadwal &amp; Pilih Tugas</h2>
+              <p class="card-subtitle" id="admin-jadwal-subtitle" style="margin-bottom:0">Pilih pegawai, tanggal, dan bagian/shift terlebih dahulu sebagai draft, lalu tekan <strong>Simpan Final</strong> untuk mengirim semuanya sekaligus ke Drive/Sheet.</p>
             </div>
             <button id="btn-jadwal-goto-pegawai" type="button" class="btn btn-outline-purple btn-sm-inline">+ Edit / Tambah Pegawai</button>
           </div>
@@ -1758,7 +2043,7 @@
                 </div>
               </div>
 
-              <button id="btn-simpan-jadwal" type="button" class="btn btn-green">💾 Simpan Semua Jadwal Tanggal Ini</button>
+              <button id="btn-simpan-jadwal" type="button" class="btn btn-green">💾 Simpan Final Jadwal Tanggal Ini</button>
             </div>
           </div>
         </div>
@@ -1955,6 +2240,14 @@
                 <label class="field-label" for="add-emp-hp">No HP (Opsional)</label>
                 <input id="add-emp-hp" type="tel" class="input tabular" placeholder="08xxxxxxxxxx" />
               </div>
+              <div class="field" style="grid-column: 1 / -1">
+                <label class="field-label" for="add-emp-password">Password Awal Pegawai</label>
+                <div class="pw-wrap">
+                  <input id="add-emp-password" type="password" class="input" autocomplete="new-password" placeholder="Kosongkan untuk pakai default 123456" />
+                  <button type="button" class="pw-toggle" data-toggle-pw="add-emp-password">Lihat</button>
+                </div>
+                <p class="helper-text">Jika dikosongkan, password awal otomatis diset ke <strong>123456</strong>.</p>
+              </div>
             </div>
             <button id="btn-tambah-pegawai" type="submit" class="btn btn-green">Tambah Pegawai</button>
           </form>
@@ -1982,12 +2275,494 @@
 
           <div id="admin-kalender-container"></div>
         </div>
+
+        <!-- H. PENGATURAN PASSWORD & PANDUAN UPDATE -->
+        <div id="admin-panel-pengaturan" class="admin-subpanel card hidden">
+          <h2 class="card-title">H. Pengaturan Password &amp; Panduan Update</h2>
+          <p class="card-subtitle">Kelola password masuk Panel Admin, password login pribadi Anda, serta langkah memperbarui aplikasi.</p>
+
+          <div id="admin-pw-feedback" class="alert hidden" role="alert"></div>
+
+          <form id="form-admin-pw" style="margin-bottom:18px" novalidate>
+            <h3 class="card-title" style="font-size:15.5px;margin-bottom:10px">Ubah Password Panel Admin</h3>
+            <div class="form-grid-3">
+              <div class="field">
+                <label class="field-label" for="admin-pw-old">Password Admin Lama</label>
+                <div class="pw-wrap">
+                  <input id="admin-pw-old" type="password" class="input" autocomplete="current-password" placeholder="Default: 123456" />
+                  <button type="button" class="pw-toggle" data-toggle-pw="admin-pw-old">Lihat</button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="admin-pw-new">Password Admin Baru</label>
+                <div class="pw-wrap">
+                  <input id="admin-pw-new" type="password" class="input" autocomplete="new-password" placeholder="Minimal 4 karakter" />
+                  <button type="button" class="pw-toggle" data-toggle-pw="admin-pw-new">Lihat</button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="admin-pw-confirm">Ulangi Password Baru</label>
+                <div class="pw-wrap">
+                  <input id="admin-pw-confirm" type="password" class="input" autocomplete="new-password" placeholder="Ketik ulang" />
+                  <button type="button" class="pw-toggle" data-toggle-pw="admin-pw-confirm">Lihat</button>
+                </div>
+              </div>
+            </div>
+            <button id="btn-save-admin-pw" type="submit" class="btn btn-purple">Simpan Password Panel Admin</button>
+          </form>
+
+          <hr class="divider" />
+
+          <div style="margin-bottom:18px">
+            <h3 class="card-title" style="font-size:15.5px;margin-bottom:6px">Reset Password Pegawai &amp; Akun Saya</h3>
+            <p class="helper-text" style="margin:0 0 10px">Password akun pribadi Anda diubah lewat tombol <strong>Ubah Password</strong> di bagian atas halaman. Untuk mengatur atau mereset password pegawai lain, buka menu Kelola Pegawai.</p>
+            <div class="action-pair" style="margin-top:0">
+              <button id="btn-settings-open-my-pw" type="button" class="btn btn-outline-purple">Ubah Password Saya</button>
+              <button id="btn-settings-goto-pegawai" type="button" class="btn btn-outline">Kelola Pegawai</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="alert alert-info" style="margin-bottom:10px">
+            <strong>Panduan Update &amp; Deploy Aplikasi:</strong>
+            <ol class="guide-steps">
+              <li>Simpan atau push seluruh file terbaru (<code>index.html</code>, <code>package.json</code>, <code>vite.config.ts</code>, <code>vercel.json</code>, dan folder <code>public/assets/</code>) ke repository GitHub yang terhubung ke Vercel.</li>
+              <li>Tunggu Vercel menyelesaikan proses build &amp; deploy otomatis (atau buka dashboard Vercel → proyek Presensi Nawasena → <strong>Deployments</strong> → <strong>Redeploy</strong>).</li>
+              <li>Setelah status <strong>Ready</strong>, lakukan muat ulang paksa (refresh) di browser HP/laptop agar logo baru, batas radius <strong>50m</strong>, dan fitur password tampil penuh.</li>
+              <li><em>Opsional (sinkron server):</em> Aplikasi sudah membatasi radius presensi menjadi <strong>50m</strong> secara otomatis. Jika ingin nilai di Google Apps Script juga ikut berubah, ubah konstanta radius dari <code>75</code> ke <code>50</code> pada kode Apps Script lalu pilih <strong>Deploy → Kelola Deployment → Versi Baru</strong>.</li>
+              <li><em>Keamanan:</em> Password awal untuk semua pegawai dan Admin adalah <code>123456</code>. Segera ganti password Admin di halaman ini dan minta pegawai mengganti password masing-masing.</li>
+            </ol>
+          </div>
+          <p class="helper-text" style="margin:0 0 14px">Catatan: Perubahan password saat ini tersimpan di perangkat ini (browser <code>localStorage</code>) dan ikut dikirim ke endpoint <code>addKaryawan</code> / <code>editKaryawan</code> jika Apps Script mendukungnya.</p>
+
+          <hr class="divider" />
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h3 class="card-title" style="font-size:15.5px;margin-bottom:4px">Kode Google Apps Script (Code.gs)</h3>
+                <p class="helper-text" style="margin:0">Sudah disesuaikan dengan radius <strong>50m</strong>, Simpan Final batch jadwal, tambah/edit/hapus pegawai + password, cuti, MOD, dan koreksi presensi.</p>
+              </div>
+              <button id="btn-copy-gs" type="button" class="btn btn-green btn-sm-inline">Salin Kode GS</button>
+            </div>
+            <div id="copy-gs-feedback" class="alert hidden" role="status"></div>
+            <ol class="guide-steps" style="margin-bottom:12px">
+              <li>Buka Google Spreadsheet Dashboard → menu <strong>Extensions → Apps Script</strong>.</li>
+              <li>Hapus kode lama di <code>Code.gs</code>, lalu tempel (paste) seluruh kode di bawah ini dan simpan.</li>
+              <li>Klik <strong>Deploy → Manage deployments → Edit (ikon pensil) → Version: New version → Deploy</strong> agar URL Web App tetap sama.</li>
+            </ol>
+            <textarea id="gs-code-box" class="code-gs-box" readonly aria-label="Kode Google Apps Script Code.gs">// ============================================================
+// PRESENSI NAWASENA - GOOGLE APPS SCRIPT (Code.gs)
+// Radius 50m | Simpan Final Batch Jadwal | CRUD Pegawai + Password
+// ============================================================
+const SPREADSHEET_ID = '1Cv0wDlsaCEvRTm4auIfxyAOl5DBjiZqNViSNxy4ywM4';
+const FOLDER_MASUK_ID = '1S4qaEOlhdHQdiJSn7sAnQhU7L_1_tcY3';
+const FOLDER_PULANG_ID = '1tgHCn7mNHs2HwDdNZcGSGQdXzuB5yzEC';
+const YAYASAN_LAT = -7.8197548;
+const YAYASAN_LNG = 112.7242632;
+const RADIUS_METER = 50;
+const TZ = 'Asia/Jakarta';
+
+const SHIFT_JAM = {
+  'Libur': { start: '', end: '' },
+  'Administrasi': { start: '08:00', end: '16:00', satEnd: '14:00' },
+  'Staf Bag. Umum': { start: '08:00', end: '17:00' },
+  'Konselor Aktif': { start: '08:00', end: '19:00' },
+  'Program Manager': { start: '08:00', end: '19:00' },
+  'Konselor (MOD)': { start: '08:00', end: '20:00' }
+};
+
+function getSS() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
+}
+
+function getOrCreateSheet(name, headers) {
+  const ss = getSS();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    if (headers &amp;&amp; headers.length) sh.appendRow(headers);
+  }
+  return sh;
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function haversineMeters(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = (deg) =&gt; (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+function fmtDate(val) {
+  if (!val) return '';
+  if (val instanceof Date) return Utilities.formatDate(val, TZ, 'yyyy-MM-dd');
+  return String(val).trim();
+}
+
+function fmtTime(val) {
+  if (!val) return '';
+  if (val instanceof Date) return Utilities.formatDate(val, TZ, 'HH:mm');
+  return String(val).trim();
+}
+
+function sheetToObjects(sheetName) {
+  const sh = getSS().getSheetByName(sheetName);
+  if (!sh) return [];
+  const data = sh.getDataRange().getValues();
+  if (data.length &lt; 2) return [];
+  const headers = data[0].map((h) =&gt; String(h).trim());
+  const out = [];
+  for (let r = 1; r &lt; data.length; r++) {
+    const row = data[r];
+    if (row.every((c) =&gt; c === '' || c === null)) continue;
+    const obj = { _row: r + 1 };
+    headers.forEach((h, i) =&gt; {
+      const v = row[i];
+      if (v instanceof Date) {
+        const lower = h.toLowerCase();
+        obj[h] = lower.includes('jam') || lower.includes('waktu') ? fmtTime(v) : fmtDate(v);
+      } else {
+        obj[h] = v;
+      }
+    });
+    out.push(obj);
+  }
+  return out;
+}
+
+function savePhotoToDrive(base64Str, folderId, filename) {
+  if (!base64Str) return '';
+  const parts = String(base64Str).split(',');
+  const mimeMatch = parts[0].match(/data:(.*?);base64/);
+  const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+  const raw = parts.length &gt; 1 ? parts[1] : parts[0];
+  const blob = Utilities.newBlob(Utilities.base64Decode(raw), mime, filename);
+  const folder = DriveApp.getFolderById(folderId);
+  const file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return file.getUrl();
+}
+
+function getShiftJam(shiftName, ymd) {
+  const cfg = SHIFT_JAM[shiftName] || { start: '08:00', end: '17:00' };
+  let end = cfg.end;
+  if (shiftName === 'Administrasi' &amp;&amp; ymd) {
+    const d = new Date(ymd + 'T12:00:00+07:00');
+    if (d.getDay() === 6) end = cfg.satEnd;
+  }
+  return { start: cfg.start, end };
+}
+
+function toMinutes(hhmm) {
+  if (!hhmm || !hhmm.includes(':')) return null;
+  const p = hhmm.split(':').map(Number);
+  return p[0] * 60 + p[1];
+}
+
+function findShiftFor(nama, ymd) {
+  const mods = sheetToObjects('Jadwal_MOD');
+  const modRow = mods.find((m) =&gt; fmtDate(m.Tanggal) === ymd &amp;&amp; String(m.Nama || '').toLowerCase() === nama.toLowerCase());
+  if (modRow) return 'Konselor (MOD)';
+  const jadwal = sheetToObjects('Jadwal');
+  const jRow = jadwal.find((j) =&gt; fmtDate(j.Tanggal) === ymd &amp;&amp; String(j.Nama || '').toLowerCase() === nama.toLowerCase());
+  return jRow ? String(jRow.Shift || '') : '';
+}
+
+function doGet(e) {
+  try {
+    const params = e &amp;&amp; e.parameter ? e.parameter : {};
+    if (params.action === 'config') {
+      return jsonOut({
+        yayasanLat: YAYASAN_LAT,
+        yayasanLng: YAYASAN_LNG,
+        radius: RADIUS_METER,
+        sheet: 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit',
+        folderMasuk: 'https://drive.google.com/drive/folders/' + FOLDER_MASUK_ID,
+        folderPulang: 'https://drive.google.com/drive/folders/' + FOLDER_PULANG_ID
+      });
+    }
+    if (params.sheet) {
+      return jsonOut(sheetToObjects(params.sheet));
+    }
+    return jsonOut({ status: 'ok', message: 'API Presensi Nawasena aktif', radius: RADIUS_METER });
+  } catch (err) {
+    return jsonOut({ status: 'error', message: err.message });
+  }
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents || '{}');
+    const action = String(body.action || '').trim();
+
+    if (action === 'cekLokasi') {
+      const lat = Number(body.latitude != null ? body.latitude : body.lat);
+      const lng = Number(body.longitude != null ? body.longitude : body.lng);
+      if (isNaN(lat) || isNaN(lng)) {
+        return jsonOut({ status: 'error', message: 'Lokasi GPS tidak terbaca' });
+      }
+      const jarak = haversineMeters(lat, lng, YAYASAN_LAT, YAYASAN_LNG);
+      const valid = jarak &lt;= RADIUS_METER;
+      return jsonOut({
+        status: valid ? 'success' : 'error',
+        jarak,
+        radius: RADIUS_METER,
+        maps: 'https://maps.google.com/?q=' + lat + ',' + lng,
+        message: valid ? 'Lokasi valid (' + jarak + 'm)' : 'Di luar radius (' + jarak + 'm, batas ' + RADIUS_METER + 'm)'
+      });
+    }
+
+    if (action === 'addPresensi') {
+      const nama = String(body.nama || '').trim();
+      const tipe = String(body.tipe || body.jenis || 'MASUK').toUpperCase();
+      const lat = Number(body.latitude != null ? body.latitude : body.lat);
+      const lng = Number(body.longitude != null ? body.longitude : body.lng);
+      if (!nama) return jsonOut({ status: 'error', message: 'Nama wajib diisi' });
+      if (isNaN(lat) || isNaN(lng)) return jsonOut({ status: 'error', message: 'Lokasi GPS tidak terbaca' });
+
+      const jarak = haversineMeters(lat, lng, YAYASAN_LAT, YAYASAN_LNG);
+      if (jarak &gt; RADIUS_METER) {
+        return jsonOut({ status: 'error', message: 'Di luar area yayasan (' + jarak + 'm, batas ' + RADIUS_METER + 'm)' });
+      }
+
+      const now = new Date();
+      const ymd = body.tanggal || Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
+      const jamNow = Utilities.formatDate(now, TZ, 'HH:mm');
+      const shift = String(body.shift || findShiftFor(nama, ymd) || 'Staf Bag. Umum');
+      if (shift === 'Libur') {
+        return jsonOut({ status: 'error', message: 'Hari ini jadwal Anda Libur, tidak wajib presensi.' });
+      }
+
+      const sh = getOrCreateSheet('Presensi', [
+        'Tanggal', 'Nama', 'Shift', 'Jam Masuk', 'Status Masuk',
+        'Jam Pulang', 'Status Pulang', 'Jarak Masuk', 'Maps Masuk',
+        'Foto Masuk', 'Jarak Pulang', 'Maps Pulang', 'Foto Pulang', 'Keterangan'
+      ]);
+      const rows = sh.getDataRange().getValues();
+      let foundRow = -1;
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (fmtDate(rows[i][0]) === ymd &amp;&amp; String(rows[i][1]).trim().toLowerCase() === nama.toLowerCase()) {
+          foundRow = i + 1;
+          break;
+        }
+      }
+
+      const mapsUrl = 'https://maps.google.com/?q=' + lat + ',' + lng;
+      const folderId = tipe === 'PULANG' ? FOLDER_PULANG_ID : FOLDER_MASUK_ID;
+      const fileName = ymd + '_' + tipe + '_' + nama.replace(/\s+/g, '_') + '.jpg';
+      const fotoUrl = savePhotoToDrive(body.foto || body.fotoBase64 || '', folderId, fileName);
+      const jamShift = getShiftJam(shift, ymd);
+
+      if (tipe === 'MASUK') {
+        if (foundRow !== -1 &amp;&amp; rows[foundRow - 1][3]) {
+          return jsonOut({ status: 'error', message: 'Anda sudah presensi MASUK hari ini.' });
+        }
+        const mNow = toMinutes(jamNow);
+        const mStart = toMinutes(jamShift.start || '08:00');
+        const statusMasuk = mNow &gt; mStart ? 'Terlambat' : 'Tepat Waktu';
+        if (foundRow === -1) {
+          sh.appendRow([ymd, nama, shift, jamNow, statusMasuk, '', '', jarak + 'm', mapsUrl, fotoUrl, '', '', '', body.keterangan || '']);
+        } else {
+          sh.getRange(foundRow, 3, 1, 3).setValues([[shift, jamNow, statusMasuk]]);
+          sh.getRange(foundRow, 8, 1, 3).setValues([[jarak + 'm', mapsUrl, fotoUrl]]);
+        }
+        return jsonOut({
+          status: 'success',
+          data: { jam: jamNow, shift, status: statusMasuk, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl }
+        });
+      }
+
+      // PULANG
+      const mNow = toMinutes(jamNow);
+      const mEnd = toMinutes(jamShift.end || '17:00');
+      let statusPulang = 'Tepat Waktu';
+      const alasan = String(body.alasanPulangCepat || body.alasan || body.keterangan || '').trim();
+      if (mEnd !== null &amp;&amp; mNow &lt; mEnd) {
+        if (!alasan) return jsonOut({ status: 'error', message: 'Alasan pulang cepat wajib diisi.' });
+        statusPulang = 'Pulang Cepat';
+      } else if (mEnd !== null &amp;&amp; mNow &gt; mEnd + 30) {
+        statusPulang = 'Telat Pulang';
+      }
+
+      if (foundRow === -1) {
+        sh.appendRow([ymd, nama, shift, '', '', jamNow, statusPulang, '', '', '', jarak + 'm', mapsUrl, fotoUrl, alasan]);
+      } else {
+        sh.getRange(foundRow, 6, 1, 2).setValues([[jamNow, statusPulang]]);
+        sh.getRange(foundRow, 11, 1, 4).setValues([[jarak + 'm', mapsUrl, fotoUrl, alasan || rows[foundRow - 1][13] || '']]);
+      }
+      return jsonOut({
+        status: 'success',
+        data: { jam: jamNow, shift, status: statusPulang, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl }
+      });
+    }
+
+    if (action === 'setJadwal') {
+      const list = Array.isArray(body.list) ? body.list : (Array.isArray(body.jadwal) ? body.jadwal : []);
+      if (!list.length) return jsonOut({ status: 'error', message: 'Daftar jadwal kosong' });
+      const sh = getOrCreateSheet('Jadwal', ['Tanggal', 'Nama', 'Shift', 'Diubah Oleh', 'Updated At']);
+      const rows = sh.getDataRange().getValues();
+      const indexMap = {};
+      for (let i = 1; i &lt; rows.length; i++) {
+        const key = fmtDate(rows[i][0]) + '|' + String(rows[i][1]).trim().toLowerCase();
+        indexMap[key] = i + 1;
+      }
+      const stamp = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
+      list.forEach((item) =&gt; {
+        const tgl = String(item.tanggal || '').trim();
+        const nm = String(item.nama || '').trim();
+        const sf = String(item.shift || '').trim();
+        if (!tgl || !nm || !sf) return;
+        const key = tgl + '|' + nm.toLowerCase();
+        if (indexMap[key]) {
+          sh.getRange(indexMap[key], 3, 1, 3).setValues([[sf, body.admin || '', stamp]]);
+        } else {
+          sh.appendRow([tgl, nm, sf, body.admin || '', stamp]);
+          indexMap[key] = sh.getLastRow();
+        }
+      });
+      return jsonOut({ status: 'success', saved: list.length });
+    }
+
+    if (action === 'setMOD') {
+      const tgl = String(body.tanggal || '').trim();
+      const nm = String(body.nama || body.konselor || '').trim();
+      if (!tgl || !nm) return jsonOut({ status: 'error', message: 'Tanggal dan nama Konselor wajib diisi' });
+      const sh = getOrCreateSheet('Jadwal_MOD', ['Tanggal', 'Nama', 'Catatan', 'Admin']);
+      const rows = sh.getDataRange().getValues();
+      let rowNum = -1;
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (fmtDate(rows[i][0]) === tgl) { rowNum = i + 1; break; }
+      }
+      if (rowNum !== -1) {
+        sh.getRange(rowNum, 2, 1, 3).setValues([[nm, body.catatan || '', body.admin || '']]);
+      } else {
+        sh.appendRow([tgl, nm, body.catatan || '', body.admin || '']);
+      }
+      return jsonOut({ status: 'success' });
+    }
+
+    if (action === 'addCuti') {
+      const sh = getOrCreateSheet('Cuti', ['ID', 'Nama', 'Dari Tanggal', 'Sampai Tanggal', 'Keterangan', 'Status', 'Diproses Oleh']);
+      const id = 'CUTI-' + new Date().getTime();
+      sh.appendRow([id, body.nama || '', body.dari || body.dariTanggal || '', body.sampai || body.sampaiTanggal || '', body.keterangan || '', 'Menunggu', '']);
+      return jsonOut({ status: 'success', id });
+    }
+
+    if (action === 'approveCuti') {
+      const sh = getSS().getSheetByName('Cuti');
+      if (!sh) return jsonOut({ status: 'error', message: 'Sheet Cuti tidak ditemukan' });
+      const rows = sh.getDataRange().getValues();
+      for (let i = 1; i &lt; rows.length; i++) {
+        const matchId = body.id &amp;&amp; String(rows[i][0]) === String(body.id);
+        const matchFallback = String(rows[i][1]).toLowerCase() === String(body.nama || '').toLowerCase() &amp;&amp;
+          fmtDate(rows[i][2]) === String(body.dari || '');
+        if (matchId || matchFallback) {
+          sh.getRange(i + 1, 6, 1, 2).setValues([[body.status || 'Disetujui', body.admin || '']]);
+          return jsonOut({ status: 'success' });
+        }
+      }
+      return jsonOut({ status: 'error', message: 'Data cuti tidak ditemukan' });
+    }
+
+    if (action === 'editPresensi') {
+      const sh = getOrCreateSheet('Presensi', [
+        'Tanggal', 'Nama', 'Shift', 'Jam Masuk', 'Status Masuk',
+        'Jam Pulang', 'Status Pulang', 'Jarak Masuk', 'Maps Masuk',
+        'Foto Masuk', 'Jarak Pulang', 'Maps Pulang', 'Foto Pulang', 'Keterangan'
+      ]);
+      const rows = sh.getDataRange().getValues();
+      const tgl = String(body.tanggal || '').trim();
+      const nm = String(body.nama || '').trim();
+      let foundRow = -1;
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (fmtDate(rows[i][0]) === tgl &amp;&amp; String(rows[i][1]).trim().toLowerCase() === nm.toLowerCase()) {
+          foundRow = i + 1; break;
+        }
+      }
+      const ket = [body.keterangan || '', body.alasan ? '[Koreksi ' + (body.admin || 'Admin') + ': ' + body.alasan + ']' : ''].filter(Boolean).join(' ');
+      if (foundRow === -1) {
+        sh.appendRow([tgl, nm, body.shift || '', body.jamMasuk || '', body.statusMasuk || '', body.jamPulang || '', body.statusPulang || '', '', '', '', '', '', '', ket]);
+      } else {
+        sh.getRange(foundRow, 3, 1, 5).setValues([[body.shift || '', body.jamMasuk || '', body.statusMasuk || '', body.jamPulang || '', body.statusPulang || '']]);
+        sh.getRange(foundRow, 14).setValue(ket);
+      }
+      return jsonOut({ status: 'success' });
+    }
+
+    if (action === 'addKaryawan') {
+      const sh = getOrCreateSheet('Karyawan', ['Nama', 'Bagian', 'Role', 'No HP', 'Password']);
+      const rows = sh.getDataRange().getValues();
+      const nama = String(body.nama || '').trim();
+      if (!nama) return jsonOut({ status: 'error', message: 'Nama wajib diisi' });
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (String(rows[i][0]).trim().toLowerCase() === nama.toLowerCase()) {
+          return jsonOut({ status: 'error', message: 'Nama pegawai sudah ada' });
+        }
+      }
+      sh.appendRow([nama, body.bagian || 'Staff', body.role || 'Staff', body.noHp || '', body.password || '123456']);
+      return jsonOut({ status: 'success' });
+    }
+
+    if (action === 'editKaryawan') {
+      const sh = getOrCreateSheet('Karyawan', ['Nama', 'Bagian', 'Role', 'No HP', 'Password']);
+      const rows = sh.getDataRange().getValues();
+      const oldNama = String(body.namaLama || body.nama || '').trim().toLowerCase();
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (String(rows[i][0]).trim().toLowerCase() === oldNama) {
+          const oldPw = rows[i][4] || '123456';
+          sh.getRange(i + 1, 1, 1, 5).setValues([[
+            body.nama || rows[i][0],
+            body.bagian || rows[i][1],
+            body.role || rows[i][2],
+            body.noHp != null ? body.noHp : rows[i][3],
+            body.password ? body.password : oldPw
+          ]]);
+          return jsonOut({ status: 'success' });
+        }
+      }
+      return jsonOut({ status: 'error', message: 'Pegawai tidak ditemukan' });
+    }
+
+    if (action === 'deleteKaryawan') {
+      const sh = getSS().getSheetByName('Karyawan');
+      if (!sh) return jsonOut({ status: 'error', message: 'Sheet Karyawan tidak ditemukan' });
+      const rows = sh.getDataRange().getValues();
+      const target = String(body.nama || '').trim().toLowerCase();
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (String(rows[i][0]).trim().toLowerCase() === target) {
+          sh.deleteRow(i + 1);
+          return jsonOut({ status: 'success' });
+        }
+      }
+      return jsonOut({ status: 'error', message: 'Pegawai tidak ditemukan' });
+    }
+
+    return jsonOut({ status: 'error', message: 'Action tidak dikenal: ' + action });
+  } catch (err) {
+    return jsonOut({ status: 'error', message: err.message });
+  }
+}</textarea>
+          </div>
+        </div>
+        </div>
       </section>
     </main>
 
     <!-- MENU BAWAH (BOTTOM NAVIGATION) -->
     <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navigasi utama">
-      <div id="bottom-nav-inner" class="bottom-nav-inner">
+      <div id="bottom-nav-inner" class="bottom-nav-inner cols-4">
         <button type="button" class="nav-btn active" data-tab="presensi">
           <span class="nav-icon" aria-hidden="true">📍</span>
           <span>Presensi</span>
@@ -2000,9 +2775,9 @@
           <span class="nav-icon" aria-hidden="true">📅</span>
           <span>Jadwal Saya</span>
         </button>
-        <button id="nav-admin-btn" type="button" class="nav-btn hidden" data-tab="admin">
+        <button id="nav-admin-btn" type="button" class="nav-btn" data-tab="admin">
           <span class="nav-icon" aria-hidden="true">⚙️</span>
-          <span>Admin</span>
+          <span>Pengaturan</span>
         </button>
       </div>
     </nav>
@@ -2016,10 +2791,13 @@
         // ============================================================
         const API_URL = 'https://script.google.com/macros/s/AKfycbwskzF1_uJRo9tLG5cpZmOyf0c3IecIJUpTFGolaVkEWAmu0SEj9dPpj_cHLadbGyCU/exec';
 
+        const ENFORCED_RADIUS_M = 50;
+        const DEFAULT_PASSWORD = '123456';
+
         const DEFAULT_CONFIG = {
           yayasanLat: -7.8197548,
           yayasanLng: 112.7242632,
-          radius: 75,
+          radius: ENFORCED_RADIUS_M,
           spreadsheetUrl: 'https://docs.google.com/spreadsheets/d/1Cv0wDlsaCEvRTm4auIfxyAOl5DBjiZqNViSNxy4ywM4/edit'
         };
 
@@ -2051,12 +2829,14 @@
 
         const STORAGE_KEY = 'nawasena_presensi_user_v1';
         const EMP_STORAGE_KEY = 'nawasena_karyawan_custom_v1';
+        const PW_STORAGE_KEY = 'nawasena_passwords_v1';
 
         const state = {
           config: { ...DEFAULT_CONFIG },
           serverEmployees: DEFAULT_EMPLOYEES.map(e => ({ ...e })),
           employees: DEFAULT_EMPLOYEES.map(e => ({ ...e })),
           user: null,
+          adminUnlocked: false,
           activeTab: 'presensi',
           activeAdminTab: 'jadwal',
           jadwalViewMode: 'list', // 'list' | 'calendar'
@@ -2090,7 +2870,9 @@
             year: new Date().getFullYear(),
             month: new Date().getMonth(),
             selectedYMD: todayYMD(),
-            drafts: {} // { 'YYYY-MM-DD': 'ShiftName' }
+            multiMode: false,
+            selectedDates: [],
+            drafts: {} // { 'Nama Pegawai': { 'YYYY-MM-DD': 'ShiftName' } }
           }
         };
 
@@ -2258,11 +3040,124 @@
         function statusClass(status) {
           const s = String(status || '').toLowerCase();
           if (s.includes('setuju') || s.includes('tepat')) return 'status-disetujui';
-          if (s.includes('tolak') || s.includes('telat') || s.includes('lambat') || s.includes('cepat')) return 'status-ditolak';
+          if (s.includes('tolak') || s.includes('telat') || s.includes('lambat') || s.includes('cepat') || s.includes('libur')) return 'status-ditolak';
           if (s.includes('tunggu') || s.includes('pending')) return 'status-menunggu';
           if (s.includes('mod')) return 'status-mod';
-          if (s.includes('libur')) return 'status-libur';
+          if (s.includes('program manager') || s === 'pm') return 'status-pm';
           return 'status-menunggu';
+        }
+
+        function shiftCalendarClass(shiftName) {
+          const s = String(shiftName || '').trim().toLowerCase();
+          if (!s) return '';
+          if (s === 'libur') return 'shift-libur';
+          if (s.includes('mod')) return 'shift-mod';
+          if (s.includes('program manager')) return 'shift-pm';
+          if (s.includes('konselor') || s.includes('administrasi') || s.includes('umum')) return 'shift-aktif';
+          return 'shift-aktif';
+        }
+
+        // Helper Password (tersimpan ter-hash di localStorage, default 123456)
+        function hashPassword(raw) {
+          const str = 'nws_v1::' + String(raw == null ? '' : raw);
+          let h1 = 0x811c9dc5;
+          let h2 = 0x01000193;
+          for (let i = 0; i < str.length; i++) {
+            const ch = str.charCodeAt(i);
+            h1 ^= ch;
+            h1 = Math.imul(h1, 0x01000193);
+            h2 ^= ch + i;
+            h2 = Math.imul(h2, 0x85ebca6b);
+          }
+          return 'h1:' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+        }
+
+        function loadPasswordStore() {
+          try {
+            const raw = localStorage.getItem(PW_STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') {
+                return {
+                  users: parsed.users && typeof parsed.users === 'object' ? parsed.users : {},
+                  admin: typeof parsed.admin === 'string' && parsed.admin ? parsed.admin : ''
+                };
+              }
+            }
+          } catch (_) {}
+          return { users: {}, admin: '' };
+        }
+
+        function savePasswordStore(store) {
+          try {
+            localStorage.setItem(PW_STORAGE_KEY, JSON.stringify(store));
+          } catch (_) {}
+        }
+
+        function getEmployeePasswordHash(nama) {
+          const store = loadPasswordStore();
+          const key = String(nama || '').trim().toLowerCase();
+          return store.users[key] || hashPassword(DEFAULT_PASSWORD);
+        }
+
+        function hasCustomEmployeePassword(nama) {
+          const store = loadPasswordStore();
+          const key = String(nama || '').trim().toLowerCase();
+          return Boolean(store.users[key] && store.users[key] !== hashPassword(DEFAULT_PASSWORD));
+        }
+
+        function verifyEmployeePassword(nama, inputPw) {
+          if (!inputPw) return false;
+          return hashPassword(inputPw) === getEmployeePasswordHash(nama);
+        }
+
+        function setEmployeePassword(nama, newPw) {
+          const store = loadPasswordStore();
+          const key = String(nama || '').trim().toLowerCase();
+          if (!key) return;
+          if (!newPw || newPw === DEFAULT_PASSWORD) {
+            delete store.users[key];
+          } else {
+            store.users[key] = hashPassword(newPw);
+          }
+          savePasswordStore(store);
+        }
+
+        function renameEmployeePassword(oldNama, newNama) {
+          const store = loadPasswordStore();
+          const oldKey = String(oldNama || '').trim().toLowerCase();
+          const newKey = String(newNama || '').trim().toLowerCase();
+          if (oldKey && newKey && oldKey !== newKey && store.users[oldKey]) {
+            store.users[newKey] = store.users[oldKey];
+            delete store.users[oldKey];
+            savePasswordStore(store);
+          }
+        }
+
+        function deleteEmployeePassword(nama) {
+          const store = loadPasswordStore();
+          const key = String(nama || '').trim().toLowerCase();
+          if (key && store.users[key]) {
+            delete store.users[key];
+            savePasswordStore(store);
+          }
+        }
+
+        function verifyAdminPassword(inputPw) {
+          if (!inputPw) return false;
+          const store = loadPasswordStore();
+          const targetHash = store.admin || hashPassword(DEFAULT_PASSWORD);
+          return hashPassword(inputPw) === targetHash;
+        }
+
+        function setAdminPassword(newPw) {
+          const store = loadPasswordStore();
+          if (!newPw || newPw === DEFAULT_PASSWORD) {
+            store.admin = '';
+          } else {
+            store.admin = hashPassword(newPw);
+          }
+          savePasswordStore(store);
         }
 
         function haversineMeters(lat1, lng1, lat2, lng2) {
@@ -2397,14 +3292,15 @@
               state.config.yayasanLng = lng;
             }
             if (!isNaN(rad) && rad > 0) {
-              state.config.radius = rad;
+              state.config.radius = Math.min(rad, ENFORCED_RADIUS_M);
             }
             if (sheetUrl) {
               state.config.spreadsheetUrl = sheetUrl;
             }
           } catch (_) {
-            // Fallback tetap menggunakan koordinat & radius default Nawasena
+            // Fallback tetap menggunakan koordinat & radius default Nawasena (50m)
           }
+          state.config.radius = Math.min(state.config.radius || ENFORCED_RADIUS_M, ENFORCED_RADIUS_M);
           updateConfigUI();
         }
 
@@ -2482,7 +3378,7 @@
             state.calAdmin.nama = state.employees[0].nama;
           }
           populateEmployeeSelects();
-          if (isAdminUser(state.user)) {
+          if (state.adminUnlocked) {
             renderAdminPegawaiList();
           }
         }
@@ -2537,17 +3433,6 @@
             .map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>')
             .join('');
           if (prevShift) editShiftSel.value = prevShift;
-
-          const loginEditSel = $('login-edit-pilih');
-          if (loginEditSel) {
-            const prevLE = loginEditSel.value;
-            loginEditSel.innerHTML =
-              '<option value="">-- Pilih Pegawai --</option>' +
-              state.employees
-                .map((e) => '<option value="' + esc(e.nama) + '">' + esc(e.nama) + ' (' + esc(e.role) + ')</option>')
-                .join('');
-            if (prevLE && state.employees.some((e) => e.nama === prevLE)) loginEditSel.value = prevLE;
-          }
 
           const ajCalSel = $('aj-cal-nama');
           if (ajCalSel) {
@@ -2689,7 +3574,7 @@
           updateGreetingAndShift();
           renderJadwalSaya();
           renderRiwayatCuti();
-          if (isAdminUser(state.user)) {
+          if (state.adminUnlocked) {
             renderAdminModList();
             renderApproveCuti();
             if (state.activeAdminTab === 'kalender') renderAdminKalender();
@@ -2699,21 +3584,37 @@
         // ============================================================
         // LOGIN & NAVIGASI
         // ============================================================
-        function handleLogin() {
+        function handleLogin(e) {
+          if (e && e.preventDefault) e.preventDefault();
           const nama = $('login-nama').value;
+          const password = $('login-password').value;
           if (!nama) {
             showAlert('login-error', 'error', 'Silakan pilih nama pegawai terlebih dahulu.');
+            $('login-nama').focus();
             return;
           }
-          const found = state.employees.find((e) => e.nama === nama) || {
+          if (!password) {
+            showAlert('login-error', 'error', 'Silakan masukkan password Anda.');
+            $('login-password').focus();
+            return;
+          }
+          if (!verifyEmployeePassword(nama, password)) {
+            showAlert('login-error', 'error', 'Password salah. Gunakan password akun Anda (default awal: 123456).');
+            $('login-password').value = '';
+            $('login-password').focus();
+            return;
+          }
+          const found = state.employees.find((emp) => emp.nama === nama) || {
             nama,
             bagian: 'Staff',
             role: nama === 'Admin 1' || nama === 'Admin 2' ? 'Admin' : 'Staff'
           };
           state.user = found;
+          state.adminUnlocked = false;
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(found));
           } catch (_) {}
+          $('login-password').value = '';
           showAlert('login-error', '', '');
           enterApp();
         }
@@ -2721,15 +3622,18 @@
         function handleLogout() {
           stopCamera();
           state.user = null;
+          state.adminUnlocked = false;
           state.gps = null;
           state.lastPhotoDataUrl = '';
           try {
             localStorage.removeItem(STORAGE_KEY);
           } catch (_) {}
+          $('panel-ubah-password').classList.add('hidden');
           $('app-view').classList.add('hidden');
           $('bottom-nav').classList.add('hidden');
           $('login-view').classList.remove('hidden');
           $('login-nama').value = '';
+          $('login-password').value = '';
           syncPresensiFlowUI();
         }
 
@@ -2737,11 +3641,11 @@
           $('login-view').classList.add('hidden');
           $('app-view').classList.remove('hidden');
           $('bottom-nav').classList.remove('hidden');
+          $('panel-ubah-password').classList.add('hidden');
 
-          const adminVisible = isAdminUser(state.user);
-          $('nav-admin-btn').classList.toggle('hidden', !adminVisible);
-          $('btn-greet-kelola').classList.toggle('hidden', !adminVisible);
-          $('bottom-nav-inner').classList.toggle('cols-4', adminVisible);
+          // Semua pegawai melihat navigasi & tampilan awal yang sama (Pengaturan dikunci password Admin)
+          $('nav-admin-btn').classList.remove('hidden');
+          $('bottom-nav-inner').classList.add('cols-4');
 
           const today = todayYMD();
           $('cuti-dari').value = today;
@@ -2758,10 +3662,108 @@
           refreshCoreSheets();
         }
 
-        function switchTab(tabName) {
-          if (tabName === 'admin' && !isAdminUser(state.user)) {
-            tabName = 'presensi';
+        function syncAdminGateUI() {
+          const gate = $('admin-lock-gate');
+          const content = $('admin-main-content');
+          if (!gate || !content) return;
+          const unlocked = Boolean(state.adminUnlocked);
+          gate.classList.toggle('hidden', unlocked);
+          content.classList.toggle('hidden', !unlocked);
+          if (!unlocked) {
+            showAlert('admin-gate-error', '', '');
+            $('admin-gate-password').value = '';
           }
+        }
+
+        function handleAdminUnlock(e) {
+          e.preventDefault();
+          const pw = $('admin-gate-password').value;
+          if (!pw) {
+            showAlert('admin-gate-error', 'error', 'Silakan masukkan password Admin.');
+            $('admin-gate-password').focus();
+            return;
+          }
+          if (!verifyAdminPassword(pw)) {
+            showAlert('admin-gate-error', 'error', 'Password Admin salah. (Default awal: 123456)');
+            $('admin-gate-password').value = '';
+            $('admin-gate-password').focus();
+            return;
+          }
+          state.adminUnlocked = true;
+          $('admin-gate-password').value = '';
+          showAlert('admin-gate-error', '', '');
+          syncAdminGateUI();
+          switchAdminTab(state.activeAdminTab);
+        }
+
+        function handleAdminLock() {
+          state.adminUnlocked = false;
+          syncAdminGateUI();
+        }
+
+        function handleChangeMyPassword(e) {
+          e.preventDefault();
+          if (!state.user) return;
+          const oldPw = $('my-pw-old').value;
+          const newPw = $('my-pw-new').value;
+          const confirmPw = $('my-pw-confirm').value;
+
+          if (!verifyEmployeePassword(state.user.nama, oldPw)) {
+            showAlert('my-pw-feedback', 'error', 'Password lama tidak sesuai.');
+            $('my-pw-old').focus();
+            return;
+          }
+          if (!newPw || newPw.length < 4) {
+            showAlert('my-pw-feedback', 'error', 'Password baru minimal 4 karakter.');
+            $('my-pw-new').focus();
+            return;
+          }
+          if (newPw !== confirmPw) {
+            showAlert('my-pw-feedback', 'error', 'Ulangi password baru belum sama.');
+            $('my-pw-confirm').focus();
+            return;
+          }
+
+          setEmployeePassword(state.user.nama, newPw);
+          $('my-pw-old').value = '';
+          $('my-pw-new').value = '';
+          $('my-pw-confirm').value = '';
+          showAlert('my-pw-feedback', 'success', 'Password masuk Anda berhasil diperbarui.');
+          if (state.adminUnlocked && state.activeAdminTab === 'pegawai') {
+            renderAdminPegawaiList();
+          }
+        }
+
+        function handleChangeAdminPassword(e) {
+          e.preventDefault();
+          const oldPw = $('admin-pw-old').value;
+          const newPw = $('admin-pw-new').value;
+          const confirmPw = $('admin-pw-confirm').value;
+
+          if (!verifyAdminPassword(oldPw)) {
+            showAlert('admin-pw-feedback', 'error', 'Password Admin lama tidak sesuai.');
+            $('admin-pw-old').focus();
+            return;
+          }
+          if (!newPw || newPw.length < 4) {
+            showAlert('admin-pw-feedback', 'error', 'Password Admin baru minimal 4 karakter.');
+            $('admin-pw-new').focus();
+            return;
+          }
+          if (newPw !== confirmPw) {
+            showAlert('admin-pw-feedback', 'error', 'Ulangi password Admin baru belum sama.');
+            $('admin-pw-confirm').focus();
+            return;
+          }
+
+          setAdminPassword(newPw);
+          $('admin-pw-old').value = '';
+          $('admin-pw-new').value = '';
+          $('admin-pw-confirm').value = '';
+          showAlert('admin-pw-feedback', 'success', 'Password Panel Admin berhasil diperbarui.');
+        }
+
+        function switchTab(tabName) {
           if (tabName !== 'presensi') {
             stopCamera();
           }
@@ -2787,7 +3789,10 @@
           } else if (tabName === 'cuti') {
             renderRiwayatCuti();
           } else if (tabName === 'admin') {
-            switchAdminTab(state.activeAdminTab);
+            syncAdminGateUI();
+            if (state.adminUnlocked) {
+              switchAdminTab(state.activeAdminTab);
+            }
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -3040,25 +4045,28 @@
                   jarak: distRound
                 });
                 const serverJarak = cekRes && cekRes.jarak !== undefined ? Math.round(Number(cekRes.jarak)) : distRound;
-                const serverRadius = cekRes && cekRes.radius !== undefined ? Number(cekRes.radius) : state.config.radius;
-                if (!isNaN(serverJarak) && !isNaN(serverRadius)) {
-                  const serverInside = serverJarak <= serverRadius;
+                const serverRadiusRaw = cekRes && cekRes.radius !== undefined ? Number(cekRes.radius) : state.config.radius;
+                const effectiveRadius = !isNaN(serverRadiusRaw) && serverRadiusRaw > 0
+                  ? Math.min(serverRadiusRaw, ENFORCED_RADIUS_M)
+                  : ENFORCED_RADIUS_M;
+                if (!isNaN(serverJarak)) {
+                  const serverInside = serverJarak <= effectiveRadius;
                   state.gps.distance = serverJarak;
                   state.gps.inside = serverInside;
-                  state.config.radius = serverRadius;
+                  state.config.radius = effectiveRadius;
                   bar.className = 'distance-bar tabular ' + (serverInside ? 'inside' : 'outside');
                   $('distance-text').textContent =
                     'Jarak kamu: ' + serverJarak + 'm dari Yayasan' +
                     (accuracy ? ' (±' + Math.round(accuracy) + 'm)' : '');
                   $('radius-text').textContent =
-                    serverInside ? 'Di dalam area (≤ ' + serverRadius + 'm)' : 'Di luar area (> ' + serverRadius + 'm)';
+                    serverInside ? 'Di dalam area (≤ ' + effectiveRadius + 'm)' : 'Di luar area (> ' + effectiveRadius + 'm)';
                   if (!serverInside) {
                     state.lastPhotoDataUrl = '';
                     stopCamera();
                     showAlert(
                       'presensi-feedback',
                       'error',
-                      cekRes.message || ('Lokasi tidak sesuai (' + serverJarak + 'm dari Yayasan). Tidak bisa lanjut ke tahap foto.')
+                      'Lokasi tidak sesuai (' + serverJarak + 'm dari Yayasan, batas ' + effectiveRadius + 'm). Tidak bisa lanjut ke tahap foto.'
                     );
                   } else {
                     showAlert('presensi-feedback', '', '');
@@ -3388,7 +4396,7 @@
             showAlert('cuti-feedback', 'success', 'Pengajuan cuti berhasil dikirim dan menunggu persetujuan Admin.');
             state.sheets.cuti = await loadSheetData('Cuti').catch(() => state.sheets.cuti);
             renderRiwayatCuti();
-            if (isAdminUser(state.user)) renderApproveCuti();
+            if (state.adminUnlocked) renderApproveCuti();
           } catch (err) {
             showAlert('cuti-feedback', 'error', 'Gagal mengajukan cuti: ' + err.message);
           } finally {
@@ -3558,26 +4566,28 @@
               const isLate = stMasuk.toLowerCase().includes('lambat') || stMasuk.toLowerCase().includes('telat');
               if (isLate) {
                 countTelat++;
-                cellClass += ' has-telat';
+                cellClass += ' telat-mark';
                 tagMain = 'Telat';
               } else {
                 countHadir++;
-                cellClass += ' has-hadir';
                 tagMain = 'Hadir';
               }
+              const sCls = shiftInfo.hasRecord ? shiftCalendarClass(shiftInfo.shift) : 'shift-aktif';
+              cellClass += ' ' + (isLate && !shiftInfo.hasRecord ? 'has-telat' : sCls);
               tagSub = normalizeTimeHHMM(pick(pres, ['jamMasuk', 'masuk', 'waktuMasuk'])) || shortShiftLabel(shiftInfo.shift);
             } else if (cuti) {
               cellClass += ' has-cuti';
               tagMain = 'Cuti';
               tagSub = String(pick(cuti, ['status'], 'Menunggu'));
             } else if (isMod) {
-              cellClass += ' has-mod';
+              cellClass += ' shift-mod';
               tagMain = 'MOD';
               tagSub = '08:00-20:00';
             } else if (isLibur) {
-              cellClass += ' has-libur';
+              cellClass += ' shift-libur';
               tagMain = 'Libur';
             } else if (shiftInfo.hasRecord) {
+              cellClass += ' ' + shiftCalendarClass(shiftInfo.shift);
               tagMain = shortShiftLabel(shiftInfo.shift);
               tagSub = shiftInfo.start + '-' + shiftInfo.end;
             }
@@ -3670,11 +4680,11 @@
             '</div>' +
             '<div class="cal-grid">' + cellsHtml.join('') + '</div>' +
             '<div class="cal-legend">' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--green-soft);border-color:var(--green-border)"></i>Hadir</span>' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--danger-soft);border-color:var(--danger-border)"></i>Terlambat</span>' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--warning-soft);border-color:var(--warning-border)"></i>Cuti</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--danger-soft);border-color:var(--danger-border)"></i>Libur</span>' +
               '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--purple-soft);border-color:var(--purple-border)"></i>MOD</span>' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="background:#F1F3EF;border-color:#E0E4DD"></i>Libur</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--blue-soft);border-color:var(--blue-border)"></i>Program Manager</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--green-soft);border-color:var(--green-border)"></i>Konselor Aktif / Admin / Umum</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--warning-soft);border-color:var(--warning-border)"></i>Cuti</span>' +
             '</div>' +
             detailHtml;
 
@@ -3750,17 +4760,20 @@
               const bagianOpts = ['Admin', 'Bag Umum', 'Konselor', 'Program Manager', 'Lainnya'];
               if (!bagianOpts.includes(emp.bagian)) bagianOpts.push(emp.bagian);
 
+              const pwLabel = hasCustomEmployeePassword(emp.nama) ? 'Password khusus' : 'Password default (123456)';
+
               return (
                 '<article class="emp-item">' +
                   '<div class="emp-item-head">' +
                     '<div>' +
                       '<div class="list-item-title">' + (idx + 1) + '. ' + esc(emp.nama) + '</div>' +
-                      '<div class="list-item-sub">' + esc(emp.bagian) + (emp.noHp ? ' · ' + esc(emp.noHp) : '') + '</div>' +
+                      '<div class="list-item-sub">' + esc(emp.bagian) + (emp.noHp ? ' · ' + esc(emp.noHp) : '') + ' · ' + pwLabel + '</div>' +
                     '</div>' +
                     '<span class="status-text ' + (emp.role === 'Admin' ? 'status-mod' : 'status-disetujui') + '">' + esc(emp.role) + '</span>' +
                   '</div>' +
                   '<div class="emp-item-actions">' +
                     '<button type="button" class="btn btn-outline-purple btn-emp-edit" data-idx="' + idx + '">' + (isEditing ? 'Tutup Form' : 'Edit') + '</button>' +
+                    '<button type="button" class="btn btn-outline btn-emp-reset-pw" data-idx="' + idx + '">Reset ke 123456</button>' +
                     '<button type="button" class="btn btn-outline btn-emp-cal" data-nama="' + esc(emp.nama) + '">Lihat Kalender</button>' +
                     (isDeleting
                       ? '<button type="button" class="btn btn-danger btn-emp-delete-confirm" data-idx="' + idx + '">Yakin Hapus</button>' +
@@ -3791,6 +4804,10 @@
                             '<label class="field-label">No HP</label>' +
                             '<input type="tel" class="input tabular edit-emp-hp" value="' + esc(emp.noHp || '') + '" placeholder="08xxxxxxxxxx" />' +
                           '</div>' +
+                          '<div class="field" style="grid-column: 1 / -1">' +
+                            '<label class="field-label">Password Baru (Opsional)</label>' +
+                            '<input type="password" class="input edit-emp-password" autocomplete="new-password" placeholder="Kosongkan jika password tidak diubah" />' +
+                          '</div>' +
                         '</div>' +
                         '<div class="action-pair">' +
                           '<button type="submit" class="btn btn-green">Simpan Perubahan</button>' +
@@ -3815,6 +4832,27 @@
             btn.addEventListener('click', () => {
               state.editingEmpIndex = -1;
               renderAdminPegawaiList();
+            });
+          });
+          wrap.querySelectorAll('.btn-emp-reset-pw').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const emp = state.employees[Number(btn.dataset.idx)];
+              if (!emp) return;
+              setEmployeePassword(emp.nama, DEFAULT_PASSWORD);
+              renderAdminPegawaiList();
+              try {
+                await apiPost({
+                  action: 'editKaryawan',
+                  admin: state.user ? state.user.nama : '',
+                  namaLama: emp.nama,
+                  nama: emp.nama,
+                  bagian: emp.bagian,
+                  role: emp.role,
+                  noHp: emp.noHp || '',
+                  password: DEFAULT_PASSWORD
+                });
+              } catch (_) {}
+              showAlert('admin-pegawai-feedback', 'success', 'Password "' + emp.nama + '" berhasil direset ke ' + DEFAULT_PASSWORD + '.');
             });
           });
           wrap.querySelectorAll('.btn-emp-cal').forEach((btn) => {
@@ -3851,10 +4889,17 @@
           const bagian = $('add-emp-bagian').value;
           const role = $('add-emp-role').value;
           const noHp = $('add-emp-hp').value.trim();
+          const rawPw = $('add-emp-password').value;
+          const finalPw = rawPw && rawPw.length > 0 ? rawPw : DEFAULT_PASSWORD;
 
           if (!nama) {
             showAlert('admin-pegawai-feedback', 'error', 'Nama pegawai wajib diisi.');
             $('add-emp-nama').focus();
+            return;
+          }
+          if (rawPw && rawPw.length < 4) {
+            showAlert('admin-pegawai-feedback', 'error', 'Password pegawai minimal 4 karakter (atau kosongkan untuk 123456).');
+            $('add-emp-password').focus();
             return;
           }
           if (state.employees.some((emp) => emp.nama.toLowerCase() === nama.toLowerCase())) {
@@ -3869,6 +4914,7 @@
 
           const newEmp = { nama, bagian, role, noHp };
           state.employees.push(newEmp);
+          setEmployeePassword(nama, finalPw);
           saveLocalEmployees(state.employees);
           populateEmployeeSelects();
           renderAdminPegawaiList();
@@ -3881,7 +4927,8 @@
               nama,
               bagian,
               role,
-              noHp
+              noHp,
+              password: finalPw
             });
             synced = true;
           } catch (_) {
@@ -3890,13 +4937,14 @@
 
           $('add-emp-nama').value = '';
           $('add-emp-hp').value = '';
+          $('add-emp-password').value = '';
           btn.disabled = false;
           btn.textContent = 'Tambah Pegawai';
 
           if (synced) {
-            showAlert('admin-pegawai-feedback', 'success', 'Pegawai "' + nama + '" berhasil ditambahkan dan disinkronkan ke server.');
+            showAlert('admin-pegawai-feedback', 'success', 'Pegawai "' + nama + '" berhasil ditambahkan beserta passwordnya dan disinkronkan ke server.');
           } else {
-            showAlert('admin-pegawai-feedback', 'warning', 'Pegawai "' + nama + '" tersimpan di perangkat ini. Untuk sinkron ke semua HP, tambahkan action addKaryawan di Apps Script.');
+            showAlert('admin-pegawai-feedback', 'warning', 'Pegawai "' + nama + '" & passwordnya tersimpan di perangkat ini. Untuk sinkron ke semua HP, tambahkan action addKaryawan di Apps Script.');
           }
         }
 
@@ -3909,9 +4957,15 @@
           const newBagian = form.querySelector('.edit-emp-bagian').value;
           const newRole = form.querySelector('.edit-emp-role').value;
           const newHp = form.querySelector('.edit-emp-hp').value.trim();
+          const newPwInput = form.querySelector('.edit-emp-password');
+          const newPw = newPwInput ? newPwInput.value : '';
 
           if (!newNama) {
             showAlert('admin-pegawai-feedback', 'error', 'Nama pegawai tidak boleh kosong.');
+            return;
+          }
+          if (newPw && newPw.length < 4) {
+            showAlert('admin-pegawai-feedback', 'error', 'Password baru minimal 4 karakter (atau kosongkan jika tidak diubah).');
             return;
           }
           const dup = state.employees.findIndex(
@@ -3929,6 +4983,13 @@
           const oldNama = oldEmp.nama;
           state.employees[idx] = { nama: newNama, bagian: newBagian, role: newRole, noHp: newHp };
           saveLocalEmployees(state.employees);
+
+          if (oldNama !== newNama) {
+            renameEmployeePassword(oldNama, newNama);
+          }
+          if (newPw) {
+            setEmployeePassword(newNama, newPw);
+          }
 
           // Sinkronkan draft jadwal jika nama berubah
           if (oldNama !== newNama && state.adminJadwalDraft[oldNama] !== undefined) {
@@ -3950,6 +5011,10 @@
           if (state.jadwalCal.nama === oldNama) {
             state.jadwalCal.nama = newNama;
           }
+          if (oldNama !== newNama && state.jadwalCal.drafts[oldNama]) {
+            state.jadwalCal.drafts[newNama] = state.jadwalCal.drafts[oldNama];
+            delete state.jadwalCal.drafts[oldNama];
+          }
 
           state.editingEmpIndex = -1;
           populateEmployeeSelects();
@@ -3963,7 +5028,7 @@
 
           let synced = false;
           try {
-            await apiPost({
+            const payload = {
               action: 'editKaryawan',
               admin: state.user ? state.user.nama : '',
               namaLama: oldNama,
@@ -3971,16 +5036,18 @@
               bagian: newBagian,
               role: newRole,
               noHp: newHp
-            });
+            };
+            if (newPw) payload.password = newPw;
+            await apiPost(payload);
             synced = true;
           } catch (_) {
             synced = false;
           }
 
           if (synced) {
-            showAlert('admin-pegawai-feedback', 'success', 'Data "' + newNama + '" berhasil diperbarui dan disinkronkan ke server.');
+            showAlert('admin-pegawai-feedback', 'success', 'Data "' + newNama + '" berhasil diperbarui' + (newPw ? ' (password ikut diganti)' : '') + ' dan disinkronkan ke server.');
           } else {
-            showAlert('admin-pegawai-feedback', 'warning', 'Data "' + newNama + '" diperbarui di perangkat ini. Untuk sinkron ke semua HP, tambahkan action editKaryawan di Apps Script.');
+            showAlert('admin-pegawai-feedback', 'warning', 'Data "' + newNama + '" diperbarui di perangkat ini' + (newPw ? ' (password ikut diganti)' : '') + '. Untuk sinkron ke semua HP, tambahkan action editKaryawan di Apps Script.');
           }
         }
 
@@ -3993,6 +5060,7 @@
           }
           state.employees.splice(idx, 1);
           state.deletingEmpIndex = -1;
+          deleteEmployeePassword(target.nama);
           saveLocalEmployees(state.employees);
           populateEmployeeSelects();
           renderAdminPegawaiList();
@@ -4042,6 +5110,37 @@
           if (isCal) renderAturJadwalKalender();
         }
 
+        function getEmpJadwalDrafts(nama) {
+          if (!nama) return {};
+          if (!state.jadwalCal.drafts[nama] || typeof state.jadwalCal.drafts[nama] !== 'object') {
+            return {};
+          }
+          return state.jadwalCal.drafts[nama];
+        }
+
+        function setEmpJadwalDraft(nama, ymd, shift) {
+          if (!nama || !ymd) return;
+          if (!state.jadwalCal.drafts[nama] || typeof state.jadwalCal.drafts[nama] !== 'object') {
+            state.jadwalCal.drafts[nama] = {};
+          }
+          state.jadwalCal.drafts[nama][ymd] = shift;
+        }
+
+        function getAllJadwalDraftEntries() {
+          const entries = [];
+          Object.keys(state.jadwalCal.drafts).forEach((empNama) => {
+            const byDate = state.jadwalCal.drafts[empNama];
+            if (!byDate || typeof byDate !== 'object') return;
+            Object.keys(byDate).sort().forEach((ymd) => {
+              if (byDate[ymd]) {
+                entries.push({ tanggal: ymd, nama: empNama, shift: byDate[ymd] });
+              }
+            });
+          });
+          entries.sort((a, b) => (a.nama + a.tanggal).localeCompare(b.nama + b.tanggal));
+          return entries;
+        }
+
         function renderAturJadwalKalender() {
           const wrap = $('aj-cal-container');
           if (!wrap) return;
@@ -4049,12 +5148,13 @@
           state.jadwalCal.nama = nama;
 
           if (!nama) {
-            wrap.innerHTML = '<div class="empty-state">Pilih nama pegawai di atas untuk membuka kalender dan mengatur shift.</div>';
+            wrap.innerHTML = '<div class="empty-state">Pilih nama pegawai di atas untuk membuka kalender dan memilih bagian/shift.</div>';
             return;
           }
 
           const emp = state.employees.find((e) => e.nama === nama);
-          const { year, month, drafts } = state.jadwalCal;
+          const { year, month, multiMode } = state.jadwalCal;
+          const empDrafts = getEmpJadwalDrafts(nama);
           const today = todayYMD();
           const daysInMonth = new Date(year, month + 1, 0).getDate();
           const firstDayJS = new Date(year, month, 1).getDay();
@@ -4065,6 +5165,7 @@
             state.jadwalCal.selectedYMD = today.startsWith(monthPrefix) ? today : monthPrefix + '01';
           }
           const selYMD = state.jadwalCal.selectedYMD;
+          const selSet = new Set(Array.isArray(state.jadwalCal.selectedDates) ? state.jadwalCal.selectedDates : []);
 
           const cells = [];
           for (let b = 0; b < leadingBlanks; b++) {
@@ -4075,26 +5176,29 @@
             const ymd = monthPrefix + String(d).padStart(2, '0');
             const dow = new Date(year, month, d).getDay();
             const isWknd = dow === 0 || dow === 6;
-            const hasDraft = drafts[ymd] !== undefined;
+            const hasDraft = empDrafts[ymd] !== undefined;
             const serverInfo = findShiftForUserDate(nama, ymd);
-            const activeShift = hasDraft ? drafts[ymd] : (serverInfo.hasRecord ? serverInfo.shift : '');
+            const activeShift = hasDraft ? empDrafts[ymd] : (serverInfo.hasRecord ? serverInfo.shift : '');
             const activeSched = activeShift ? getShiftSchedule(activeShift, ymd) : null;
+            const isMultiPicked = multiMode && selSet.has(ymd);
 
             let cls = 'cal-cell';
             if (isWknd) cls += ' wknd';
             if (ymd === today) cls += ' today';
-            if (ymd === selYMD) cls += ' selected';
+            if (!multiMode && ymd === selYMD) cls += ' selected';
+            if (isMultiPicked) cls += ' is-multi-selected';
             if (hasDraft) cls += ' is-dirty';
 
-            if (activeShift === 'Libur') cls += ' has-libur';
-            else if (activeShift === 'Konselor (MOD)') cls += ' has-mod';
-            else if (activeShift) cls += ' has-hadir';
+            if (activeShift) {
+              cls += ' ' + shiftCalendarClass(activeShift);
+            }
 
             const tagMain = activeShift ? shortShiftLabel(activeShift) + (hasDraft ? '*' : '') : '+';
             const tagSub = activeSched && activeShift !== 'Libur' ? activeSched.start + '-' + activeSched.end : '';
 
             cells.push(
               '<button type="button" class="' + cls + '" data-aj-ymd="' + esc(ymd) + '">' +
+                (isMultiPicked ? '<span class="cal-check" aria-hidden="true">✓</span>' : '') +
                 '<span class="cal-day-num tabular">' + d + '</span>' +
                 '<span class="cal-tag">' + esc(tagMain) + '</span>' +
                 (tagSub ? '<span class="cal-tag-sub tabular">' + esc(tagSub) + '</span>' : '') +
@@ -4102,33 +5206,99 @@
             );
           }
 
-          // Info tanggal yang sedang dipilih untuk edit/pilih shift
-          const selHasDraft = drafts[selYMD] !== undefined;
-          const selServer = findShiftForUserDate(nama, selYMD);
-          const selCurrentShift = selHasDraft ? drafts[selYMD] : (selServer.hasRecord ? selServer.shift : '');
-          const selCurrentSched = selCurrentShift ? getShiftSchedule(selCurrentShift, selYMD) : null;
-          const dirtyKeys = Object.keys(drafts).sort();
+          // Target tanggal aktif: 1 tanggal atau banyak tanggal
+          const targetDates = multiMode ? Array.from(selSet).sort() : [selYMD];
+          const primaryYMD = targetDates[0] || selYMD;
+          const selHasDraft = empDrafts[primaryYMD] !== undefined;
+          const selServer = findShiftForUserDate(nama, primaryYMD);
+          const selCurrentShift = selHasDraft ? empDrafts[primaryYMD] : (selServer.hasRecord ? selServer.shift : '');
+          const selCurrentSched = selCurrentShift ? getShiftSchedule(selCurrentShift, primaryYMD) : null;
+
+          // Ringkasan semua draft lintas pegawai sebelum Simpan Final
+          const allDraftEntries = getAllJadwalDraftEntries();
+          const draftByEmp = {};
+          allDraftEntries.forEach((en) => {
+            if (!draftByEmp[en.nama]) draftByEmp[en.nama] = [];
+            draftByEmp[en.nama].push(en);
+          });
+          const draftEmpNames = Object.keys(draftByEmp);
+
+          // Jika multi-mode dan semua target punya shift sama, tandai tombol shift itu
+          let commonShift = '';
+          if (multiMode && targetDates.length > 0) {
+            const shiftsInSel = targetDates.map((d) => {
+              if (empDrafts[d] !== undefined) return empDrafts[d];
+              const srv = findShiftForUserDate(nama, d);
+              return srv.hasRecord ? srv.shift : '';
+            });
+            if (shiftsInSel[0] && shiftsInSel.every((s) => s === shiftsInSel[0])) {
+              commonShift = shiftsInSel[0];
+            }
+          } else if (!multiMode) {
+            commonShift = selCurrentShift;
+          }
 
           const shiftButtonsHtml = SHIFT_OPTIONS.map((opt) => {
-            const sched = getShiftSchedule(opt, selYMD);
-            const isSel = opt === selCurrentShift;
+            const sched = getShiftSchedule(opt, primaryYMD);
+            const isSel = opt === commonShift;
             let selClass = '';
             if (isSel) {
               if (opt === 'Libur') selClass = ' selected-libur';
               else if (opt === 'Konselor (MOD)') selClass = ' selected';
+              else if (opt === 'Program Manager') selClass = ' selected-pm';
               else selClass = ' selected-green';
             }
             return (
               '<button type="button" class="shift-pick-btn' + selClass + '" data-pick-shift="' + esc(opt) + '">' +
                 '<strong>' + esc(opt) + '</strong>' +
-                '<small class="tabular">' + esc(opt === 'Libur' ? 'Tidak wajib presensi' : sched.label) + '</small>' +
+                '<small class="tabular">' + esc(opt === 'Libur' ? 'Tidak wajib presensi (Merah)' : sched.label) + '</small>' +
               '</button>'
             );
           }).join('');
 
-          const defaultApplyShift = selCurrentShift || defaultShiftForEmployee(emp);
+          const defaultApplyShift = commonShift || defaultShiftForEmployee(emp);
+
+          const previewDatesText = multiMode
+            ? (targetDates.length === 0
+                ? 'Ketuk tanggal di kalender untuk memilih (bisa lebih dari satu).'
+                : targetDates.slice(0, 6).map((d) => Number(d.slice(8, 10))).join(', ') +
+                  (targetDates.length > 6 ? ', ...' : '') + ' ' + BULAN_PANJANG_ID[month])
+            : '';
+
+          const finalBarHtml = allDraftEntries.length > 0
+            ? '<div class="dirty-bar">' +
+                '<div class="draft-summary-head">' +
+                  '<span class="tabular">Draft siap disimpan: ' + allDraftEntries.length + ' tanggal · ' + draftEmpNames.length + ' pegawai</span>' +
+                  '<button type="button" id="btn-aj-discard" class="btn btn-outline btn-sm-inline">Batal Semua Draft</button>' +
+                '</div>' +
+                '<div class="draft-summary-list">' +
+                  draftEmpNames.map((empName) =>
+                    '<span class="draft-chip">' +
+                      '<button type="button" class="draft-chip-link" data-jump-emp="' + esc(empName) + '">' +
+                        esc(empName) + ' (' + draftByEmp[empName].length + ')' +
+                      '</button>' +
+                      '<button type="button" class="draft-chip-btn" aria-label="Hapus draft ' + esc(empName) + '" data-clear-emp="' + esc(empName) + '">×</button>' +
+                    '</span>'
+                  ).join('') +
+                '</div>' +
+                '<button type="button" id="btn-aj-save-final" class="btn btn-green">💾 Simpan Final ke Drive (' + allDraftEntries.length + ' Perubahan)</button>' +
+              '</div>'
+            : '<div class="dirty-bar-empty">Pilih tanggal dan bagian/shift untuk satu atau beberapa pegawai. Data baru dikirim ke Drive/Sheet saat menekan <strong>Simpan Final</strong>.</div>';
 
           wrap.innerHTML =
+            '<div class="view-toggle" role="tablist" aria-label="Mode pilih tanggal">' +
+              '<button type="button" id="aj-select-single" class="view-toggle-btn' + (!multiMode ? ' active' : '') + '">Pilih 1 Tanggal</button>' +
+              '<button type="button" id="aj-select-multi" class="view-toggle-btn' + (multiMode ? ' active' : '') + '">Pilih Banyak Tanggal</button>' +
+            '</div>' +
+            (multiMode
+              ? '<div class="cal-quick-row">' +
+                  '<button type="button" class="cal-quick-btn" data-quick-pick="weekday">Pilih Sen–Jum</button>' +
+                  '<button type="button" class="cal-quick-btn" data-quick-pick="sat">Pilih Sabtu</button>' +
+                  '<button type="button" class="cal-quick-btn" data-quick-pick="sun">Pilih Minggu</button>' +
+                  '<button type="button" class="cal-quick-btn" data-quick-pick="all">Semua Bulan Ini</button>' +
+                  '<button type="button" class="cal-quick-btn" data-quick-pick="clear">Bersihkan Pilihan</button>' +
+                '</div>'
+              : '') +
             '<div class="cal-toolbar">' +
               '<div class="cal-nav-group">' +
                 '<button type="button" class="cal-nav-btn aj-prev" aria-label="Bulan sebelumnya">◀</button>' +
@@ -4148,34 +5318,66 @@
             '</div>' +
             '<div class="cal-grid">' + cells.join('') + '</div>' +
             '<div class="cal-legend">' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--green-soft);border-color:var(--green-border)"></i>Shift Kerja</span>' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--purple-soft);border-color:var(--purple-border)"></i>MOD</span>' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="background:#F1F3EF;border-color:#E0E4DD"></i>Libur</span>' +
-              '<span class="cal-legend-item"><i class="cal-swatch" style="border:2px dashed var(--purple);background:#fff"></i>Diubah (*)</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--danger-soft);border-color:var(--danger-border)"></i>Libur (Merah)</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--purple-soft);border-color:var(--purple-border)"></i>MOD (Ungu)</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--blue-soft);border-color:var(--blue-border)"></i>Program Manager (Biru Muda)</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="background:var(--green-soft);border-color:var(--green-border)"></i>Konselor Aktif / Admin / Umum (Hijau)</span>' +
+              '<span class="cal-legend-item"><i class="cal-swatch" style="border:2px dashed var(--purple);background:#fff"></i>Draft belum disimpan (*)</span>' +
             '</div>' +
             '<div class="cal-detail-card">' +
               '<div class="section-head" style="margin-bottom:6px">' +
-                '<h3 class="cal-detail-title tabular" style="margin:0">' + esc(formatTanggalID(selYMD, true)) + '</h3>' +
-                '<span class="status-text ' + (selCurrentShift ? statusClass(selCurrentShift === 'Libur' ? 'Libur' : (selCurrentShift === 'Konselor (MOD)' ? 'MOD' : 'Tepat')) : 'status-menunggu') + '">' +
-                  esc(selCurrentShift ? (selCurrentShift === 'Libur' ? 'Libur' : selCurrentSched.start + '-' + selCurrentSched.end) : 'Belum diatur') +
-                '</span>' +
+                '<h3 class="cal-detail-title tabular" style="margin:0">' +
+                  esc(multiMode ? targetDates.length + ' tanggal dipilih' : formatTanggalID(selYMD, true)) +
+                '</h3>' +
+                (!multiMode
+                  ? '<span class="status-text ' + (selCurrentShift ? statusClass(selCurrentShift) : 'status-menunggu') + '">' +
+                      esc(selCurrentShift ? (selCurrentShift === 'Libur' ? 'Libur' : selCurrentSched.start + '-' + selCurrentSched.end) : 'Belum diatur') +
+                    '</span>'
+                  : '') +
               '</div>' +
-              '<p class="helper-text" style="margin:0 0 8px">Pegawai: <strong>' + esc(nama) + '</strong> · Ketuk salah satu shift untuk memilih/mengedit tanggal ini.</p>' +
+              '<p class="helper-text" style="margin:0 0 8px">' +
+                'Pegawai: <strong>' + esc(nama) + '</strong> · ' +
+                (multiMode
+                  ? esc(previewDatesText)
+                  : 'Pilih bagian/shift di bawah untuk dimasukkan ke draft.') +
+              '</p>' +
               '<div class="shift-pick-grid">' + shiftButtonsHtml + '</div>' +
-              '<div class="action-pair" style="margin-top:6px">' +
-                '<button type="button" id="btn-aj-save-day" class="btn btn-green">💾 Simpan Tanggal Ini</button>' +
-                '<button type="button" id="btn-aj-fill-weekday" class="btn btn-outline-purple">Isi "' + esc(shortShiftLabel(defaultApplyShift)) + '" Sen-Jum</button>' +
-              '</div>' +
+              (!multiMode
+                ? '<button type="button" id="btn-aj-fill-weekday" class="btn btn-outline-purple">Masukkan "' + esc(shortShiftLabel(defaultApplyShift)) + '" Sen-Jum ke Draft</button>'
+                : '') +
             '</div>' +
-            (dirtyKeys.length > 0
-              ? '<div class="dirty-bar">' +
-                  '<span class="tabular">' + dirtyKeys.length + ' tanggal diubah (belum disimpan)</span>' +
-                  '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-                    '<button type="button" id="btn-aj-save-all" class="btn btn-green btn-sm-inline">💾 Simpan Semua (' + dirtyKeys.length + ')</button>' +
-                    '<button type="button" id="btn-aj-discard" class="btn btn-outline btn-sm-inline">Batal</button>' +
-                  '</div>' +
-                '</div>'
-              : '');
+            finalBarHtml;
+
+          $('aj-select-single').addEventListener('click', () => {
+            state.jadwalCal.multiMode = false;
+            renderAturJadwalKalender();
+          });
+          $('aj-select-multi').addEventListener('click', () => {
+            state.jadwalCal.multiMode = true;
+            if (!state.jadwalCal.selectedDates.length && state.jadwalCal.selectedYMD) {
+              state.jadwalCal.selectedDates = [state.jadwalCal.selectedYMD];
+            }
+            renderAturJadwalKalender();
+          });
+
+          wrap.querySelectorAll('[data-quick-pick]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const kind = btn.dataset.quickPick;
+              const picked = [];
+              if (kind !== 'clear') {
+                for (let d = 1; d <= daysInMonth; d++) {
+                  const dow = new Date(year, month, d).getDay();
+                  const ymd = monthPrefix + String(d).padStart(2, '0');
+                  if (kind === 'weekday' && dow >= 1 && dow <= 5) picked.push(ymd);
+                  else if (kind === 'sat' && dow === 6) picked.push(ymd);
+                  else if (kind === 'sun' && dow === 0) picked.push(ymd);
+                  else if (kind === 'all') picked.push(ymd);
+                }
+              }
+              state.jadwalCal.selectedDates = picked;
+              renderAturJadwalKalender();
+            });
+          });
 
           wrap.querySelector('.aj-prev').addEventListener('click', () => {
             state.jadwalCal.month--;
@@ -4183,6 +5385,7 @@
               state.jadwalCal.month = 11;
               state.jadwalCal.year--;
             }
+            state.jadwalCal.selectedDates = [];
             renderAturJadwalKalender();
           });
           wrap.querySelector('.aj-next').addEventListener('click', () => {
@@ -4191,6 +5394,7 @@
               state.jadwalCal.month = 0;
               state.jadwalCal.year++;
             }
+            state.jadwalCal.selectedDates = [];
             renderAturJadwalKalender();
           });
           wrap.querySelector('.aj-today').addEventListener('click', () => {
@@ -4198,55 +5402,82 @@
             state.jadwalCal.year = now.getFullYear();
             state.jadwalCal.month = now.getMonth();
             state.jadwalCal.selectedYMD = todayYMD();
+            state.jadwalCal.selectedDates = state.jadwalCal.multiMode ? [todayYMD()] : [];
             renderAturJadwalKalender();
           });
           wrap.querySelectorAll('[data-aj-ymd]').forEach((cell) => {
             cell.addEventListener('click', () => {
-              state.jadwalCal.selectedYMD = cell.dataset.ajYmd;
+              const clicked = cell.dataset.ajYmd;
+              if (state.jadwalCal.multiMode) {
+                const list = new Set(state.jadwalCal.selectedDates);
+                if (list.has(clicked)) list.delete(clicked);
+                else list.add(clicked);
+                state.jadwalCal.selectedDates = Array.from(list).sort();
+              } else {
+                state.jadwalCal.selectedYMD = clicked;
+              }
               renderAturJadwalKalender();
             });
           });
           wrap.querySelectorAll('[data-pick-shift]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              state.jadwalCal.drafts[selYMD] = btn.dataset.pickShift;
-              showAlert('admin-jadwal-feedback', '', '');
+              const chosenShift = btn.dataset.pickShift;
+              if (state.jadwalCal.multiMode) {
+                const list = state.jadwalCal.selectedDates;
+                if (!list.length) {
+                  showAlert('admin-jadwal-feedback', 'warning', 'Pilih minimal 1 tanggal di kalender terlebih dahulu.');
+                  return;
+                }
+                list.forEach((ymd) => {
+                  setEmpJadwalDraft(nama, ymd, chosenShift);
+                });
+                showAlert('admin-jadwal-feedback', 'info', 'Draft "' + chosenShift + '" ditambahkan untuk ' + nama + ' (' + list.length + ' tanggal). Lanjutkan memilih pegawai/bagian lain, lalu tekan "Simpan Final".');
+              } else {
+                setEmpJadwalDraft(nama, selYMD, chosenShift);
+                showAlert('admin-jadwal-feedback', 'info', 'Draft "' + chosenShift + '" ditambahkan untuk ' + nama + ' pada ' + formatTanggalID(selYMD, true) + '. Tekan "Simpan Final" jika semua sudah selesai.');
+              }
               renderAturJadwalKalender();
             });
           });
 
-          const saveDayBtn = $('btn-aj-save-day');
-          if (saveDayBtn) {
-            saveDayBtn.addEventListener('click', () => {
-              const shiftToSave = state.jadwalCal.drafts[selYMD] || selCurrentShift || defaultShiftForEmployee(emp);
-              saveJadwalEntries([{ tanggal: selYMD, nama, shift: shiftToSave }], saveDayBtn, true);
-            });
-          }
-
           const fillBtn = $('btn-aj-fill-weekday');
           if (fillBtn) {
             fillBtn.addEventListener('click', () => {
-              const fillShift = state.jadwalCal.drafts[selYMD] || selCurrentShift || defaultShiftForEmployee(emp);
+              const fillShift = empDrafts[selYMD] || selCurrentShift || defaultShiftForEmployee(emp);
               for (let d = 1; d <= daysInMonth; d++) {
                 const dow = new Date(year, month, d).getDay();
                 if (dow >= 1 && dow <= 5) {
                   const ymd = monthPrefix + String(d).padStart(2, '0');
-                  state.jadwalCal.drafts[ymd] = fillShift;
+                  setEmpJadwalDraft(nama, ymd, fillShift);
                 }
               }
-              showAlert('admin-jadwal-feedback', 'info', 'Draft shift "' + fillShift + '" diterapkan ke Senin–Jumat bulan ini. Tekan "Simpan Semua" untuk menyimpan ke server.');
+              showAlert('admin-jadwal-feedback', 'info', 'Draft "' + fillShift + '" diterapkan ke Senin–Jumat bulan ini untuk ' + nama + '. Belum dikirim — tekan "Simpan Final" jika semua sudah selesai.');
               renderAturJadwalKalender();
             });
           }
 
-          const saveAllBtn = $('btn-aj-save-all');
-          if (saveAllBtn) {
-            saveAllBtn.addEventListener('click', () => {
-              const entries = Object.keys(state.jadwalCal.drafts).sort().map((ymd) => ({
-                tanggal: ymd,
-                nama,
-                shift: state.jadwalCal.drafts[ymd]
-              }));
-              saveJadwalEntries(entries, saveAllBtn, false);
+          wrap.querySelectorAll('[data-jump-emp]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.dataset.jumpEmp;
+              state.jadwalCal.nama = target;
+              $('aj-cal-nama').value = target;
+              state.jadwalCal.selectedDates = [];
+              renderAturJadwalKalender();
+            });
+          });
+
+          wrap.querySelectorAll('[data-clear-emp]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              delete state.jadwalCal.drafts[btn.dataset.clearEmp];
+              renderAturJadwalKalender();
+            });
+          });
+
+          const saveFinalBtn = $('btn-aj-save-final');
+          if (saveFinalBtn) {
+            saveFinalBtn.addEventListener('click', () => {
+              const entries = getAllJadwalDraftEntries();
+              saveJadwalEntries(entries, saveFinalBtn);
             });
           }
 
@@ -4260,12 +5491,12 @@
           }
         }
 
-        async function saveJadwalEntries(entries, triggerBtn, isSingleDay) {
+        async function saveJadwalEntries(entries, triggerBtn) {
           if (!entries || entries.length === 0) return;
           const oldText = triggerBtn ? triggerBtn.textContent : '';
           if (triggerBtn) {
             triggerBtn.disabled = true;
-            triggerBtn.textContent = 'Mengirim...';
+            triggerBtn.textContent = 'Menyimpan Final...';
           }
           showAlert('admin-jadwal-feedback', '', '');
 
@@ -4278,21 +5509,26 @@
               jadwal: entries
             });
 
-            // Hapus dari drafts yang sudah berhasil tersimpan
+            const uniqueEmps = Array.from(new Set(entries.map((en) => en.nama)));
             entries.forEach((en) => {
-              delete state.jadwalCal.drafts[en.tanggal];
+              if (state.jadwalCal.drafts[en.nama]) {
+                delete state.jadwalCal.drafts[en.nama][en.tanggal];
+                if (Object.keys(state.jadwalCal.drafts[en.nama]).length === 0) {
+                  delete state.jadwalCal.drafts[en.nama];
+                }
+              }
             });
 
-            // Muat ulang sheet Jadwal dari server
             state.sheets.jadwal = await loadSheetData('Jadwal').catch(() => state.sheets.jadwal);
             updateGreetingAndShift();
             renderJadwalSaya();
             renderAturJadwalKalender();
 
-            const msg = isSingleDay
-              ? 'Jadwal ' + entries[0].nama + ' pada ' + formatTanggalID(entries[0].tanggal, true) + ' disimpan sebagai "' + entries[0].shift + '".'
-              : 'Berhasil menyimpan ' + entries.length + ' perubahan jadwal untuk ' + entries[0].nama + '.';
-            showAlert('admin-jadwal-feedback', 'success', msg);
+            showAlert(
+              'admin-jadwal-feedback',
+              'success',
+              'Simpan Final berhasil! ' + entries.length + ' jadwal untuk ' + uniqueEmps.length + ' pegawai telah dikirim ke Drive/Sheet.'
+            );
           } catch (err) {
             showAlert('admin-jadwal-feedback', 'error', 'Gagal menyimpan jadwal: ' + err.message);
             if (triggerBtn) {
@@ -4442,7 +5678,7 @@
             showAlert('admin-jadwal-feedback', 'error', 'Gagal menyimpan jadwal: ' + err.message);
           } finally {
             btn.disabled = false;
-            btn.textContent = '💾 Simpan Semua Jadwal Tanggal Ini';
+            btn.textContent = '💾 Simpan Final Jadwal Tanggal Ini';
           }
         }
 
@@ -4780,8 +6016,73 @@
         // BIND EVENTS & INIT
         // ============================================================
         function bindEvents() {
-          $('btn-login').addEventListener('click', handleLogin);
+          $('form-login').addEventListener('submit', handleLogin);
           $('btn-logout').addEventListener('click', handleLogout);
+
+          // Tombol tampil/sembunyikan password
+          document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const input = $(btn.dataset.togglePw);
+              if (!input) return;
+              const showing = input.type === 'text';
+              input.type = showing ? 'password' : 'text';
+              btn.textContent = showing ? 'Lihat' : 'Tutup';
+            });
+          });
+
+          // Ubah password pribadi (semua pegawai)
+          $('btn-toggle-my-pw').addEventListener('click', () => {
+            const panel = $('panel-ubah-password');
+            panel.classList.toggle('hidden');
+            showAlert('my-pw-feedback', '', '');
+            if (!panel.classList.contains('hidden')) {
+              $('my-pw-old').focus();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+          $('btn-close-my-pw').addEventListener('click', () => {
+            $('panel-ubah-password').classList.add('hidden');
+            showAlert('my-pw-feedback', '', '');
+          });
+          $('form-my-pw').addEventListener('submit', handleChangeMyPassword);
+
+          // Gerbang password Admin & Pengaturan Admin
+          $('form-admin-gate').addEventListener('submit', handleAdminUnlock);
+          $('btn-admin-lock').addEventListener('click', handleAdminLock);
+          $('form-admin-pw').addEventListener('submit', handleChangeAdminPassword);
+          $('btn-settings-open-my-pw').addEventListener('click', () => {
+            $('panel-ubah-password').classList.remove('hidden');
+            showAlert('my-pw-feedback', '', '');
+            $('my-pw-old').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          $('btn-settings-goto-pegawai').addEventListener('click', () => switchAdminTab('pegawai'));
+          $('btn-copy-gs').addEventListener('click', async () => {
+            const box = $('gs-code-box');
+            const btn = $('btn-copy-gs');
+            const text = box ? box.value : '';
+            let copied = false;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+                copied = true;
+              }
+            } catch (_) {}
+            if (!copied && box) {
+              try {
+                box.focus();
+                box.select();
+                copied = document.execCommand('copy');
+              } catch (_) {}
+            }
+            if (copied) {
+              btn.textContent = 'Tersalin!';
+              showAlert('copy-gs-feedback', 'success', 'Kode Code.gs berhasil disalin. Tempel di Extensions → Apps Script lalu Deploy Versi Baru.');
+              setTimeout(() => { btn.textContent = 'Salin Kode GS'; }, 2000);
+            } else {
+              showAlert('copy-gs-feedback', 'warning', 'Silakan tekan lama / Ctrl+A lalu Ctrl+C pada kotak kode di bawah.');
+            }
+          });
 
           document.querySelectorAll('.nav-btn').forEach((btn) => {
             btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -4835,7 +6136,7 @@
           $('aj-mode-bulk').addEventListener('click', () => setAJMode('bulk'));
           $('aj-cal-nama').addEventListener('change', (e) => {
             state.jadwalCal.nama = e.target.value;
-            state.jadwalCal.drafts = {};
+            state.jadwalCal.selectedDates = [];
             showAlert('admin-jadwal-feedback', '', '');
             renderAturJadwalKalender();
           });
@@ -4910,123 +6211,7 @@
           // Admin F: Kelola Pegawai & Pintasan
           $('form-tambah-pegawai').addEventListener('submit', handleAddEmployee);
           $('btn-reset-pegawai').addEventListener('click', resetEmployeesFromServer);
-          $('btn-greet-kelola').addEventListener('click', () => {
-            switchTab('admin');
-            switchAdminTab('pegawai');
-          });
           $('btn-jadwal-goto-pegawai').addEventListener('click', () => switchAdminTab('pegawai'));
-
-          // Quick Tambah / Edit Pegawai di halaman Login
-          $('btn-toggle-login-emp').addEventListener('click', () => {
-            $('login-emp-drawer').classList.toggle('hidden');
-            showAlert('login-emp-feedback', '', '');
-          });
-          $('login-edit-pilih').addEventListener('change', (e) => {
-            $('login-edit-nama').value = e.target.value || '';
-          });
-          $('form-login-add-emp').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const nama = $('login-add-nama').value.trim();
-            const bagian = $('login-add-bagian').value;
-            const role = $('login-add-role').value;
-            if (!nama) {
-              showAlert('login-emp-feedback', 'error', 'Nama pegawai baru wajib diisi.');
-              $('login-add-nama').focus();
-              return;
-            }
-            if (state.employees.some((emp) => emp.nama.toLowerCase() === nama.toLowerCase())) {
-              showAlert('login-emp-feedback', 'error', 'Nama "' + nama + '" sudah ada di daftar.');
-              return;
-            }
-            const btn = $('btn-login-add-emp');
-            btn.disabled = true;
-            btn.textContent = 'Menyimpan...';
-            state.employees.push({ nama, bagian, role, noHp: '' });
-            saveLocalEmployees(state.employees);
-            populateEmployeeSelects();
-            $('login-nama').value = nama;
-
-            let synced = false;
-            try {
-              await apiPost({ action: 'addKaryawan', nama, bagian, role, noHp: '' });
-              synced = true;
-            } catch (_) {}
-
-            $('login-add-nama').value = '';
-            btn.disabled = false;
-            btn.textContent = 'Simpan Pegawai Baru';
-            showAlert(
-              'login-emp-feedback',
-              synced ? 'success' : 'warning',
-              synced
-                ? 'Pegawai "' + nama + '" berhasil ditambahkan & disinkronkan ke server.'
-                : 'Pegawai "' + nama + '" ditambahkan di perangkat ini dan sudah dipilih di dropdown.'
-            );
-          });
-          $('form-login-edit-emp').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const oldNama = $('login-edit-pilih').value;
-            const newNama = $('login-edit-nama').value.trim();
-            if (!oldNama) {
-              showAlert('login-emp-feedback', 'error', 'Pilih pegawai yang ingin diubah namanya.');
-              return;
-            }
-            if (!newNama) {
-              showAlert('login-emp-feedback', 'error', 'Nama baru tidak boleh kosong.');
-              return;
-            }
-            const idx = state.employees.findIndex((emp) => emp.nama === oldNama);
-            if (idx === -1) return;
-            const dup = state.employees.findIndex(
-              (emp, i) => i !== idx && emp.nama.toLowerCase() === newNama.toLowerCase()
-            );
-            if (dup !== -1) {
-              showAlert('login-emp-feedback', 'error', 'Nama "' + newNama + '" sudah dipakai pegawai lain.');
-              return;
-            }
-            const btn = $('btn-login-edit-emp');
-            btn.disabled = true;
-            btn.textContent = 'Menyimpan...';
-            const updated = { ...state.employees[idx], nama: newNama };
-            state.employees[idx] = updated;
-            saveLocalEmployees(state.employees);
-            if (state.adminJadwalDraft[oldNama] !== undefined) {
-              state.adminJadwalDraft[newNama] = state.adminJadwalDraft[oldNama];
-              delete state.adminJadwalDraft[oldNama];
-            }
-            if (state.calAdmin.nama === oldNama) {
-              state.calAdmin.nama = newNama;
-            }
-            if (state.jadwalCal.nama === oldNama) {
-              state.jadwalCal.nama = newNama;
-            }
-            populateEmployeeSelects();
-            $('login-nama').value = newNama;
-            $('login-edit-pilih').value = newNama;
-
-            let synced = false;
-            try {
-              await apiPost({
-                action: 'editKaryawan',
-                namaLama: oldNama,
-                nama: newNama,
-                bagian: updated.bagian,
-                role: updated.role,
-                noHp: updated.noHp || ''
-              });
-              synced = true;
-            } catch (_) {}
-
-            btn.disabled = false;
-            btn.textContent = 'Simpan Perubahan Nama';
-            showAlert(
-              'login-emp-feedback',
-              synced ? 'success' : 'warning',
-              synced
-                ? 'Nama diubah dari "' + oldNama + '" menjadi "' + newNama + '" & disinkronkan ke server.'
-                : 'Nama diubah dari "' + oldNama + '" menjadi "' + newNama + '" di perangkat ini.'
-            );
-          });
 
           // Admin G: Kalender Per Orang
           $('admin-kalender-nama').addEventListener('change', (e) => {
