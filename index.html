@@ -956,6 +956,59 @@
         border-radius: var(--radius-sm);
         margin-bottom: 14px;
       }
+      .view-toggle.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .bulk-name-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .bulk-name-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-muted);
+        transition: border-color 140ms ease, background-color 140ms ease;
+      }
+      .bulk-name-row.is-changed {
+        border-color: var(--purple);
+        background: var(--purple-soft);
+      }
+      .bulk-name-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .bulk-name-old {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--purple-dark);
+      }
+      @media (min-width: 640px) {
+        .bulk-name-row {
+          flex-direction: row;
+          align-items: center;
+          gap: 12px;
+        }
+        .bulk-name-meta {
+          min-width: 190px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2px;
+        }
+        .bulk-name-input-wrap {
+          flex: 1;
+        }
+      }
       .view-toggle-btn {
         min-height: 44px;
         border: none;
@@ -1976,7 +2029,7 @@
             <button type="button" class="admin-tab" data-admin-tab="cuti">Approve Cuti</button>
             <button type="button" class="admin-tab" data-admin-tab="edit">Edit Presensi</button>
             <button type="button" class="admin-tab" data-admin-tab="rekap">Rekap Hari Ini</button>
-            <button type="button" class="admin-tab" data-admin-tab="pegawai">Kelola Pegawai</button>
+            <button type="button" class="admin-tab" data-admin-tab="pegawai">Edit Nama</button>
             <button type="button" class="admin-tab" data-admin-tab="kalender">Kalender</button>
             <button type="button" class="admin-tab" data-admin-tab="pengaturan">Pengaturan</button>
           </div>
@@ -2204,15 +2257,35 @@
         <div id="admin-panel-pegawai" class="admin-subpanel card hidden">
           <div class="section-head">
             <div>
-              <h2 class="card-title" id="pegawai-panel-title">F. Kelola Pegawai</h2>
-              <p class="card-subtitle" style="margin-bottom:0">Tambah pegawai baru atau edit nama, bagian, role, dan nomor HP.</p>
+              <h2 class="card-title" id="pegawai-panel-title">F. Edit Nama &amp; Kelola Pegawai</h2>
+              <p class="card-subtitle" style="margin-bottom:0">Ubah nama seluruh pegawai sekaligus, kelola password/detail pegawai, atau tambah pegawai baru.</p>
             </div>
             <button id="btn-reset-pegawai" type="button" class="btn btn-outline btn-sm-inline">Muat Ulang dari Sheet</button>
           </div>
 
+          <div class="view-toggle cols-3" role="tablist" aria-label="Menu kelola pegawai">
+            <button id="peg-mode-names" type="button" class="view-toggle-btn active">Edit Nama Semua</button>
+            <button id="peg-mode-detail" type="button" class="view-toggle-btn">Detail &amp; Password</button>
+            <button id="peg-mode-add" type="button" class="view-toggle-btn">+ Tambah Pegawai</button>
+          </div>
+
           <div id="admin-pegawai-feedback" class="alert hidden" role="alert"></div>
 
-          <form id="form-tambah-pegawai" style="margin-bottom:18px" novalidate>
+          <!-- VIEW 1: EDIT NAMA SEMUA PEGAWAI (LANGSUNG TERBUKA) -->
+          <form id="peg-view-names" novalidate>
+            <p class="helper-text" style="margin:0 0 12px">Ketik nama baru langsung di kotak tiap pegawai, lalu tekan <strong>Simpan Semua Perubahan Nama</strong>. Password, jadwal draft, dan akun login ikut menyesuaikan otomatis.</p>
+            <div id="peg-bulk-name-list" class="bulk-name-list"></div>
+            <button id="btn-save-bulk-names" type="submit" class="btn btn-green">Simpan Semua Perubahan Nama</button>
+          </form>
+
+          <!-- VIEW 2: DETAIL, PASSWORD, KALENDER & HAPUS -->
+          <div id="peg-view-detail" class="hidden">
+            <h3 class="card-title" style="font-size:15.5px;margin-bottom:10px" id="pegawai-list-heading">Daftar Pegawai</h3>
+            <div id="admin-pegawai-list" class="item-list"></div>
+          </div>
+
+          <!-- VIEW 3: TAMBAH PEGAWAI BARU -->
+          <form id="form-tambah-pegawai" class="hidden" novalidate>
             <h3 class="card-title" style="font-size:15.5px;margin-bottom:10px">Tambah Pegawai Baru</h3>
             <div class="form-grid-2">
               <div class="field">
@@ -2251,11 +2324,6 @@
             </div>
             <button id="btn-tambah-pegawai" type="submit" class="btn btn-green">Tambah Pegawai</button>
           </form>
-
-          <hr class="divider" />
-
-          <h3 class="card-title" style="font-size:15.5px;margin-bottom:10px" id="pegawai-list-heading">Daftar Pegawai</h3>
-          <div id="admin-pegawai-list" class="item-list"></div>
         </div>
 
         <!-- G. KALENDER PER ORANG -->
@@ -2342,27 +2410,124 @@
             <div class="section-head">
               <div>
                 <h3 class="card-title" style="font-size:15.5px;margin-bottom:4px">Kode Google Apps Script (Code.gs)</h3>
-                <p class="helper-text" style="margin:0">Sudah disesuaikan dengan radius <strong>50m</strong>, Simpan Final batch jadwal, tambah/edit/hapus pegawai + password, cuti, MOD, dan koreksi presensi.</p>
+                <p class="helper-text" style="margin:0">Versi tampilan <strong>berkop Yayasan Nawasena Arsa Indonesia</strong> di semua <strong>6 sheet</strong> (<code>Karyawan</code>, <code>Presensi</code>, <code>Cuti</code>, <code>Jadwal</code>, <code>Jadwal_MOD</code>, <code>Config</code>) dengan warna brand ungu &amp; hijau lime, badge status otomatis, tab berwarna, serta sheet <strong>Jadwal</strong> dengan nama pegawai ke bawah &amp; tanggal 01–31 menyamping di atas.</p>
               </div>
               <button id="btn-copy-gs" type="button" class="btn btn-green btn-sm-inline">Salin Kode GS</button>
             </div>
             <div id="copy-gs-feedback" class="alert hidden" role="status"></div>
             <ol class="guide-steps" style="margin-bottom:12px">
               <li>Buka Google Spreadsheet Dashboard → menu <strong>Extensions → Apps Script</strong>.</li>
-              <li>Hapus kode lama di <code>Code.gs</code>, lalu tempel (paste) seluruh kode di bawah ini dan simpan.</li>
-              <li>Klik <strong>Deploy → Manage deployments → Edit (ikon pensil) → Version: New version → Deploy</strong> agar URL Web App tetap sama.</li>
+              <li>Hapus kode lama di <code>Code.gs</code>, lalu tempel kode baru ini dan simpan (<strong>Ctrl+S</strong>).</li>
+              <li>Klik <strong>Deploy → Manage deployments → Edit (ikon pensil) → Version: New version → Deploy</strong>.</li>
+              <li>Pilih fungsi <code>setup6Sheet</code> di toolbar Apps Script lalu klik <strong>Run</strong>. Semua 6 sheet langsung dihiasi kop atas yayasan, deskripsi bagian sheet, warna brand, status badge, dan jadwal horizontal tanpa menghapus data lama.</li>
             </ol>
             <textarea id="gs-code-box" class="code-gs-box" readonly aria-label="Kode Google Apps Script Code.gs">// ============================================================
-// PRESENSI NAWASENA - GOOGLE APPS SCRIPT (Code.gs)
-// Radius 50m | Simpan Final Batch Jadwal | CRUD Pegawai + Password
+// YAYASAN NAWASENA ARSA INDONESIA - GOOGLE APPS SCRIPT (Code.gs)
+// HANYA 6 SHEET: Karyawan, Presensi, Cuti, Jadwal, Jadwal_MOD, Config
+// Tampilan Profesional Berkop Yayasan + Warna Brand NAI (Ungu &amp; Hijau Lime)
+// Sheet Jadwal: Nama Pegawai ke bawah (kiri), Tanggal 01-31 menyamping (atas)
 // ============================================================
+
 const SPREADSHEET_ID = '1Cv0wDlsaCEvRTm4auIfxyAOl5DBjiZqNViSNxy4ywM4';
-const FOLDER_MASUK_ID = '1S4qaEOlhdHQdiJSn7sAnQhU7L_1_tcY3';
-const FOLDER_PULANG_ID = '1tgHCn7mNHs2HwDdNZcGSGQdXzuB5yzEC';
-const YAYASAN_LAT = -7.8197548;
-const YAYASAN_LNG = 112.7242632;
-const RADIUS_METER = 50;
-const TZ = 'Asia/Jakarta';
+const YAYASAN_NAME = 'YAYASAN NAWASENA ARSA INDONESIA';
+
+const DEFAULT_CONFIG = {
+  YAYASAN_LAT: '-7.8197548',
+  YAYASAN_LNG: '112.7242632',
+  RADIUS_METER: '50',
+  FOLDER_MASUK_ID: '1S4qaEOlhdHQdiJSn7sAnQhU7L_1_tcY3',
+  FOLDER_PULANG_ID: '1tgHCn7mNHs2HwDdNZcGSGQdXzuB5yzEC',
+  PERIODE_JADWAL: '',
+  TIMEZONE: 'Asia/Jakarta'
+};
+
+// Tepat 6 sheet
+const SHEET_KARYAWAN = 'Karyawan';
+const SHEET_PRESENSI = 'Presensi';
+const SHEET_CUTI = 'Cuti';
+const SHEET_JADWAL = 'Jadwal';
+const SHEET_MOD = 'Jadwal_MOD';
+const SHEET_CONFIG = 'Config';
+const ALLOWED_SHEETS = [
+  SHEET_KARYAWAN,
+  SHEET_PRESENSI,
+  SHEET_CUTI,
+  SHEET_JADWAL,
+  SHEET_MOD,
+  SHEET_CONFIG
+];
+
+// Palet Brand Nawasena Arsa Indonesia
+const BRAND_PURPLE_DARK = '#5B1478';
+const BRAND_PURPLE_MID = '#7C229E';
+const BRAND_PURPLE_INK = '#3E0B54';
+const BRAND_LAVENDER = '#F5ECFA';
+const BRAND_LAVENDER_ALT = '#FAF7FD';
+const BRAND_LAVENDER_DEEP = '#EDE9FE';
+const BRAND_LIME = '#8DC61E';
+const BRAND_BORDER = '#D8CEE0';
+const COLOR_GRID_BORDER = '#334155';
+
+// Warna Jadwal sesuai foto referensi
+const COLOR_LIBUR = '#7030A0';
+const COLOR_MOD = '#92D050';
+const COLOR_NORMAL = '#FFFFFF';
+const COLOR_SUNDAY_BG = '#FEE2E2';
+const COLOR_SUNDAY_INK = '#B91C1C';
+
+// Metadata kop &amp; tema setiap sheet
+const SHEET_META = {
+  Karyawan: {
+    title: 'DATA PEGAWAI &amp; AKUN KARYAWAN',
+    subtitle: 'Master daftar pegawai, bagian/jabatan, hak akses (role), kontak, dan password login',
+    firstCol: 'Nama',
+    headers: ['Nama', 'Bagian', 'Role', 'No HP', 'Password'],
+    widths: [190, 155, 110, 135, 120],
+    tabColor: '#5B1478'
+  },
+  Presensi: {
+    title: 'REKAP PRESENSI HARIAN PEGAWAI',
+    subtitle: 'Catatan jam masuk/pulang, status kehadiran, jarak GPS (radius 50m), tautan Maps &amp; foto bukti Drive',
+    firstCol: 'Tanggal',
+    headers: [
+      'Tanggal', 'Nama', 'Shift', 'Jam Masuk', 'Status Masuk',
+      'Jam Pulang', 'Status Pulang', 'Jarak Masuk', 'Maps Masuk',
+      'Foto Masuk', 'Jarak Pulang', 'Maps Pulang', 'Foto Pulang', 'Keterangan'
+    ],
+    widths: [105, 175, 135, 88, 110, 88, 110, 88, 120, 120, 88, 120, 120, 210],
+    tabColor: '#16A34A'
+  },
+  Cuti: {
+    title: 'DATA PENGAJUAN &amp; PERSETUJUAN CUTI',
+    subtitle: 'Daftar permohonan izin/cuti pegawai beserta keterangan dan status persetujuan Admin',
+    firstCol: 'ID',
+    headers: ['ID', 'Nama', 'Dari Tanggal', 'Sampai Tanggal', 'Keterangan', 'Status', 'Diproses Oleh'],
+    widths: [145, 180, 115, 115, 240, 115, 155],
+    tabColor: '#D97706'
+  },
+  Jadwal_MOD: {
+    title: 'JADWAL MAYOR ON DUTY (MOD)',
+    subtitle: 'Daftar penugasan khusus Konselor Mayor On Duty (MOD) per tanggal',
+    firstCol: 'Tanggal',
+    headers: ['Tanggal', 'Nama', 'Catatan', 'Admin'],
+    widths: [115, 190, 250, 150],
+    tabColor: '#8DC61E'
+  },
+  Config: {
+    title: 'PENGATURAN SISTEM PRESENSI',
+    subtitle: 'Konfigurasi koordinat lokasi yayasan, batas radius GPS (meter), folder Drive, dan periode jadwal aktif',
+    firstCol: 'Key',
+    headers: ['Key', 'Value', 'Keterangan'],
+    widths: [175, 260, 320],
+    tabColor: '#475569'
+  }
+};
+
+const HARI_PENDEK = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+const BULAN_ID = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+];
 
 const SHIFT_JAM = {
   'Libur': { start: '', end: '' },
@@ -2373,6 +2538,31 @@ const SHIFT_JAM = {
   'Konselor (MOD)': { start: '08:00', end: '20:00' }
 };
 
+// Penyimpanan internal untuk bulan selain bulan aktif (0 sheet tambahan)
+const PROP_MONTH_INDEX = 'NAW_JADWAL_MONTHS_V2';
+const PROP_MONTH_PREFIX = 'NAW_JADWAL_YM_V2_';
+const PROP_CHUNK_SIZE = 7000;
+
+// ============================================================
+// MENU SPREADSHEET
+// ============================================================
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi()
+      .createMenu('Presensi Nawasena')
+      .addItem('Setup 6 Sheet &amp; Perindah Tampilan', 'setup6Sheet')
+      .addItem('Perbarui Tampilan Jadwal', 'rebuildJadwalSekarang')
+      .addItem('Tampilkan Jadwal Bulan Ini', 'rebuildJadwalBulanIni')
+      .addItem('Pilih Bulan &amp; Tahun...', 'promptRebuildJadwalBulan')
+      .addSeparator()
+      .addItem('Hapus Sheet Tambahan', 'rapikanHanya6Sheet')
+      .addToUi();
+  } catch (err) {}
+}
+
+// ============================================================
+// UTILITAS DASAR, KOP ATAS &amp; TABEL DINAMIS
+// ============================================================
 function getSS() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
@@ -2387,34 +2577,269 @@ function getOrCreateSheet(name, headers) {
   return sh;
 }
 
+function findHeaderRowIndex(values, expectedFirstCol) {
+  const target = String(expectedFirstCol || '').trim().toLowerCase();
+  const limit = Math.min(values.length, 6);
+  for (let i = 0; i &lt; limit; i++) {
+    if (target &amp;&amp; String(values[i][0] || '').trim().toLowerCase() === target) {
+      return i; // 0-based
+    }
+  }
+  return 0;
+}
+
+function hasBrandKop(sh) {
+  if (!sh || sh.getLastRow() &lt; 1) return false;
+  return String(sh.getRange(1, 1).getDisplayValue() || '').trim().toUpperCase() === YAYASAN_NAME;
+}
+
+// Terapkan kop atas yayasan &amp; styling cantik untuk 5 sheet tabel (tanpa menghapus data)
+function applyTableSheetStyle(sheetName) {
+  const meta = SHEET_META[sheetName];
+  if (!meta) return null;
+
+  const sh = getOrCreateSheet(sheetName, meta.headers);
+  const colCount = meta.headers.length;
+
+  // Pastikan ukuran kolom cukup
+  if (sh.getMaxColumns() &lt; colCount) {
+    sh.insertColumnsAfter(sh.getMaxColumns(), colCount - sh.getMaxColumns());
+  }
+
+  // Sisipkan 3 baris kop atas jika belum ada (aman, data lama otomatis bergeser ke baris 4+)
+  sh.setFrozenRows(0);
+  if (!hasBrandKop(sh)) {
+    const existingRows = sh.getLastRow();
+    if (existingRows &gt;= 1) {
+      sh.insertRowsBefore(1, 3);
+    } else {
+      sh.getRange(4, 1, 1, colCount).setValues([meta.headers]);
+    }
+  }
+
+  // Pastikan header baris 4 sesuai jika kosong
+  const hRowVals = sh.getRange(4, 1, 1, colCount).getValues()[0];
+  if (hRowVals.every((v) =&gt; v === '' || v === null)) {
+    sh.getRange(4, 1, 1, colCount).setValues([meta.headers]);
+  }
+
+  // Bersihkan merge lama pada area kop baris 1-3 saja
+  try { sh.getRange(1, 1, 3, Math.max(colCount, sh.getLastColumn())).breakApart(); } catch (err) {}
+
+  // Baris 1: Nama Yayasan
+  sh.getRange(1, 1, 1, colCount).merge()
+    .setValue(YAYASAN_NAME)
+    .setFontFamily('Calibri').setFontSize(13).setFontWeight('bold')
+    .setFontColor('#FFFFFF').setBackground(BRAND_PURPLE_DARK)
+    .setHorizontalAlignment('left').setVerticalAlignment('middle');
+
+  // Baris 2: Judul Bagian Sheet
+  sh.getRange(2, 1, 1, colCount).merge()
+    .setValue(meta.title)
+    .setFontFamily('Calibri').setFontSize(11).setFontWeight('bold')
+    .setFontColor(BRAND_PURPLE_INK).setBackground(BRAND_LAVENDER)
+    .setHorizontalAlignment('left').setVerticalAlignment('middle');
+
+  // Baris 3: Keterangan Sheet + Garis Hijau Lime khas NAI
+  sh.getRange(3, 1, 1, colCount).merge()
+    .setValue(meta.subtitle)
+    .setFontFamily('Calibri').setFontSize(9).setFontStyle('italic')
+    .setFontColor('#475569').setBackground('#FFFFFF')
+    .setHorizontalAlignment('left').setVerticalAlignment('middle')
+    .setBorder(false, false, true, false, false, false, BRAND_LIME, SpreadsheetApp.BorderStyle.SOLID_THICK);
+
+  // Baris 4: Header Tabel
+  sh.getRange(4, 1, 1, colCount)
+    .setBackground(BRAND_PURPLE_MID)
+    .setFontFamily('Calibri').setFontSize(10).setFontWeight('bold')
+    .setFontColor('#FFFFFF')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle')
+    .setWrap(true)
+    .setBorder(true, true, true, true, true, false, '#FFFFFF', SpreadsheetApp.BorderStyle.SOLID);
+
+  // Tinggi baris kop &amp; header
+  sh.setRowHeight(1, 32);
+  sh.setRowHeight(2, 24);
+  sh.setRowHeight(3, 21);
+  sh.setRowHeight(4, 30);
+
+  // Lebar kolom rapi
+  meta.widths.forEach((w, idx) =&gt; {
+    sh.setColumnWidth(idx + 1, w);
+  });
+
+  // Styling baris data (zebra striping &amp; border tipis)
+  const lastRow = sh.getLastRow();
+  if (lastRow &gt;= 5) {
+    const dataCount = lastRow - 4;
+    const bgs = [];
+    for (let r = 0; r &lt; dataCount; r++) {
+      const rowColor = r % 2 === 1 ? BRAND_LAVENDER_ALT : '#FFFFFF';
+      const arr = [];
+      for (let c = 0; c &lt; colCount; c++) arr.push(rowColor);
+      bgs.push(arr);
+    }
+    sh.getRange(5, 1, dataCount, colCount)
+      .setBackgrounds(bgs)
+      .setFontFamily('Calibri').setFontSize(9.5).setFontColor('#1E293B')
+      .setVerticalAlignment('middle').setWrap(true)
+      .setBorder(true, true, true, true, true, true, BRAND_BORDER, SpreadsheetApp.BorderStyle.SOLID);
+    sh.setRowHeights(5, dataCount, 24);
+  }
+
+  // Warna badge status otomatis (Conditional Formatting) untuk Presensi &amp; Cuti
+  try {
+    const rules = [];
+    if (sheetName === SHEET_PRESENSI) {
+      const statusRanges = [
+        sh.getRange('E5:E5000'),
+        sh.getRange('G5:G5000')
+      ];
+      rules.push(
+        SpreadsheetApp.newConditionalFormatRule().whenTextContains('Tepat Waktu')
+          .setBackground('#DCFCE7').setFontColor('#166534').setBold(true).setRanges(statusRanges).build(),
+        SpreadsheetApp.newConditionalFormatRule().whenTextContains('Terlambat')
+          .setBackground('#FEF3C7').setFontColor('#92400E').setBold(true).setRanges(statusRanges).build(),
+        SpreadsheetApp.newConditionalFormatRule().whenTextContains('Pulang Cepat')
+          .setBackground('#FEE2E2').setFontColor('#991B1B').setBold(true).setRanges(statusRanges).build(),
+        SpreadsheetApp.newConditionalFormatRule().whenTextContains('Telat Pulang')
+          .setBackground('#FEE2E2').setFontColor('#991B1B').setBold(true).setRanges(statusRanges).build()
+      );
+    } else if (sheetName === SHEET_CUTI) {
+      const cutiRange = [sh.getRange('F5:F2000')];
+      rules.push(
+        SpreadsheetApp.newConditionalFormatRule().whenTextContains('Disetujui')
+          .setBackground('#DCFCE7').setFontColor('#166534').setBold(true).setRanges(cutiRange).build(),
+        SpreadsheetApp.newConditionalFormatRule().whenTextContains('Ditolak')
+          .setBackground('#FEE2E2').setFontColor('#991B1B').setBold(true).setRanges(cutiRange).build(),
+        SpreadsheetApp.newConditionalFormatRule().whenTextContains('Menunggu')
+          .setBackground('#FEF3C7').setFontColor('#92400E').setBold(true).setRanges(cutiRange).build()
+      );
+    }
+    if (rules.length) sh.setConditionalFormatRules(rules);
+  } catch (err) {}
+
+  try {
+    sh.setHiddenGridlines(true);
+    sh.setFrozenRows(4);
+    sh.setTabColor(meta.tabColor);
+  } catch (err) {}
+
+  return sh;
+}
+
+// ============================================================
+// CONFIG SHEET
+// ============================================================
+function ensureConfigSheet() {
+  const sh = getOrCreateSheet(SHEET_CONFIG, SHEET_META.Config.headers);
+  const rows = sh.getDataRange().getValues();
+  const hIdx = findHeaderRowIndex(rows, 'Key');
+  const existing = {};
+  for (let i = hIdx + 1; i &lt; rows.length; i++) {
+    const k = String(rows[i][0] || '').trim().toUpperCase();
+    if (k) existing[k] = i + 1;
+  }
+  const defaults = [
+    ['YAYASAN_LAT', DEFAULT_CONFIG.YAYASAN_LAT, 'Latitude titik yayasan'],
+    ['YAYASAN_LNG', DEFAULT_CONFIG.YAYASAN_LNG, 'Longitude titik yayasan'],
+    ['RADIUS_METER', DEFAULT_CONFIG.RADIUS_METER, 'Batas radius presensi (meter)'],
+    ['FOLDER_MASUK_ID', DEFAULT_CONFIG.FOLDER_MASUK_ID, 'ID Folder Drive foto masuk'],
+    ['FOLDER_PULANG_ID', DEFAULT_CONFIG.FOLDER_PULANG_ID, 'ID Folder Drive foto pulang'],
+    ['PERIODE_JADWAL', DEFAULT_CONFIG.PERIODE_JADWAL, 'Bulan aktif di sheet Jadwal (YYYY-MM)'],
+    ['TIMEZONE', DEFAULT_CONFIG.TIMEZONE, 'Zona waktu presensi &amp; jadwal']
+  ];
+  defaults.forEach((row) =&gt; {
+    if (!existing[row[0]]) sh.appendRow(row);
+  });
+  return sh;
+}
+
+function getConfigMap() {
+  const cfg = {
+    YAYASAN_LAT: Number(DEFAULT_CONFIG.YAYASAN_LAT),
+    YAYASAN_LNG: Number(DEFAULT_CONFIG.YAYASAN_LNG),
+    RADIUS_METER: Number(DEFAULT_CONFIG.RADIUS_METER),
+    FOLDER_MASUK_ID: DEFAULT_CONFIG.FOLDER_MASUK_ID,
+    FOLDER_PULANG_ID: DEFAULT_CONFIG.FOLDER_PULANG_ID,
+    PERIODE_JADWAL: '',
+    TIMEZONE: DEFAULT_CONFIG.TIMEZONE
+  };
+  const sh = getSS().getSheetByName(SHEET_CONFIG);
+  if (!sh || sh.getLastRow() &lt; 2) return cfg;
+  const rows = sh.getDataRange().getValues();
+  const hIdx = findHeaderRowIndex(rows, 'Key');
+  for (let i = hIdx + 1; i &lt; rows.length; i++) {
+    const k = String(rows[i][0] || '').trim().toUpperCase();
+    const v = String(rows[i][1] != null ? rows[i][1] : '').trim();
+    if (!k || v === '') continue;
+    if (k === 'YAYASAN_LAT' || k === 'YAYASAN_LNG' || k === 'RADIUS_METER') {
+      const n = Number(v);
+      if (!isNaN(n)) cfg[k] = n;
+    } else if (cfg.hasOwnProperty(k)) {
+      cfg[k] = v;
+    }
+  }
+  return cfg;
+}
+
+function setConfigValue(key, value, desc) {
+  const sh = ensureConfigSheet();
+  const target = String(key || '').trim().toUpperCase();
+  const rows = sh.getDataRange().getValues();
+  const hIdx = findHeaderRowIndex(rows, 'Key');
+  for (let i = hIdx + 1; i &lt; rows.length; i++) {
+    if (String(rows[i][0] || '').trim().toUpperCase() === target) {
+      sh.getRange(i + 1, 2).setValue(value);
+      return;
+    }
+  }
+  sh.appendRow([target, value, desc || '']);
+}
+
+function getTZ() {
+  return getConfigMap().TIMEZONE || 'Asia/Jakarta';
+}
+
 function jsonOut(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function haversineMeters(lat1, lng1, lat2, lng2) {
-  const R = 6371000;
-  const toRad = (deg) =&gt; (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-    Math.sin(dLng / 2) * Math.sin(dLng / 2);
-  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+function pad2(n) {
+  return n &lt; 10 ? '0' + n : String(n);
 }
 
 function fmtDate(val) {
   if (!val) return '';
-  if (val instanceof Date) return Utilities.formatDate(val, TZ, 'yyyy-MM-dd');
-  return String(val).trim();
+  if (val instanceof Date) return Utilities.formatDate(val, getTZ(), 'yyyy-MM-dd');
+  const s = String(val).trim();
+  const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (iso) return iso[1] + '-' + pad2(Number(iso[2])) + '-' + pad2(Number(iso[3]));
+  const idm = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+  if (idm) {
+    const idx = BULAN_ID.findIndex((b) =&gt; b.toLowerCase() === idm[2].toLowerCase());
+    if (idx !== -1) return idm[3] + '-' + pad2(idx + 1) + '-' + pad2(Number(idm[1]));
+  }
+  return s;
 }
 
 function fmtTime(val) {
   if (!val) return '';
-  if (val instanceof Date) return Utilities.formatDate(val, TZ, 'HH:mm');
+  if (val instanceof Date) return Utilities.formatDate(val, getTZ(), 'HH:mm');
   return String(val).trim();
+}
+
+function haversineMeters(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const rad = (deg) =&gt; (deg * Math.PI) / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLng = rad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
 function sheetToObjects(sheetName) {
@@ -2422,13 +2847,17 @@ function sheetToObjects(sheetName) {
   if (!sh) return [];
   const data = sh.getDataRange().getValues();
   if (data.length &lt; 2) return [];
-  const headers = data[0].map((h) =&gt; String(h).trim());
+  const meta = SHEET_META[sheetName];
+  const hIdx = meta ? findHeaderRowIndex(data, meta.firstCol) : 0;
+  if (data.length &lt;= hIdx + 1) return [];
+  const headers = data[hIdx].map((h) =&gt; String(h).trim());
   const out = [];
-  for (let r = 1; r &lt; data.length; r++) {
+  for (let r = hIdx + 1; r &lt; data.length; r++) {
     const row = data[r];
     if (row.every((c) =&gt; c === '' || c === null)) continue;
     const obj = { _row: r + 1 };
     headers.forEach((h, i) =&gt; {
+      if (!h) return;
       const v = row[i];
       if (v instanceof Date) {
         const lower = h.toLowerCase();
@@ -2442,6 +2871,715 @@ function sheetToObjects(sheetName) {
   return out;
 }
 
+// ============================================================
+// CACHE BULANAN INTERNAL (PropertiesService - 0 Sheet Tambahan)
+// ============================================================
+function getProps() {
+  return PropertiesService.getScriptProperties();
+}
+
+function getMonthList() {
+  try {
+    const raw = getProps().getProperty(PROP_MONTH_INDEX);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter((ym) =&gt; /^\d{4}-\d{2}$/.test(ym)).sort() : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveMonthList(list) {
+  const uniq = Array.from(new Set(list.filter((ym) =&gt; /^\d{4}-\d{2}$/.test(ym)))).sort();
+  getProps().setProperty(PROP_MONTH_INDEX, JSON.stringify(uniq));
+}
+
+function readMonthCache(ym) {
+  if (!/^\d{4}-\d{2}$/.test(ym)) return {};
+  const props = getProps();
+  const base = PROP_MONTH_PREFIX + ym;
+  const count = Number(props.getProperty(base + '_N') || 0);
+  if (!count) return {};
+  let raw = '';
+  for (let i = 0; i &lt; count; i++) raw += props.getProperty(base + '_' + i) || '';
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed &amp;&amp; typeof parsed === 'object' ? parsed : {};
+  } catch (err) {
+    return {};
+  }
+}
+
+function writeMonthCache(ym, mapObj) {
+  if (!/^\d{4}-\d{2}$/.test(ym)) return;
+  const props = getProps();
+  const base = PROP_MONTH_PREFIX + ym;
+  const oldCount = Number(props.getProperty(base + '_N') || 0);
+  const clean = {};
+  Object.keys(mapObj || {}).forEach((k) =&gt; {
+    const v = mapObj[k];
+    if (v &amp;&amp; v.shift) clean[k] = v;
+  });
+  if (!Object.keys(clean).length) {
+    for (let i = 0; i &lt; oldCount; i++) props.deleteProperty(base + '_' + i);
+    props.deleteProperty(base + '_N');
+    saveMonthList(getMonthList().filter((x) =&gt; x !== ym));
+    return;
+  }
+  const str = JSON.stringify(clean);
+  const chunks = [];
+  for (let i = 0; i &lt; str.length; i += PROP_CHUNK_SIZE) {
+    chunks.push(str.slice(i, i + PROP_CHUNK_SIZE));
+  }
+  chunks.forEach((c, idx) =&gt; props.setProperty(base + '_' + idx, c));
+  for (let i = chunks.length; i &lt; oldCount; i++) props.deleteProperty(base + '_' + i);
+  props.setProperty(base + '_N', String(chunks.length));
+  const list = getMonthList();
+  list.push(ym);
+  saveMonthList(list);
+}
+
+// ============================================================
+// WARNA &amp; BACA/TULIS MATRIKS JADWAL (Pegawai di Kiri, Tanggal di Atas)
+// ============================================================
+function hexToRgb(hex) {
+  const c = String(hex || '').trim().replace('#', '');
+  if (c.length === 3) {
+    return { r: parseInt(c[0] + c[0], 16), g: parseInt(c[1] + c[1], 16), b: parseInt(c[2] + c[2], 16) };
+  }
+  if (c.length !== 6) return null;
+  const r = parseInt(c.slice(0, 2), 16);
+  const g = parseInt(c.slice(2, 4), 16);
+  const b = parseInt(c.slice(4, 6), 16);
+  return isNaN(r) || isNaN(g) || isNaN(b) ? null : { r, g, b };
+}
+
+function shiftToStyle(shiftRaw, isMod) {
+  const s = String(shiftRaw || '').trim();
+  const lower = s.toLowerCase();
+  if (isMod || lower.includes('mayor on duty') || /\bmod\b/.test(lower)) {
+    return { bg: COLOR_MOD, note: 'Konselor (MOD)' };
+  }
+  if (lower.includes('libur') || lower.includes('off')) {
+    return { bg: COLOR_LIBUR, note: 'Libur' };
+  }
+  return { bg: COLOR_NORMAL, note: s };
+}
+
+function cellToShift(bgHex, noteText) {
+  const bg = String(bgHex || '').trim().toUpperCase();
+  const note = String(noteText || '').trim();
+  const rgb = hexToRgb(bg);
+  if (rgb) {
+    const isNearWhite = rgb.r &gt; 235 &amp;&amp; rgb.g &gt; 235 &amp;&amp; rgb.b &gt; 235;
+    if (!isNearWhite) {
+      if (bg === COLOR_LIBUR || (rgb.b &gt; rgb.g + 15 &amp;&amp; rgb.r &gt; rgb.g + 5)) return 'Libur';
+      if (bg === COLOR_MOD || (rgb.g &gt; rgb.b + 20 &amp;&amp; rgb.g &gt; rgb.r + 15)) return 'Konselor (MOD)';
+    }
+  }
+  const lower = note.toLowerCase();
+  if (!note || lower === 'libur' || lower === 'libur/offday' || lower.includes('mayor on duty') || lower === 'konselor (mod)') {
+    return '';
+  }
+  return note;
+}
+
+function parsePeriodeHeader(sh) {
+  if (!sh || sh.getLastRow() &lt; 3) return null;
+  const checkTexts = [
+    String(sh.getRange(3, 1).getDisplayValue() || ''),
+    String(sh.getRange(2, 1).getDisplayValue() || '')
+  ];
+  for (let i = 0; i &lt; checkTexts.length; i++) {
+    const m = checkTexts[i].match(/Periode\s*:\s*([A-Za-z]+)\s+(\d{4})/i);
+    if (m) {
+      const bIdx = BULAN_ID.findIndex((b) =&gt; b.toLowerCase() === m[1].toLowerCase());
+      if (bIdx !== -1) {
+        const year = Number(m[2]);
+        const month = bIdx + 1;
+        return { year, month, ym: year + '-' + pad2(month), days: new Date(year, month, 0).getDate() };
+      }
+    }
+  }
+  return null;
+}
+
+function readHorizontalMatrixAt(sh, periode, headerTopRow) {
+  const dataStartRow = headerTopRow + 3;
+  const maxDataRows = Math.max(0, sh.getLastRow() - (dataStartRow - 1));
+  if (!maxDataRows) return { mode: 'horizontal', ym: periode.ym, entries: {}, rows: [] };
+
+  const colC = sh.getRange(dataStartRow, 3, maxDataRows, 1).getDisplayValues();
+  let empCount = 0;
+  for (let i = 0; i &lt; colC.length; i++) {
+    const nm = String(colC[i][0] || '').trim();
+    if (!nm || nm.toLowerCase().startsWith('keterangan')) break;
+    empCount++;
+  }
+  if (!empCount) return { mode: 'horizontal', ym: periode.ym, entries: {}, rows: [] };
+
+  const dayCols = Math.min(periode.days, Math.max(0, sh.getLastColumn() - 3));
+  if (!dayCols) return { mode: 'horizontal', ym: periode.ym, entries: {}, rows: [] };
+
+  const names = sh.getRange(dataStartRow, 3, empCount, 1).getDisplayValues().map((r) =&gt; String(r[0] || '').trim());
+  const dayNums = sh.getRange(headerTopRow + 2, 4, 1, dayCols).getDisplayValues()[0];
+  const grid = sh.getRange(dataStartRow, 4, empCount, dayCols);
+  const bgs = grid.getBackgrounds();
+  const notes = grid.getNotes();
+
+  const entries = {};
+  const rows = [];
+  for (let r = 0; r &lt; empCount; r++) {
+    const nm = names[r];
+    if (!nm || nm === 'Belum ada pegawai') continue;
+    for (let c = 0; c &lt; dayCols; c++) {
+      const dNum = Number(String(dayNums[c] || '').replace(/\D/g, '')) || (c + 1);
+      if (dNum &lt; 1 || dNum &gt; periode.days) continue;
+      const shift = cellToShift(bgs[r][c], notes[r][c]);
+      if (!shift) continue;
+      const tgl = periode.ym + '-' + pad2(dNum);
+      entries[tgl + '|' + nm.toLowerCase()] = { tanggal: tgl, nama: nm, shift, by: '', at: '' };
+      rows.push({ _row: dataStartRow + r, Tanggal: tgl, Nama: nm, Shift: shift, 'Diubah Oleh': '', 'Updated At': '' });
+    }
+  }
+  return { mode: 'horizontal', ym: periode.ym, entries, rows };
+}
+
+function readActiveJadwalSheet() {
+  const sh = getSS().getSheetByName(SHEET_JADWAL);
+  if (!sh || sh.getLastRow() &lt; 2) return { mode: 'empty', ym: '', entries: {}, rows: [] };
+
+  // Format lama 1: tabel vertikal (Tanggal | Nama | Shift)
+  if (sh.getLastColumn() &gt;= 3) {
+    const h = sh.getRange(1, 1, 1, 3).getValues()[0].map((v) =&gt; String(v || '').trim().toLowerCase());
+    if (h[0] === 'tanggal' &amp;&amp; h[1] === 'nama' &amp;&amp; h[2] === 'shift') {
+      const vals = sh.getDataRange().getValues();
+      const entries = {};
+      const rows = [];
+      for (let r = 1; r &lt; vals.length; r++) {
+        const tgl = fmtDate(vals[r][0]);
+        const nm = String(vals[r][1] || '').trim();
+        const sf = String(vals[r][2] || '').trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(tgl) || !nm || !sf) continue;
+        const by = String(vals[r][3] || '');
+        const at = vals[r][4] ? String(vals[r][4]) : '';
+        entries[tgl + '|' + nm.toLowerCase()] = { tanggal: tgl, nama: nm, shift: sf, by, at };
+        rows.push({ _row: r + 1, Tanggal: tgl, Nama: nm, Shift: sf, 'Diubah Oleh': by, 'Updated At': at });
+      }
+      const yms = rows.map((x) =&gt; x.Tanggal.slice(0, 7)).sort();
+      return { mode: 'legacy_vertical', ym: yms.length ? yms[yms.length - 1] : '', entries, rows };
+    }
+  }
+
+  const periode = parsePeriodeHeader(sh);
+  if (!periode) return { mode: 'empty', ym: '', entries: {}, rows: [] };
+
+  // Format baru berkop yayasan (Header tabel di Baris 5, Kol C5 = NAMA PEGAWAI)
+  if (sh.getLastRow() &gt;= 5 &amp;&amp; String(sh.getRange(5, 3).getDisplayValue() || '').trim().toUpperCase() === 'NAMA PEGAWAI') {
+    return readHorizontalMatrixAt(sh, periode, 5);
+  }
+  // Format horizontal sebelumnya (Header tabel di Baris 3, Kol C3 = NAMA PEGAWAI)
+  if (sh.getLastRow() &gt;= 3 &amp;&amp; String(sh.getRange(3, 3).getDisplayValue() || '').trim().toUpperCase() === 'NAMA PEGAWAI') {
+    return readHorizontalMatrixAt(sh, periode, 3);
+  }
+  // Format matriks lama vertikal (A3 = TANGGAL)
+  if (sh.getLastRow() &gt;= 3 &amp;&amp; sh.getLastColumn() &gt;= 3 &amp;&amp; String(sh.getRange(3, 1).getDisplayValue() || '').trim().toUpperCase() === 'TANGGAL') {
+    const empCount = sh.getLastColumn() - 2;
+    const names = sh.getRange(5, 2, 1, empCount).getDisplayValues()[0].map((v) =&gt; String(v || '').trim());
+    const dataRowsCount = Math.min(periode.days, Math.max(0, sh.getLastRow() - 5));
+    const grid = sh.getRange(6, 2, Math.max(1, dataRowsCount), empCount);
+    const bgs = grid.getBackgrounds();
+    const notes = grid.getNotes();
+    const entries = {};
+    const rows = [];
+    for (let r = 0; r &lt; dataRowsCount; r++) {
+      const tgl = periode.ym + '-' + pad2(r + 1);
+      for (let c = 0; c &lt; empCount; c++) {
+        const nm = names[c];
+        if (!nm || nm === 'Belum ada pegawai') continue;
+        const shift = cellToShift(bgs[r][c], notes[r][c]);
+        if (!shift) continue;
+        entries[tgl + '|' + nm.toLowerCase()] = { tanggal: tgl, nama: nm, shift, by: '', at: '' };
+        rows.push({ _row: 6 + r, Tanggal: tgl, Nama: nm, Shift: shift, 'Diubah Oleh': '', 'Updated At': '' });
+      }
+    }
+    return { mode: 'legacy_vertical_matrix', ym: periode.ym, entries, rows };
+  }
+  return { mode: 'empty', ym: '', entries: {}, rows: [] };
+}
+
+function snapshotActiveJadwalToCache() {
+  const active = readActiveJadwalSheet();
+  if (active.mode === 'legacy_vertical') {
+    const byMonth = {};
+    Object.keys(active.entries).forEach((k) =&gt; {
+      const it = active.entries[k];
+      const ym = it.tanggal.slice(0, 7);
+      if (!byMonth[ym]) byMonth[ym] = {};
+      byMonth[ym][k] = it;
+    });
+    Object.keys(byMonth).forEach((ym) =&gt; {
+      writeMonthCache(ym, Object.assign({}, readMonthCache(ym), byMonth[ym]));
+    });
+    return active.ym;
+  }
+  if ((active.mode === 'horizontal' || active.mode === 'legacy_vertical_matrix') &amp;&amp; active.ym) {
+    writeMonthCache(active.ym, active.entries);
+    return active.ym;
+  }
+  return '';
+}
+
+function getAllJadwalObjects() {
+  const active = readActiveJadwalSheet();
+  const months = new Set(getMonthList());
+  if (active.ym) months.add(active.ym);
+  const out = [];
+  Array.from(months).sort().forEach((ym) =&gt; {
+    if (active.mode === 'horizontal' &amp;&amp; ym === active.ym) {
+      active.rows.forEach((r) =&gt; out.push(r));
+      return;
+    }
+    const cached = readMonthCache(ym);
+    Object.keys(cached).sort().forEach((k) =&gt; {
+      const it = cached[k];
+      if (!it || !it.shift) return;
+      out.push({ Tanggal: it.tanggal, Nama: it.nama, Shift: it.shift, 'Diubah Oleh': it.by || '', 'Updated At': it.at || '' });
+    });
+  });
+  return out;
+}
+
+function detectTargetPeriode() {
+  const active = readActiveJadwalSheet();
+  if (/^\d{4}-\d{2}$/.test(active.ym)) {
+    const p = active.ym.split('-');
+    return { year: Number(p[0]), month: Number(p[1]) };
+  }
+  const cfg = getConfigMap();
+  if (/^\d{4}-\d{2}$/.test(cfg.PERIODE_JADWAL)) {
+    const p = cfg.PERIODE_JADWAL.split('-');
+    return { year: Number(p[0]), month: Number(p[1]) };
+  }
+  const months = getMonthList();
+  if (months.length) {
+    const p = months[months.length - 1].split('-');
+    return { year: Number(p[0]), month: Number(p[1]) };
+  }
+  const p = Utilities.formatDate(new Date(), getTZ(), 'yyyy-MM').split('-');
+  return { year: Number(p[0]), month: Number(p[1]) };
+}
+
+// ============================================================
+// RENDER SHEET Jadwal (KOP YAYASAN + PEGAWAI KE BAWAH + TANGGAL DI ATAS)
+// ============================================================
+function renderJadwalHorizontal(year, month1) {
+  const y = Number(year);
+  const m = Number(month1);
+  if (!y || !m || m &lt; 1 || m &gt; 12) return;
+
+  const ym = y + '-' + pad2(m);
+  const ymPrefix = ym + '-';
+  const days = new Date(y, m, 0).getDate();
+
+  // Daftar pegawai sesuai urutan sheet Karyawan
+  const empRows = sheetToObjects(SHEET_KARYAWAN);
+  const employees = [];
+  const seen = {};
+  empRows.forEach((r) =&gt; {
+    const nm = String(r.Nama || '').trim();
+    if (!nm) return;
+    const key = nm.toLowerCase();
+    if (seen[key]) return;
+    seen[key] = true;
+    employees.push({ nama: nm, bagian: String(r.Bagian || '').trim() });
+  });
+
+  // Jadwal bulan ini dari cache internal
+  const shiftMap = {};
+  const monthEntries = readMonthCache(ym);
+  Object.keys(monthEntries).forEach((k) =&gt; {
+    const it = monthEntries[k];
+    if (!it || !it.tanggal || !it.nama) return;
+    const tgl = fmtDate(it.tanggal);
+    if (!tgl.startsWith(ymPrefix)) return;
+    const nm = String(it.nama).trim();
+    const empKey = nm.toLowerCase();
+    if (!seen[empKey]) {
+      seen[empKey] = true;
+      employees.push({ nama: nm, bagian: '' });
+    }
+    shiftMap[tgl + '|' + empKey] = String(it.shift || '').trim();
+  });
+
+  // Overlay jadwal MOD
+  const modMap = {};
+  sheetToObjects(SHEET_MOD).forEach((r) =&gt; {
+    const tgl = fmtDate(r.Tanggal);
+    const nm = String(r.Nama || '').trim();
+    if (!nm || !tgl.startsWith(ymPrefix)) return;
+    const empKey = nm.toLowerCase();
+    if (!seen[empKey]) {
+      seen[empKey] = true;
+      employees.push({ nama: nm, bagian: '' });
+    }
+    modMap[tgl + '|' + empKey] = true;
+  });
+
+  if (!employees.length) {
+    employees.push({ nama: 'Belum ada pegawai', bagian: '' });
+  }
+
+  const empCount = employees.length;
+  const totalCols = 3 + days; // A=NO, B=BAGIAN, C=NAMA PEGAWAI, D..=01..31
+  const headerTopRow = 5;
+  const dataStartRow = 8;
+  const dataEndRow = dataStartRow + empCount - 1;
+  const legendRow = dataEndRow + 2;
+  const neededRows = legendRow + 3;
+
+  const sh = getOrCreateSheet(SHEET_JADWAL, []);
+  sh.setFrozenRows(0);
+  sh.setFrozenColumns(0);
+
+  if (sh.getMaxRows() &lt; neededRows) sh.insertRowsAfter(sh.getMaxRows(), neededRows - sh.getMaxRows());
+  if (sh.getMaxColumns() &lt; totalCols) sh.insertColumnsAfter(sh.getMaxColumns(), totalCols - sh.getMaxColumns());
+  try {
+    sh.getRange(1, 1, Math.max(1, sh.getLastRow()), Math.max(1, sh.getLastColumn())).breakApart();
+  } catch (err) {}
+
+  sh.clear();
+  sh.clearNotes();
+  sh.setConditionalFormatRules([]);
+  sh.setHiddenGridlines(true);
+
+  // Ukuran kolom &amp; tinggi baris
+  sh.setColumnWidth(1, 40);
+  sh.setColumnWidth(2, 132);
+  sh.setColumnWidth(3, 180);
+  for (let d = 1; d &lt;= days; d++) sh.setColumnWidth(3 + d, 36);
+
+  sh.setRowHeight(1, 34);
+  sh.setRowHeight(2, 24);
+  sh.setRowHeight(3, 21);
+  sh.setRowHeight(4, 10);
+  sh.setRowHeight(5, 26);
+  sh.setRowHeight(6, 20);
+  sh.setRowHeight(7, 22);
+  sh.setRowHeights(dataStartRow, empCount, 26);
+  sh.setRowHeight(dataEndRow + 1, 14);
+  sh.setRowHeight(legendRow, 20);
+  sh.setRowHeight(legendRow + 1, 20);
+  sh.setRowHeight(legendRow + 2, 20);
+
+  // KOP ATAS YAYASAN (Baris 1-3)
+  sh.getRange(1, 1, 1, totalCols).merge()
+    .setValue(YAYASAN_NAME)
+    .setFontFamily('Calibri').setFontSize(15).setFontWeight('bold')
+    .setFontColor('#FFFFFF').setBackground(BRAND_PURPLE_DARK)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+
+  sh.getRange(2, 1, 1, totalCols).merge()
+    .setValue('JADWAL DUTY PEGAWAI')
+    .setFontFamily('Calibri').setFontSize(12).setFontWeight('bold').setFontStyle('italic')
+    .setFontColor(BRAND_PURPLE_INK).setBackground(BRAND_LAVENDER)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+
+  sh.getRange(3, 1, 1, totalCols).merge()
+    .setValue('Periode : ' + BULAN_ID[m - 1] + ' ' + y + '   ·   Nama pegawai di kiri ke bawah, tanggal piket menyamping ke kanan')
+    .setFontFamily('Calibri').setFontSize(9.5).setFontStyle('italic')
+    .setFontColor('#475569').setBackground('#FFFFFF')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle')
+    .setBorder(false, false, true, false, false, false, BRAND_LIME, SpreadsheetApp.BorderStyle.SOLID_THICK);
+
+  // HEADER TABEL (Baris 5-7)
+  sh.getRange(headerTopRow, 1, 3, totalCols)
+    .setBackground(BRAND_LAVENDER)
+    .setFontFamily('Calibri').setFontColor(BRAND_PURPLE_INK)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
+
+  sh.getRange(headerTopRow, 1, 3, 1).merge().setValue('NO').setFontSize(9.5).setFontWeight('bold');
+  sh.getRange(headerTopRow, 2, 3, 1).merge().setValue('BAGIAN').setFontSize(9.5).setFontWeight('bold');
+  sh.getRange(headerTopRow, 3, 3, 1).merge().setValue('NAMA PEGAWAI').setFontSize(9.5).setFontWeight('bold');
+  sh.getRange(headerTopRow, 4, 1, days).merge().setValue('TANGGAL PIKET').setFontSize(11).setFontWeight('bold').setBackground(BRAND_LAVENDER_DEEP);
+
+  const dayNames = [];
+  const dayNumbers = [];
+  const dayBgs = [];
+  const dayColors = [];
+  for (let d = 1; d &lt;= days; d++) {
+    const dt = new Date(y, m - 1, d, 12, 0, 0);
+    const isSun = dt.getDay() === 0;
+    dayNames.push(HARI_PENDEK[dt.getDay()]);
+    dayNumbers.push(pad2(d));
+    dayBgs.push(isSun ? COLOR_SUNDAY_BG : BRAND_LAVENDER);
+    dayColors.push(isSun ? COLOR_SUNDAY_INK : BRAND_PURPLE_INK);
+  }
+  sh.getRange(6, 4, 1, days).setValues([dayNames]).setBackgrounds([dayBgs]).setFontColors([dayColors]).setFontSize(8).setFontWeight('bold');
+  sh.getRange(7, 4, 1, days).setValues([dayNumbers]).setBackgrounds([dayBgs]).setFontColors([dayColors]).setFontSize(9).setFontWeight('bold');
+
+  // BARIS PEGAWAI &amp; WARNA PIKET (Baris 8+)
+  const infoVals = [];
+  const infoBgs = [];
+  const infoAlign = [];
+  const gridVals = [];
+  const gridBgs = [];
+  const gridNotes = [];
+  let totalLibur = 0;
+  let totalMod = 0;
+
+  for (let i = 0; i &lt; empCount; i++) {
+    const emp = employees[i];
+    const empKey = emp.nama.toLowerCase();
+    const rowTint = i % 2 === 1 ? BRAND_LAVENDER_ALT : '#FFFFFF';
+    infoVals.push([i + 1, emp.bagian, emp.nama]);
+    infoBgs.push([rowTint, BRAND_LAVENDER_ALT, rowTint]);
+    infoAlign.push(['center', 'center', 'left']);
+
+    const rowVals = [];
+    const rowBgs = [];
+    const rowNotes = [];
+    for (let d = 1; d &lt;= days; d++) {
+      const ymd = ymPrefix + pad2(d);
+      const st = shiftToStyle(shiftMap[ymd + '|' + empKey] || '', !!modMap[ymd + '|' + empKey]);
+      if (st.bg === COLOR_LIBUR) totalLibur++;
+      if (st.bg === COLOR_MOD) totalMod++;
+      rowVals.push('');
+      rowBgs.push(st.bg);
+      rowNotes.push(st.note);
+    }
+    gridVals.push(rowVals);
+    gridBgs.push(rowBgs);
+    gridNotes.push(rowNotes);
+  }
+
+  sh.getRange(dataStartRow, 1, empCount, 3)
+    .setValues(infoVals).setBackgrounds(infoBgs).setHorizontalAlignments(infoAlign)
+    .setVerticalAlignment('middle').setFontFamily('Calibri').setFontSize(9.5)
+    .setFontColor('#1E293B').setWrap(true);
+  sh.getRange(dataStartRow, 3, empCount, 1).setFontWeight('bold');
+
+  // Gabung vertikal kolom BAGIAN untuk pegawai berurutan dengan bagian sama
+  let gStart = 0;
+  while (gStart &lt; empCount) {
+    const bText = employees[gStart].bagian;
+    let gEnd = gStart;
+    if (bText) {
+      while (gEnd + 1 &lt; empCount &amp;&amp; employees[gEnd + 1].bagian.toLowerCase() === bText.toLowerCase()) {
+        gEnd++;
+      }
+      if (gEnd &gt; gStart) {
+        sh.getRange(dataStartRow + gStart, 2, gEnd - gStart + 1, 1).merge().setFontWeight('bold').setFontColor(BRAND_PURPLE_INK);
+      }
+    }
+    gStart = gEnd + 1;
+  }
+
+  sh.getRange(dataStartRow, 4, empCount, days)
+    .setValues(gridVals).setBackgrounds(gridBgs).setNotes(gridNotes)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle')
+    .setFontFamily('Calibri').setFontSize(9);
+
+  // Border rapi seluruh tabel
+  sh.getRange(headerTopRow, 1, empCount + 3, totalCols).setBorder(
+    true, true, true, true, true, true,
+    COLOR_GRID_BORDER,
+    SpreadsheetApp.BorderStyle.SOLID
+  );
+
+  // Keterangan Warna &amp; Ringkasan Bulan Ini
+  sh.getRange(legendRow, 2, 1, 2).merge()
+    .setValue('Keterangan Warna :')
+    .setFontFamily('Calibri').setFontSize(9).setFontStyle('italic').setFontWeight('bold')
+    .setFontColor(COLOR_SUNDAY_INK).setHorizontalAlignment('left').setVerticalAlignment('middle');
+
+  sh.getRange(legendRow + 1, 2, 1, 2).merge()
+    .setValue('Libur/Offday')
+    .setFontFamily('Calibri').setFontSize(9).setFontStyle('italic')
+    .setFontColor('#1E293B').setHorizontalAlignment('right').setVerticalAlignment('middle');
+  sh.getRange(legendRow + 1, 4, 1, 2).merge()
+    .setBackground(COLOR_LIBUR)
+    .setBorder(true, true, true, true, false, false, COLOR_GRID_BORDER, SpreadsheetApp.BorderStyle.SOLID);
+
+  sh.getRange(legendRow + 2, 2, 1, 2).merge()
+    .setValue('Mayor On Duty')
+    .setFontFamily('Calibri').setFontSize(9).setFontStyle('italic')
+    .setFontColor('#1E293B').setHorizontalAlignment('right').setVerticalAlignment('middle');
+  sh.getRange(legendRow + 2, 4, 1, 2).merge()
+    .setBackground(COLOR_MOD)
+    .setBorder(true, true, true, true, false, false, COLOR_GRID_BORDER, SpreadsheetApp.BorderStyle.SOLID);
+
+  if (days &gt;= 12) {
+    sh.getRange(legendRow + 1, 7, 1, 10).merge()
+      .setValue('Ringkasan ' + BULAN_ID[m - 1] + ' ' + y + ' :   ' + empCount + ' Pegawai   ·   ' + totalLibur + ' Hari Libur/Offday   ·   ' + totalMod + ' Tugas Mayor On Duty')
+      .setFontFamily('Calibri').setFontSize(9).setFontWeight('bold')
+      .setFontColor(BRAND_PURPLE_INK).setBackground(BRAND_LAVENDER)
+      .setHorizontalAlignment('center').setVerticalAlignment('middle')
+      .setBorder(true, true, true, true, false, false, BRAND_BORDER, SpreadsheetApp.BorderStyle.SOLID);
+  }
+
+  sh.setFrozenRows(7);
+  sh.setFrozenColumns(3);
+  try { sh.setTabColor('#7C229E'); } catch (err) {}
+  setConfigValue('PERIODE_JADWAL', ym, 'Bulan aktif di sheet Jadwal (YYYY-MM)');
+}
+
+// ============================================================
+// SETUP, PERAPIAN 6 SHEET &amp; GANTI BULAN
+// ============================================================
+function migrateLegacyJadwalDataIfAny() {
+  const ss = getSS();
+  const legacy = ss.getSheetByName('Jadwal_Data');
+  if (!legacy) return;
+  const rows = legacy.getDataRange().getValues();
+  const byMonth = {};
+  for (let r = 1; r &lt; rows.length; r++) {
+    const tgl = fmtDate(rows[r][0]);
+    const nm = String(rows[r][1] || '').trim();
+    const sf = String(rows[r][2] || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(tgl) || !nm || !sf) continue;
+    const ym = tgl.slice(0, 7);
+    if (!byMonth[ym]) byMonth[ym] = {};
+    byMonth[ym][tgl + '|' + nm.toLowerCase()] = {
+      tanggal: tgl, nama: nm, shift: sf,
+      by: String(rows[r][3] || ''),
+      at: rows[r][4] ? String(rows[r][4]) : ''
+    };
+  }
+  Object.keys(byMonth).forEach((ym) =&gt; {
+    writeMonthCache(ym, Object.assign({}, readMonthCache(ym), byMonth[ym]));
+  });
+  try { ss.deleteSheet(legacy); } catch (err) {}
+}
+
+function setup6Sheet() {
+  const ss = getSS();
+  migrateLegacyJadwalDataIfAny();
+  snapshotActiveJadwalToCache();
+
+  // Terapkan kop atas yayasan &amp; tampilan cantik di 5 sheet tabel
+  ensureConfigSheet();
+  applyTableSheetStyle(SHEET_KARYAWAN);
+  applyTableSheetStyle(SHEET_PRESENSI);
+  applyTableSheetStyle(SHEET_CUTI);
+  applyTableSheetStyle(SHEET_MOD);
+  applyTableSheetStyle(SHEET_CONFIG);
+
+  // Bangun sheet Jadwal dengan kop yayasan + orientasi horizontal
+  getOrCreateSheet(SHEET_JADWAL, []);
+  const target = detectTargetPeriode();
+  renderJadwalHorizontal(target.year, target.month);
+
+  // Urutkan posisi tepat 6 tab utama
+  try {
+    ALLOWED_SHEETS.forEach((name, idx) =&gt; {
+      const sh = ss.getSheetByName(name);
+      if (sh) {
+        ss.setActiveSheet(sh);
+        ss.moveActiveSheet(idx + 1);
+      }
+    });
+    const jSh = ss.getSheetByName(SHEET_JADWAL);
+    if (jSh) ss.setActiveSheet(jSh);
+  } catch (err) {}
+}
+
+function rapikanHanya6Sheet() {
+  const ss = getSS();
+  const ui = SpreadsheetApp.getUi();
+  migrateLegacyJadwalDataIfAny();
+  snapshotActiveJadwalToCache();
+
+  const extras = ss.getSheets().map((s) =&gt; s.getName()).filter((n) =&gt; ALLOWED_SHEETS.indexOf(n) === -1);
+  if (!extras.length) {
+    setup6Sheet();
+    ui.alert('Spreadsheet sudah tepat 6 sheet dan seluruh kop yayasan sudah diperbarui.');
+    return;
+  }
+  const ok = ui.alert(
+    'Hapus Sheet Tambahan?',
+    'Sheet berikut akan dihapus:\n- ' + extras.join('\n- ') + '\n\nLanjutkan?',
+    ui.ButtonSet.YES_NO
+  );
+  if (ok !== ui.Button.YES) return;
+
+  setup6Sheet();
+  extras.forEach((name) =&gt; {
+    const sh = ss.getSheetByName(name);
+    if (sh &amp;&amp; ss.getSheets().length &gt; 1) ss.deleteSheet(sh);
+  });
+  ui.alert('Selesai! Tersisa 6 sheet rapi: ' + ALLOWED_SHEETS.join(', '));
+}
+
+function rebuildJadwalSekarang() {
+  migrateLegacyJadwalDataIfAny();
+  snapshotActiveJadwalToCache();
+  ensureConfigSheet();
+  const target = detectTargetPeriode();
+  renderJadwalHorizontal(target.year, target.month);
+}
+
+function rebuildJadwalBulanIni() {
+  migrateLegacyJadwalDataIfAny();
+  snapshotActiveJadwalToCache();
+  const p = Utilities.formatDate(new Date(), getTZ(), 'yyyy-MM').split('-');
+  renderJadwalHorizontal(Number(p[0]), Number(p[1]));
+}
+
+function promptRebuildJadwalBulan() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt('Pilih Bulan &amp; Tahun Jadwal', 'Masukkan format YYYY-MM (contoh: 2026-12):', ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  const txt = String(res.getResponseText() || '').trim();
+  const m = txt.match(/^(\d{4})-(\d{1,2})$/);
+  if (!m || Number(m[2]) &lt; 1 || Number(m[2]) &gt; 12) {
+    ui.alert('Format tidak valid. Gunakan contoh: 2026-12');
+    return;
+  }
+  snapshotActiveJadwalToCache();
+  renderJadwalHorizontal(Number(m[1]), Number(m[2]));
+  ui.alert('Sheet Jadwal berhasil diperbarui ke ' + BULAN_ID[Number(m[2]) - 1] + ' ' + m[1] + '.');
+}
+
+function renameEmployeeAcrossSchedules(oldNamaLower, newNama) {
+  getMonthList().forEach((ym) =&gt; {
+    const map = readMonthCache(ym);
+    const next = {};
+    let changed = false;
+    Object.keys(map).forEach((k) =&gt; {
+      const it = map[k];
+      if (!it) return;
+      if (String(it.nama || '').trim().toLowerCase() === oldNamaLower) {
+        next[fmtDate(it.tanggal) + '|' + newNama.toLowerCase()] = Object.assign({}, it, { nama: newNama });
+        changed = true;
+      } else {
+        next[k] = it;
+      }
+    });
+    if (changed) writeMonthCache(ym, next);
+  });
+
+  const modSh = getSS().getSheetByName(SHEET_MOD);
+  if (modSh &amp;&amp; modSh.getLastRow() &gt;= 2) {
+    const vals = modSh.getDataRange().getValues();
+    const hIdx = findHeaderRowIndex(vals, 'Tanggal');
+    if (vals.length &gt; hIdx + 1) {
+      const range = modSh.getRange(hIdx + 2, 2, vals.length - (hIdx + 1), 1);
+      const colVals = range.getValues();
+      let changed = false;
+      for (let i = 0; i &lt; colVals.length; i++) {
+        if (String(colVals[i][0] || '').trim().toLowerCase() === oldNamaLower) {
+          colVals[i][0] = newNama;
+          changed = true;
+        }
+      }
+      if (changed) range.setValues(colVals);
+    }
+  }
+}
+
+// ============================================================
+// DRIVE &amp; SHIFT HELPERS
+// ============================================================
 function savePhotoToDrive(base64Str, folderId, filename) {
   if (!base64Str) return '';
   const parts = String(base64Str).split(',');
@@ -2449,8 +3587,7 @@ function savePhotoToDrive(base64Str, folderId, filename) {
   const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
   const raw = parts.length &gt; 1 ? parts[1] : parts[0];
   const blob = Utilities.newBlob(Utilities.base64Decode(raw), mime, filename);
-  const folder = DriveApp.getFolderById(folderId);
-  const file = folder.createFile(blob);
+  const file = DriveApp.getFolderById(folderId).createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return file.getUrl();
 }
@@ -2472,31 +3609,46 @@ function toMinutes(hhmm) {
 }
 
 function findShiftFor(nama, ymd) {
-  const mods = sheetToObjects('Jadwal_MOD');
-  const modRow = mods.find((m) =&gt; fmtDate(m.Tanggal) === ymd &amp;&amp; String(m.Nama || '').toLowerCase() === nama.toLowerCase());
-  if (modRow) return 'Konselor (MOD)';
-  const jadwal = sheetToObjects('Jadwal');
-  const jRow = jadwal.find((j) =&gt; fmtDate(j.Tanggal) === ymd &amp;&amp; String(j.Nama || '').toLowerCase() === nama.toLowerCase());
-  return jRow ? String(jRow.Shift || '') : '';
+  const nm = String(nama || '').trim().toLowerCase();
+  const tgl = fmtDate(ymd);
+  const modHit = sheetToObjects(SHEET_MOD).find(
+    (m) =&gt; fmtDate(m.Tanggal) === tgl &amp;&amp; String(m.Nama || '').trim().toLowerCase() === nm
+  );
+  if (modHit) return 'Konselor (MOD)';
+
+  const active = readActiveJadwalSheet();
+  const key = tgl + '|' + nm;
+  if (active.mode === 'horizontal' &amp;&amp; active.ym === tgl.slice(0, 7)) {
+    return active.entries[key] ? active.entries[key].shift : '';
+  }
+  const cached = readMonthCache(tgl.slice(0, 7));
+  return cached[key] ? String(cached[key].shift || '') : '';
 }
 
+// ============================================================
+// API ENDPOINTS (doGet &amp; doPost)
+// ============================================================
 function doGet(e) {
   try {
     const params = e &amp;&amp; e.parameter ? e.parameter : {};
+    const cfg = getConfigMap();
     if (params.action === 'config') {
       return jsonOut({
-        yayasanLat: YAYASAN_LAT,
-        yayasanLng: YAYASAN_LNG,
-        radius: RADIUS_METER,
+        yayasan: YAYASAN_NAME,
+        yayasanLat: cfg.YAYASAN_LAT,
+        yayasanLng: cfg.YAYASAN_LNG,
+        radius: cfg.RADIUS_METER,
+        periodeJadwal: cfg.PERIODE_JADWAL,
         sheet: 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit',
-        folderMasuk: 'https://drive.google.com/drive/folders/' + FOLDER_MASUK_ID,
-        folderPulang: 'https://drive.google.com/drive/folders/' + FOLDER_PULANG_ID
+        folderMasuk: 'https://drive.google.com/drive/folders/' + cfg.FOLDER_MASUK_ID,
+        folderPulang: 'https://drive.google.com/drive/folders/' + cfg.FOLDER_PULANG_ID
       });
     }
     if (params.sheet) {
+      if (params.sheet === SHEET_JADWAL) return jsonOut(getAllJadwalObjects());
       return jsonOut(sheetToObjects(params.sheet));
     }
-    return jsonOut({ status: 'ok', message: 'API Presensi Nawasena aktif', radius: RADIUS_METER });
+    return jsonOut({ status: 'ok', message: 'API ' + YAYASAN_NAME + ' aktif (6 Sheet)', sheets: ALLOWED_SHEETS, radius: cfg.RADIUS_METER });
   } catch (err) {
     return jsonOut({ status: 'error', message: err.message });
   }
@@ -2506,21 +3658,20 @@ function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents || '{}');
     const action = String(body.action || '').trim();
+    const cfg = getConfigMap();
+    const tz = cfg.TIMEZONE || 'Asia/Jakarta';
 
     if (action === 'cekLokasi') {
       const lat = Number(body.latitude != null ? body.latitude : body.lat);
       const lng = Number(body.longitude != null ? body.longitude : body.lng);
-      if (isNaN(lat) || isNaN(lng)) {
-        return jsonOut({ status: 'error', message: 'Lokasi GPS tidak terbaca' });
-      }
-      const jarak = haversineMeters(lat, lng, YAYASAN_LAT, YAYASAN_LNG);
-      const valid = jarak &lt;= RADIUS_METER;
+      if (isNaN(lat) || isNaN(lng)) return jsonOut({ status: 'error', message: 'Lokasi GPS tidak terbaca' });
+      const jarak = haversineMeters(lat, lng, cfg.YAYASAN_LAT, cfg.YAYASAN_LNG);
+      const valid = jarak &lt;= cfg.RADIUS_METER;
       return jsonOut({
         status: valid ? 'success' : 'error',
-        jarak,
-        radius: RADIUS_METER,
+        jarak, radius: cfg.RADIUS_METER,
         maps: 'https://maps.google.com/?q=' + lat + ',' + lng,
-        message: valid ? 'Lokasi valid (' + jarak + 'm)' : 'Di luar radius (' + jarak + 'm, batas ' + RADIUS_METER + 'm)'
+        message: valid ? 'Lokasi valid (' + jarak + 'm)' : 'Di luar radius (' + jarak + 'm, batas ' + cfg.RADIUS_METER + 'm)'
       });
     }
 
@@ -2532,59 +3683,51 @@ function doPost(e) {
       if (!nama) return jsonOut({ status: 'error', message: 'Nama wajib diisi' });
       if (isNaN(lat) || isNaN(lng)) return jsonOut({ status: 'error', message: 'Lokasi GPS tidak terbaca' });
 
-      const jarak = haversineMeters(lat, lng, YAYASAN_LAT, YAYASAN_LNG);
-      if (jarak &gt; RADIUS_METER) {
-        return jsonOut({ status: 'error', message: 'Di luar area yayasan (' + jarak + 'm, batas ' + RADIUS_METER + 'm)' });
+      const jarak = haversineMeters(lat, lng, cfg.YAYASAN_LAT, cfg.YAYASAN_LNG);
+      if (jarak &gt; cfg.RADIUS_METER) {
+        return jsonOut({ status: 'error', message: 'Di luar area yayasan (' + jarak + 'm, batas ' + cfg.RADIUS_METER + 'm)' });
       }
 
       const now = new Date();
-      const ymd = body.tanggal || Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
-      const jamNow = Utilities.formatDate(now, TZ, 'HH:mm');
+      const ymd = fmtDate(body.tanggal) || Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+      const jamNow = Utilities.formatDate(now, tz, 'HH:mm');
       const shift = String(body.shift || findShiftFor(nama, ymd) || 'Staf Bag. Umum');
       if (shift === 'Libur') {
         return jsonOut({ status: 'error', message: 'Hari ini jadwal Anda Libur, tidak wajib presensi.' });
       }
 
-      const sh = getOrCreateSheet('Presensi', [
-        'Tanggal', 'Nama', 'Shift', 'Jam Masuk', 'Status Masuk',
-        'Jam Pulang', 'Status Pulang', 'Jarak Masuk', 'Maps Masuk',
-        'Foto Masuk', 'Jarak Pulang', 'Maps Pulang', 'Foto Pulang', 'Keterangan'
-      ]);
+      const sh = getOrCreateSheet(SHEET_PRESENSI, SHEET_META.Presensi.headers);
       const rows = sh.getDataRange().getValues();
+      const hIdx = findHeaderRowIndex(rows, 'Tanggal');
       let foundRow = -1;
-      for (let i = 1; i &lt; rows.length; i++) {
+      for (let i = hIdx + 1; i &lt; rows.length; i++) {
         if (fmtDate(rows[i][0]) === ymd &amp;&amp; String(rows[i][1]).trim().toLowerCase() === nama.toLowerCase()) {
-          foundRow = i + 1;
-          break;
+          foundRow = i + 1; break;
         }
       }
 
       const mapsUrl = 'https://maps.google.com/?q=' + lat + ',' + lng;
-      const folderId = tipe === 'PULANG' ? FOLDER_PULANG_ID : FOLDER_MASUK_ID;
-      const fileName = ymd + '_' + tipe + '_' + nama.replace(/\s+/g, '_') + '.jpg';
-      const fotoUrl = savePhotoToDrive(body.foto || body.fotoBase64 || '', folderId, fileName);
+      const folderId = tipe === 'PULANG' ? cfg.FOLDER_PULANG_ID : cfg.FOLDER_MASUK_ID;
+      const fotoUrl = savePhotoToDrive(
+        body.foto || body.fotoBase64 || '', folderId,
+        ymd + '_' + tipe + '_' + nama.replace(/\s+/g, '_') + '.jpg'
+      );
       const jamShift = getShiftJam(shift, ymd);
 
       if (tipe === 'MASUK') {
         if (foundRow !== -1 &amp;&amp; rows[foundRow - 1][3]) {
           return jsonOut({ status: 'error', message: 'Anda sudah presensi MASUK hari ini.' });
         }
-        const mNow = toMinutes(jamNow);
-        const mStart = toMinutes(jamShift.start || '08:00');
-        const statusMasuk = mNow &gt; mStart ? 'Terlambat' : 'Tepat Waktu';
+        const statusMasuk = toMinutes(jamNow) &gt; toMinutes(jamShift.start || '08:00') ? 'Terlambat' : 'Tepat Waktu';
         if (foundRow === -1) {
           sh.appendRow([ymd, nama, shift, jamNow, statusMasuk, '', '', jarak + 'm', mapsUrl, fotoUrl, '', '', '', body.keterangan || '']);
         } else {
           sh.getRange(foundRow, 3, 1, 3).setValues([[shift, jamNow, statusMasuk]]);
           sh.getRange(foundRow, 8, 1, 3).setValues([[jarak + 'm', mapsUrl, fotoUrl]]);
         }
-        return jsonOut({
-          status: 'success',
-          data: { jam: jamNow, shift, status: statusMasuk, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl }
-        });
+        return jsonOut({ status: 'success', data: { jam: jamNow, shift, status: statusMasuk, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl } });
       }
 
-      // PULANG
       const mNow = toMinutes(jamNow);
       const mEnd = toMinutes(jamShift.end || '17:00');
       let statusPulang = 'Tepat Waktu';
@@ -2602,73 +3745,90 @@ function doPost(e) {
         sh.getRange(foundRow, 6, 1, 2).setValues([[jamNow, statusPulang]]);
         sh.getRange(foundRow, 11, 1, 4).setValues([[jarak + 'm', mapsUrl, fotoUrl, alasan || rows[foundRow - 1][13] || '']]);
       }
-      return jsonOut({
-        status: 'success',
-        data: { jam: jamNow, shift, status: statusPulang, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl }
-      });
+      return jsonOut({ status: 'success', data: { jam: jamNow, shift, status: statusPulang, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl } });
     }
 
     if (action === 'setJadwal') {
       const list = Array.isArray(body.list) ? body.list : (Array.isArray(body.jadwal) ? body.jadwal : []);
       if (!list.length) return jsonOut({ status: 'error', message: 'Daftar jadwal kosong' });
-      const sh = getOrCreateSheet('Jadwal', ['Tanggal', 'Nama', 'Shift', 'Diubah Oleh', 'Updated At']);
-      const rows = sh.getDataRange().getValues();
-      const indexMap = {};
-      for (let i = 1; i &lt; rows.length; i++) {
-        const key = fmtDate(rows[i][0]) + '|' + String(rows[i][1]).trim().toLowerCase();
-        indexMap[key] = i + 1;
-      }
-      const stamp = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
+
+      migrateLegacyJadwalDataIfAny();
+      snapshotActiveJadwalToCache();
+
+      const stamp = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
+      const byMonth = {};
       list.forEach((item) =&gt; {
-        const tgl = String(item.tanggal || '').trim();
+        const tgl = fmtDate(item.tanggal);
         const nm = String(item.nama || '').trim();
         const sf = String(item.shift || '').trim();
-        if (!tgl || !nm || !sf) return;
-        const key = tgl + '|' + nm.toLowerCase();
-        if (indexMap[key]) {
-          sh.getRange(indexMap[key], 3, 1, 3).setValues([[sf, body.admin || '', stamp]]);
-        } else {
-          sh.appendRow([tgl, nm, sf, body.admin || '', stamp]);
-          indexMap[key] = sh.getLastRow();
-        }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(tgl) || !nm || !sf) return;
+        const ym = tgl.slice(0, 7);
+        if (!byMonth[ym]) byMonth[ym] = {};
+        byMonth[ym][tgl + '|' + nm.toLowerCase()] = { tanggal: tgl, nama: nm, shift: sf, by: body.admin || '', at: stamp };
       });
+
+      const ymKeys = Object.keys(byMonth).sort();
+      ymKeys.forEach((ym) =&gt; {
+        writeMonthCache(ym, Object.assign({}, readMonthCache(ym), byMonth[ym]));
+      });
+
+      if (ymKeys.length) {
+        const p = ymKeys[ymKeys.length - 1].split('-');
+        renderJadwalHorizontal(Number(p[0]), Number(p[1]));
+      } else {
+        const t = detectTargetPeriode();
+        renderJadwalHorizontal(t.year, t.month);
+      }
       return jsonOut({ status: 'success', saved: list.length });
     }
 
+    if (action === 'rebuildJadwal') {
+      setup6Sheet();
+      return jsonOut({ status: 'success' });
+    }
+
     if (action === 'setMOD') {
-      const tgl = String(body.tanggal || '').trim();
+      const tgl = fmtDate(body.tanggal);
       const nm = String(body.nama || body.konselor || '').trim();
       if (!tgl || !nm) return jsonOut({ status: 'error', message: 'Tanggal dan nama Konselor wajib diisi' });
-      const sh = getOrCreateSheet('Jadwal_MOD', ['Tanggal', 'Nama', 'Catatan', 'Admin']);
+      const sh = getOrCreateSheet(SHEET_MOD, SHEET_META.Jadwal_MOD.headers);
       const rows = sh.getDataRange().getValues();
+      const hIdx = findHeaderRowIndex(rows, 'Tanggal');
       let rowNum = -1;
-      for (let i = 1; i &lt; rows.length; i++) {
+      for (let i = hIdx + 1; i &lt; rows.length; i++) {
         if (fmtDate(rows[i][0]) === tgl) { rowNum = i + 1; break; }
       }
-      if (rowNum !== -1) {
-        sh.getRange(rowNum, 2, 1, 3).setValues([[nm, body.catatan || '', body.admin || '']]);
+      if (rowNum !== -1) sh.getRange(rowNum, 2, 1, 3).setValues([[nm, body.catatan || '', body.admin || '']]);
+      else sh.appendRow([tgl, nm, body.catatan || '', body.admin || '']);
+
+      snapshotActiveJadwalToCache();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(tgl)) {
+        const p = tgl.split('-');
+        renderJadwalHorizontal(Number(p[0]), Number(p[1]));
       } else {
-        sh.appendRow([tgl, nm, body.catatan || '', body.admin || '']);
+        const t = detectTargetPeriode();
+        renderJadwalHorizontal(t.year, t.month);
       }
       return jsonOut({ status: 'success' });
     }
 
     if (action === 'addCuti') {
-      const sh = getOrCreateSheet('Cuti', ['ID', 'Nama', 'Dari Tanggal', 'Sampai Tanggal', 'Keterangan', 'Status', 'Diproses Oleh']);
+      const sh = getOrCreateSheet(SHEET_CUTI, SHEET_META.Cuti.headers);
       const id = 'CUTI-' + new Date().getTime();
       sh.appendRow([id, body.nama || '', body.dari || body.dariTanggal || '', body.sampai || body.sampaiTanggal || '', body.keterangan || '', 'Menunggu', '']);
       return jsonOut({ status: 'success', id });
     }
 
     if (action === 'approveCuti') {
-      const sh = getSS().getSheetByName('Cuti');
+      const sh = getSS().getSheetByName(SHEET_CUTI);
       if (!sh) return jsonOut({ status: 'error', message: 'Sheet Cuti tidak ditemukan' });
       const rows = sh.getDataRange().getValues();
-      for (let i = 1; i &lt; rows.length; i++) {
+      const hIdx = findHeaderRowIndex(rows, 'ID');
+      for (let i = hIdx + 1; i &lt; rows.length; i++) {
         const matchId = body.id &amp;&amp; String(rows[i][0]) === String(body.id);
-        const matchFallback = String(rows[i][1]).toLowerCase() === String(body.nama || '').toLowerCase() &amp;&amp;
+        const matchFb = String(rows[i][1]).toLowerCase() === String(body.nama || '').toLowerCase() &amp;&amp;
           fmtDate(rows[i][2]) === String(body.dari || '');
-        if (matchId || matchFallback) {
+        if (matchId || matchFb) {
           sh.getRange(i + 1, 6, 1, 2).setValues([[body.status || 'Disetujui', body.admin || '']]);
           return jsonOut({ status: 'success' });
         }
@@ -2677,16 +3837,13 @@ function doPost(e) {
     }
 
     if (action === 'editPresensi') {
-      const sh = getOrCreateSheet('Presensi', [
-        'Tanggal', 'Nama', 'Shift', 'Jam Masuk', 'Status Masuk',
-        'Jam Pulang', 'Status Pulang', 'Jarak Masuk', 'Maps Masuk',
-        'Foto Masuk', 'Jarak Pulang', 'Maps Pulang', 'Foto Pulang', 'Keterangan'
-      ]);
+      const sh = getOrCreateSheet(SHEET_PRESENSI, SHEET_META.Presensi.headers);
       const rows = sh.getDataRange().getValues();
+      const hIdx = findHeaderRowIndex(rows, 'Tanggal');
       const tgl = String(body.tanggal || '').trim();
       const nm = String(body.nama || '').trim();
       let foundRow = -1;
-      for (let i = 1; i &lt; rows.length; i++) {
+      for (let i = hIdx + 1; i &lt; rows.length; i++) {
         if (fmtDate(rows[i][0]) === tgl &amp;&amp; String(rows[i][1]).trim().toLowerCase() === nm.toLowerCase()) {
           foundRow = i + 1; break;
         }
@@ -2702,33 +3859,43 @@ function doPost(e) {
     }
 
     if (action === 'addKaryawan') {
-      const sh = getOrCreateSheet('Karyawan', ['Nama', 'Bagian', 'Role', 'No HP', 'Password']);
+      const sh = getOrCreateSheet(SHEET_KARYAWAN, SHEET_META.Karyawan.headers);
       const rows = sh.getDataRange().getValues();
+      const hIdx = findHeaderRowIndex(rows, 'Nama');
       const nama = String(body.nama || '').trim();
       if (!nama) return jsonOut({ status: 'error', message: 'Nama wajib diisi' });
-      for (let i = 1; i &lt; rows.length; i++) {
+      for (let i = hIdx + 1; i &lt; rows.length; i++) {
         if (String(rows[i][0]).trim().toLowerCase() === nama.toLowerCase()) {
           return jsonOut({ status: 'error', message: 'Nama pegawai sudah ada' });
         }
       }
+      snapshotActiveJadwalToCache();
       sh.appendRow([nama, body.bagian || 'Staff', body.role || 'Staff', body.noHp || '', body.password || '123456']);
+      const t = detectTargetPeriode();
+      renderJadwalHorizontal(t.year, t.month);
       return jsonOut({ status: 'success' });
     }
 
     if (action === 'editKaryawan') {
-      const sh = getOrCreateSheet('Karyawan', ['Nama', 'Bagian', 'Role', 'No HP', 'Password']);
+      const sh = getOrCreateSheet(SHEET_KARYAWAN, SHEET_META.Karyawan.headers);
       const rows = sh.getDataRange().getValues();
+      const hIdx = findHeaderRowIndex(rows, 'Nama');
       const oldNama = String(body.namaLama || body.nama || '').trim().toLowerCase();
-      for (let i = 1; i &lt; rows.length; i++) {
+      for (let i = hIdx + 1; i &lt; rows.length; i++) {
         if (String(rows[i][0]).trim().toLowerCase() === oldNama) {
+          snapshotActiveJadwalToCache();
+          const newNama = String(body.nama || rows[i][0]).trim();
           const oldPw = rows[i][4] || '123456';
           sh.getRange(i + 1, 1, 1, 5).setValues([[
-            body.nama || rows[i][0],
+            newNama,
             body.bagian || rows[i][1],
             body.role || rows[i][2],
             body.noHp != null ? body.noHp : rows[i][3],
             body.password ? body.password : oldPw
           ]]);
+          if (newNama.toLowerCase() !== oldNama) renameEmployeeAcrossSchedules(oldNama, newNama);
+          const t = detectTargetPeriode();
+          renderJadwalHorizontal(t.year, t.month);
           return jsonOut({ status: 'success' });
         }
       }
@@ -2736,13 +3903,17 @@ function doPost(e) {
     }
 
     if (action === 'deleteKaryawan') {
-      const sh = getSS().getSheetByName('Karyawan');
+      const sh = getSS().getSheetByName(SHEET_KARYAWAN);
       if (!sh) return jsonOut({ status: 'error', message: 'Sheet Karyawan tidak ditemukan' });
       const rows = sh.getDataRange().getValues();
+      const hIdx = findHeaderRowIndex(rows, 'Nama');
       const target = String(body.nama || '').trim().toLowerCase();
-      for (let i = 1; i &lt; rows.length; i++) {
+      for (let i = hIdx + 1; i &lt; rows.length; i++) {
         if (String(rows[i][0]).trim().toLowerCase() === target) {
+          snapshotActiveJadwalToCache();
           sh.deleteRow(i + 1);
+          const t = detectTargetPeriode();
+          renderJadwalHorizontal(t.year, t.month);
           return jsonOut({ status: 'success' });
         }
       }
@@ -4742,7 +5913,196 @@ function doPost(e) {
         // ============================================================
         // MENU 4F: ADMIN - KELOLA PEGAWAI (TAMBAH / EDIT / HAPUS)
         // ============================================================
+        function setPegawaiSubView(mode) {
+          const isNames = mode === 'names';
+          const isDetail = mode === 'detail';
+          const isAdd = mode === 'add';
+          $('peg-mode-names').classList.toggle('active', isNames);
+          $('peg-mode-detail').classList.toggle('active', isDetail);
+          $('peg-mode-add').classList.toggle('active', isAdd);
+          $('peg-view-names').classList.toggle('hidden', !isNames);
+          $('peg-view-detail').classList.toggle('hidden', !isDetail);
+          $('form-tambah-pegawai').classList.toggle('hidden', !isAdd);
+        }
+
+        function renderBulkNameEditor() {
+          const listWrap = $('peg-bulk-name-list');
+          if (!listWrap) return;
+          if (state.employees.length === 0) {
+            listWrap.innerHTML = '<div class="empty-state">Belum ada data pegawai.</div>';
+            return;
+          }
+          listWrap.innerHTML = state.employees
+            .map((emp, idx) =>
+              '<div class="bulk-name-row" data-bulk-row="' + idx + '">' +
+                '<div class="bulk-name-meta">' +
+                  '<span>' + (idx + 1) + '. ' + esc(emp.bagian) + ' · ' + esc(emp.role) + '</span>' +
+                  '<span class="bulk-name-old hidden" data-old-badge="' + idx + '">Nama lama: ' + esc(emp.nama) + '</span>' +
+                '</div>' +
+                '<div class="bulk-name-input-wrap">' +
+                  '<input type="text" class="input bulk-name-input" data-idx="' + idx + '" data-orig-name="' + esc(emp.nama) + '" value="' + esc(emp.nama) + '" aria-label="Nama pegawai nomor ' + (idx + 1) + '" placeholder="Ketik nama pegawai" required />' +
+                '</div>' +
+              '</div>'
+            )
+            .join('');
+
+          const updateBulkSaveLabel = () => {
+            let changed = 0;
+            listWrap.querySelectorAll('.bulk-name-input').forEach((inp) => {
+              const idx = inp.dataset.idx;
+              const orig = inp.dataset.origName || '';
+              const isDiff = inp.value.trim() !== orig;
+              if (isDiff) changed++;
+              const row = listWrap.querySelector('[data-bulk-row="' + idx + '"]');
+              const badge = listWrap.querySelector('[data-old-badge="' + idx + '"]');
+              if (row) row.classList.toggle('is-changed', isDiff);
+              if (badge) badge.classList.toggle('hidden', !isDiff);
+            });
+            const btn = $('btn-save-bulk-names');
+            if (btn) {
+              btn.textContent = changed > 0
+                ? 'Simpan Semua Perubahan Nama (' + changed + ' Pegawai)'
+                : 'Simpan Semua Perubahan Nama';
+            }
+          };
+
+          listWrap.querySelectorAll('.bulk-name-input').forEach((inp) => {
+            inp.addEventListener('input', updateBulkSaveLabel);
+          });
+          updateBulkSaveLabel();
+        }
+
+        async function handleSaveBulkNames(e) {
+          e.preventDefault();
+          const inputs = Array.from(document.querySelectorAll('#peg-bulk-name-list .bulk-name-input'));
+          if (inputs.length === 0) return;
+
+          const newNames = inputs.map((inp) => inp.value.trim());
+          // Validasi kosong
+          const emptyIdx = newNames.findIndex((nm) => !nm);
+          if (emptyIdx !== -1) {
+            showAlert('admin-pegawai-feedback', 'error', 'Nama pegawai nomor ' + (emptyIdx + 1) + ' tidak boleh kosong.');
+            inputs[emptyIdx].focus();
+            return;
+          }
+          // Validasi duplikat
+          const seen = new Set();
+          for (let i = 0; i < newNames.length; i++) {
+            const key = newNames[i].toLowerCase();
+            if (seen.has(key)) {
+              showAlert('admin-pegawai-feedback', 'error', 'Nama "' + newNames[i] + '" dipakai lebih dari satu pegawai. Setiap pegawai harus punya nama berbeda.');
+              inputs[i].focus();
+              return;
+            }
+            seen.add(key);
+          }
+
+          // Cari yang berubah saja
+          const changes = [];
+          for (let i = 0; i < state.employees.length; i++) {
+            const emp = state.employees[i];
+            const oldNama = emp.nama;
+            const newNama = newNames[i];
+            if (newNama !== oldNama) {
+              changes.push({ idx: i, oldNama, newNama, emp: { ...emp, nama: newNama } });
+            }
+          }
+          if (changes.length === 0) {
+            showAlert('admin-pegawai-feedback', 'info', 'Belum ada nama pegawai yang diubah. Ketik nama baru pada kotak pegawai terlebih dahulu.');
+            return;
+          }
+
+          const btn = $('btn-save-bulk-names');
+          btn.disabled = true;
+          btn.textContent = 'Menyimpan ' + changes.length + ' nama...';
+          showAlert('admin-pegawai-feedback', '', '');
+
+          // Kumpulkan pemetaan lama -> baru menggunakan objek sementara agar aman saat tukar nama
+          const nextEmployees = state.employees.map((emp, i) => ({ ...emp, nama: newNames[i] }));
+          // Terapkan migrasi password dengan aman
+          const pwStore = loadPasswordStore();
+          const nextPwDraft = {};
+          changes.forEach((c) => {
+            const oldKey = c.oldNama.trim().toLowerCase();
+            if (pwStore.users[oldKey]) nextPwDraft[c.newNama.trim().toLowerCase()] = pwStore.users[oldKey];
+          });
+          changes.forEach((c) => {
+            delete pwStore.users[c.oldNama.trim().toLowerCase()];
+          });
+          Object.keys(nextPwDraft).forEach((k) => {
+            pwStore.users[k] = nextPwDraft[k];
+          });
+          savePasswordStore(pwStore);
+
+          // Migrasi draft jadwal & user aktif (pakai snapshot agar aman saat tukar nama)
+          const nextBulkDraft = { ...state.adminJadwalDraft };
+          const nextCalDrafts = { ...state.jadwalCal.drafts };
+          const prevCalAdminNama = state.calAdmin.nama;
+          const prevJadwalCalNama = state.jadwalCal.nama;
+          const prevUserNama = state.user ? state.user.nama : '';
+          changes.forEach((c) => {
+            delete nextBulkDraft[c.oldNama];
+            delete nextCalDrafts[c.oldNama];
+          });
+          changes.forEach((c) => {
+            if (state.adminJadwalDraft[c.oldNama] !== undefined) nextBulkDraft[c.newNama] = state.adminJadwalDraft[c.oldNama];
+            if (state.jadwalCal.drafts[c.oldNama]) nextCalDrafts[c.newNama] = state.jadwalCal.drafts[c.oldNama];
+            if (prevCalAdminNama === c.oldNama) state.calAdmin.nama = c.newNama;
+            if (prevJadwalCalNama === c.oldNama) state.jadwalCal.nama = c.newNama;
+            if (prevUserNama && prevUserNama === c.oldNama) {
+              state.user = { ...nextEmployees[c.idx] };
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.user));
+              } catch (_) {}
+            }
+          });
+          state.adminJadwalDraft = nextBulkDraft;
+          state.jadwalCal.drafts = nextCalDrafts;
+          state.employees = nextEmployees;
+          saveLocalEmployees(state.employees);
+
+          populateEmployeeSelects();
+          updateGreetingAndShift();
+          renderAdminPegawaiList();
+          if (!$('admin-jadwal-container').classList.contains('hidden')) {
+            renderAdminJadwalEditor($('admin-jadwal-tanggal').value || todayYMD());
+          }
+          if (state.ajMode === 'calendar') {
+            renderAturJadwalKalender();
+          }
+
+          // Sinkronkan setiap nama yang berubah ke Google Apps Script
+          let syncedCount = 0;
+          const results = await Promise.allSettled(
+            changes.map((c) =>
+              apiPost({
+                action: 'editKaryawan',
+                admin: state.user ? state.user.nama : '',
+                namaLama: c.oldNama,
+                nama: c.newNama,
+                bagian: c.emp.bagian,
+                role: c.emp.role,
+                noHp: c.emp.noHp || ''
+              })
+            )
+          );
+          results.forEach((r) => {
+            if (r.status === 'fulfilled') syncedCount++;
+          });
+
+          btn.disabled = false;
+          btn.textContent = 'Simpan Semua Perubahan Nama';
+
+          if (syncedCount === changes.length) {
+            showAlert('admin-pegawai-feedback', 'success', 'Berhasil mengubah ' + changes.length + ' nama pegawai dan menyinkronkan semuanya ke server/Sheet.');
+          } else {
+            showAlert('admin-pegawai-feedback', 'warning', changes.length + ' nama pegawai sudah disimpan di aplikasi (' + syncedCount + '/' + changes.length + ' tersinkron ke server). Pastikan Kode GS terbaru sudah di-deploy di Apps Script agar tersinkron ke semua HP.');
+          }
+        }
+
         function renderAdminPegawaiList() {
+          renderBulkNameEditor();
+
           const wrap = $('admin-pegawai-list');
           if (!wrap) return;
           const headingPeg = $('pegawai-list-heading');
@@ -4772,7 +6132,7 @@ function doPost(e) {
                     '<span class="status-text ' + (emp.role === 'Admin' ? 'status-mod' : 'status-disetujui') + '">' + esc(emp.role) + '</span>' +
                   '</div>' +
                   '<div class="emp-item-actions">' +
-                    '<button type="button" class="btn btn-outline-purple btn-emp-edit" data-idx="' + idx + '">' + (isEditing ? 'Tutup Form' : 'Edit') + '</button>' +
+                    '<button type="button" class="btn btn-outline-purple btn-emp-edit" data-idx="' + idx + '">' + (isEditing ? 'Tutup Form' : 'Edit Nama / Data') + '</button>' +
                     '<button type="button" class="btn btn-outline btn-emp-reset-pw" data-idx="' + idx + '">Reset ke 123456</button>' +
                     '<button type="button" class="btn btn-outline btn-emp-cal" data-nama="' + esc(emp.nama) + '">Lihat Kalender</button>' +
                     (isDeleting
@@ -5061,6 +6421,9 @@ function doPost(e) {
           state.employees.splice(idx, 1);
           state.deletingEmpIndex = -1;
           deleteEmployeePassword(target.nama);
+          if (state.jadwalCal.drafts[target.nama]) {
+            delete state.jadwalCal.drafts[target.nama];
+          }
           saveLocalEmployees(state.employees);
           populateEmployeeSelects();
           renderAdminPegawaiList();
@@ -6208,10 +7571,17 @@ function doPost(e) {
             }
           });
 
-          // Admin F: Kelola Pegawai & Pintasan
+          // Admin F: Edit Nama & Kelola Pegawai
+          $('peg-mode-names').addEventListener('click', () => setPegawaiSubView('names'));
+          $('peg-mode-detail').addEventListener('click', () => setPegawaiSubView('detail'));
+          $('peg-mode-add').addEventListener('click', () => setPegawaiSubView('add'));
+          $('peg-view-names').addEventListener('submit', handleSaveBulkNames);
           $('form-tambah-pegawai').addEventListener('submit', handleAddEmployee);
           $('btn-reset-pegawai').addEventListener('click', resetEmployeesFromServer);
-          $('btn-jadwal-goto-pegawai').addEventListener('click', () => switchAdminTab('pegawai'));
+          $('btn-jadwal-goto-pegawai').addEventListener('click', () => {
+            switchAdminTab('pegawai');
+            setPegawaiSubView('names');
+          });
 
           // Admin G: Kalender Per Orang
           $('admin-kalender-nama').addEventListener('change', (e) => {
