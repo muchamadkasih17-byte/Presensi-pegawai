@@ -638,6 +638,100 @@
         display: block;
       }
 
+      /* PENGATURAN LOKASI & RADIUS ADMIN */
+      .loc-lock-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--purple-border);
+        background: var(--purple-soft);
+        margin-bottom: 14px;
+      }
+      .loc-lock-banner.is-unlocked {
+        border-color: #F59E0B;
+        background: #FFFBEB;
+      }
+      .loc-lock-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--purple-dark);
+      }
+      .loc-lock-banner.is-unlocked .loc-lock-badge {
+        color: #92400E;
+      }
+      .loc-lock-desc {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+      .radius-preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .radius-preset-btn {
+        min-height: 36px;
+        padding: 4px 12px;
+        border-radius: 9px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+      .radius-preset-btn:hover {
+        border-color: var(--purple);
+        color: var(--purple-dark);
+      }
+      .radius-preset-btn.active {
+        background: var(--purple);
+        border-color: var(--purple-dark);
+        color: #FFFFFF;
+      }
+      .loc-inline-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+        flex-wrap: wrap;
+      }
+      .loc-inline-row .input {
+        flex: 1 1 220px;
+      }
+      .loc-inline-row .btn {
+        width: auto;
+        flex: 0 0 auto;
+        min-height: 44px;
+        padding: 8px 16px;
+      }
+      .loc-coord-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 520px) {
+        .loc-coord-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .loc-address-note {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin: 0 0 10px;
+        line-height: 1.4;
+      }
+
       .distance-bar {
         display: flex;
         align-items: center;
@@ -1718,7 +1812,7 @@
         </form>
 
         <div class="login-meta tabular" id="login-location-info">
-          Titik Yayasan: -7.8197548, 112.7242632 · Radius 50m
+          Titik Yayasan: -7.8197521, 112.7242615 · Radius 50m (Terkunci)
         </div>
       </div>
     </main>
@@ -1841,6 +1935,8 @@
               <span id="distance-text">Lokasi belum dicek.</span>
               <span id="radius-text">Batas radius: 50m</span>
             </div>
+
+            <p id="presensi-alamat-info" class="loc-address-note hidden"></p>
 
             <div class="field">
               <button id="btn-cek-lokasi" type="button" class="btn btn-purple">📍 Cek Lokasi Saya</button>
@@ -2344,10 +2440,107 @@
           <div id="admin-kalender-container"></div>
         </div>
 
-        <!-- H. PENGATURAN PASSWORD & PANDUAN UPDATE -->
+        <!-- H. PENGATURAN LOKASI, PASSWORD & PANDUAN UPDATE -->
         <div id="admin-panel-pengaturan" class="admin-subpanel card hidden">
-          <h2 class="card-title">H. Pengaturan Password &amp; Panduan Update</h2>
-          <p class="card-subtitle">Kelola password masuk Panel Admin, password login pribadi Anda, serta langkah memperbarui aplikasi.</p>
+          <h2 class="card-title">H. Pengaturan Lokasi, Password &amp; Panduan Update</h2>
+          <p class="card-subtitle">Atur jarak radius presensi, alamat &amp; titik Google Maps yayasan, password Panel Admin, serta pembaruan kode Apps Script.</p>
+
+          <!-- PENGATURAN LOKASI & JARAK PRESENSI -->
+          <div style="margin-bottom:20px">
+            <h3 class="card-title" style="font-size:15.5px;margin-bottom:10px">Pengaturan Lokasi &amp; Jarak Presensi</h3>
+
+            <div id="loc-lock-banner" class="loc-lock-banner">
+              <div>
+                <div id="loc-lock-badge" class="loc-lock-badge">🔒 Koordinat Terkunci</div>
+                <div id="loc-lock-desc" class="loc-lock-desc tabular">-7.8197521, 112.7242615 · Koordinat dilindungi agar tidak berubah tanpa sengaja.</div>
+              </div>
+              <button id="btn-toggle-loc-lock" type="button" class="btn btn-outline-purple btn-sm-inline">Buka Kunci Koordinat</button>
+            </div>
+
+            <div id="admin-loc-feedback" class="alert hidden" role="alert"></div>
+
+            <form id="form-loc-config" novalidate>
+              <div class="field">
+                <label class="field-label" for="loc-radius-input">Batas Jarak Presensi (meter)</label>
+                <input
+                  id="loc-radius-input"
+                  type="number"
+                  class="input tabular"
+                  min="10"
+                  max="5000"
+                  step="5"
+                  value="50"
+                  placeholder="Contoh: 50"
+                />
+                <div class="radius-preset-row" role="group" aria-label="Pilihan cepat jarak radius">
+                  <button type="button" class="radius-preset-btn" data-radius-preset="25">25m</button>
+                  <button type="button" class="radius-preset-btn active" data-radius-preset="50">50m</button>
+                  <button type="button" class="radius-preset-btn" data-radius-preset="100">100m</button>
+                  <button type="button" class="radius-preset-btn" data-radius-preset="150">150m</button>
+                  <button type="button" class="radius-preset-btn" data-radius-preset="250">250m</button>
+                  <button type="button" class="radius-preset-btn" data-radius-preset="500">500m</button>
+                </div>
+                <p class="helper-text">Rentang yang diizinkan: <strong>10m – 5000m</strong>. Default: <strong>50m</strong>.</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="loc-alamat-input">Alamat Yayasan (Google Maps)</label>
+                <input
+                  id="loc-alamat-input"
+                  type="text"
+                  class="input"
+                  placeholder="Contoh: Jl. ... (opsional, tampil di layar presensi)"
+                />
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="loc-gmaps-input">Tempel Link Google Maps atau Koordinat</label>
+                <div class="loc-inline-row">
+                  <input
+                    id="loc-gmaps-input"
+                    type="text"
+                    class="input"
+                    placeholder="Contoh: https://maps.google.com/?q=-7.8197521,112.7242615 atau -7,8197521, 112,7242615"
+                  />
+                  <button id="btn-parse-gmaps" type="button" class="btn btn-outline-purple">Ambil Koordinat</button>
+                </div>
+                <p class="helper-text">Mendukung link Google Maps lengkap (<code>@lat,lng</code>, <code>?q=lat,lng</code>, <code>!3d...!4d...</code>) maupun koordinat format koma/titik.</p>
+              </div>
+
+              <div class="loc-coord-grid">
+                <div class="field">
+                  <label class="field-label" for="loc-lat-input">Latitude Yayasan</label>
+                  <input id="loc-lat-input" type="text" class="input tabular" value="-7.8197521" disabled />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="loc-lng-input">Longitude Yayasan</label>
+                  <input id="loc-lng-input" type="text" class="input tabular" value="112.7242615" disabled />
+                </div>
+              </div>
+
+              <div class="action-pair" style="margin-top:0;margin-bottom:12px">
+                <button id="btn-loc-use-gps" type="button" class="btn btn-outline">📍 Gunakan GPS Saya Sekarang</button>
+                <a id="btn-loc-open-maps" href="https://maps.google.com/?q=-7.8197521,112.7242615" target="_blank" rel="noopener noreferrer" class="btn btn-outline-purple">🗺️ Buka di Google Maps</a>
+              </div>
+
+              <div class="map-box" style="margin-bottom:12px">
+                <iframe
+                  id="admin-map-iframe"
+                  title="Pratinjau titik lokasi yayasan di Google Maps"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="about:blank"
+                ></iframe>
+              </div>
+
+              <div class="action-pair" style="margin-top:0">
+                <button id="btn-save-loc-config" type="submit" class="btn btn-green">Simpan Pengaturan Lokasi &amp; Jarak</button>
+                <button id="btn-reset-loc-config" type="button" class="btn btn-outline">Reset ke -7.8197521, 112.7242615 · 50m</button>
+              </div>
+            </form>
+          </div>
+
+          <hr class="divider" />
 
           <div id="admin-pw-feedback" class="alert hidden" role="alert"></div>
 
@@ -2397,12 +2590,12 @@
             <ol class="guide-steps">
               <li>Simpan atau push seluruh file terbaru (<code>index.html</code>, <code>package.json</code>, <code>vite.config.ts</code>, <code>vercel.json</code>, dan folder <code>public/assets/</code>) ke repository GitHub yang terhubung ke Vercel.</li>
               <li>Tunggu Vercel menyelesaikan proses build &amp; deploy otomatis (atau buka dashboard Vercel → proyek Presensi Nawasena → <strong>Deployments</strong> → <strong>Redeploy</strong>).</li>
-              <li>Setelah status <strong>Ready</strong>, lakukan muat ulang paksa (refresh) di browser HP/laptop agar logo baru, batas radius <strong>50m</strong>, dan fitur password tampil penuh.</li>
-              <li><em>Opsional (sinkron server):</em> Aplikasi sudah membatasi radius presensi menjadi <strong>50m</strong> secara otomatis. Jika ingin nilai di Google Apps Script juga ikut berubah, ubah konstanta radius dari <code>75</code> ke <code>50</code> pada kode Apps Script lalu pilih <strong>Deploy → Kelola Deployment → Versi Baru</strong>.</li>
+              <li>Setelah status <strong>Ready</strong>, lakukan muat ulang paksa (refresh) di browser HP/laptop agar logo baru, titik terkunci <strong>-7.8197521, 112.7242615</strong>, pengaturan radius dinamis, dan fitur password tampil penuh.</li>
+              <li><em>Sinkronisasi Lokasi &amp; Jarak ke Server:</em> Perubahan jarak/alamat/koordinat langsung aktif di perangkat Admin dan ikut dikirim ke sheet <strong>Config</strong> lewat endpoint <code>setConfig</code>. Pastikan Anda sudah memasang versi terbaru <code>Code.gs</code> di bawah lalu pilih <strong>Deploy → Kelola Deployment → Versi Baru</strong> agar semua perangkat pegawai menerima nilai yang sama.</li>
               <li><em>Keamanan:</em> Password awal untuk semua pegawai dan Admin adalah <code>123456</code>. Segera ganti password Admin di halaman ini dan minta pegawai mengganti password masing-masing.</li>
             </ol>
           </div>
-          <p class="helper-text" style="margin:0 0 14px">Catatan: Perubahan password saat ini tersimpan di perangkat ini (browser <code>localStorage</code>) dan ikut dikirim ke endpoint <code>addKaryawan</code> / <code>editKaryawan</code> jika Apps Script mendukungnya.</p>
+          <p class="helper-text" style="margin:0 0 14px">Catatan: Koordinat default dikunci pada <strong>-7.8197521, 112.7242615</strong> (radius default <strong>50m</strong>). Perubahan password tersimpan di browser <code>localStorage</code> dan ikut dikirim ke endpoint <code>addKaryawan</code> / <code>editKaryawan</code>.</p>
 
           <hr class="divider" />
 
@@ -2432,9 +2625,11 @@ const SPREADSHEET_ID = '1Cv0wDlsaCEvRTm4auIfxyAOl5DBjiZqNViSNxy4ywM4';
 const YAYASAN_NAME = 'YAYASAN NAWASENA ARSA INDONESIA';
 
 const DEFAULT_CONFIG = {
-  YAYASAN_LAT: '-7.8197548',
-  YAYASAN_LNG: '112.7242632',
+  YAYASAN_LAT: '-7.8197521',
+  YAYASAN_LNG: '112.7242615',
   RADIUS_METER: '50',
+  YAYASAN_ALAMAT: '',
+  LOKASI_LOCKED: 'true',
   FOLDER_MASUK_ID: '1S4qaEOlhdHQdiJSn7sAnQhU7L_1_tcY3',
   FOLDER_PULANG_ID: '1tgHCn7mNHs2HwDdNZcGSGQdXzuB5yzEC',
   PERIODE_JADWAL: '',
@@ -2487,7 +2682,7 @@ const SHEET_META = {
   },
   Presensi: {
     title: 'REKAP PRESENSI HARIAN PEGAWAI',
-    subtitle: 'Catatan jam masuk/pulang, status kehadiran, jarak GPS (radius 50m), tautan Maps &amp; foto bukti Drive',
+    subtitle: 'Catatan jam masuk/pulang, status kehadiran, jarak GPS (sesuai batas radius aktif), tautan Maps &amp; foto bukti Drive',
     firstCol: 'Tanggal',
     headers: [
       'Tanggal', 'Nama', 'Shift', 'Jam Masuk', 'Status Masuk',
@@ -2515,7 +2710,7 @@ const SHEET_META = {
   },
   Config: {
     title: 'PENGATURAN SISTEM PRESENSI',
-    subtitle: 'Konfigurasi koordinat lokasi yayasan, batas radius GPS (meter), folder Drive, dan periode jadwal aktif',
+    subtitle: 'Konfigurasi koordinat lokasi yayasan, status kunci koordinat, alamat Maps, batas radius GPS (meter), folder Drive &amp; periode jadwal',
     firstCol: 'Key',
     headers: ['Key', 'Value', 'Keterangan'],
     widths: [175, 260, 320],
@@ -2741,9 +2936,11 @@ function ensureConfigSheet() {
     if (k) existing[k] = i + 1;
   }
   const defaults = [
-    ['YAYASAN_LAT', DEFAULT_CONFIG.YAYASAN_LAT, 'Latitude titik yayasan'],
-    ['YAYASAN_LNG', DEFAULT_CONFIG.YAYASAN_LNG, 'Longitude titik yayasan'],
-    ['RADIUS_METER', DEFAULT_CONFIG.RADIUS_METER, 'Batas radius presensi (meter)'],
+    ['YAYASAN_LAT', DEFAULT_CONFIG.YAYASAN_LAT, 'Latitude titik yayasan (terkunci default)'],
+    ['YAYASAN_LNG', DEFAULT_CONFIG.YAYASAN_LNG, 'Longitude titik yayasan (terkunci default)'],
+    ['RADIUS_METER', DEFAULT_CONFIG.RADIUS_METER, 'Batas radius presensi (meter, 10-5000)'],
+    ['YAYASAN_ALAMAT', DEFAULT_CONFIG.YAYASAN_ALAMAT, 'Alamat yayasan berdasarkan Google Maps'],
+    ['LOKASI_LOCKED', DEFAULT_CONFIG.LOKASI_LOCKED, 'Status kunci koordinat (true/false)'],
     ['FOLDER_MASUK_ID', DEFAULT_CONFIG.FOLDER_MASUK_ID, 'ID Folder Drive foto masuk'],
     ['FOLDER_PULANG_ID', DEFAULT_CONFIG.FOLDER_PULANG_ID, 'ID Folder Drive foto pulang'],
     ['PERIODE_JADWAL', DEFAULT_CONFIG.PERIODE_JADWAL, 'Bulan aktif di sheet Jadwal (YYYY-MM)'],
@@ -2760,6 +2957,8 @@ function getConfigMap() {
     YAYASAN_LAT: Number(DEFAULT_CONFIG.YAYASAN_LAT),
     YAYASAN_LNG: Number(DEFAULT_CONFIG.YAYASAN_LNG),
     RADIUS_METER: Number(DEFAULT_CONFIG.RADIUS_METER),
+    YAYASAN_ALAMAT: DEFAULT_CONFIG.YAYASAN_ALAMAT,
+    LOKASI_LOCKED: DEFAULT_CONFIG.LOKASI_LOCKED,
     FOLDER_MASUK_ID: DEFAULT_CONFIG.FOLDER_MASUK_ID,
     FOLDER_PULANG_ID: DEFAULT_CONFIG.FOLDER_PULANG_ID,
     PERIODE_JADWAL: '',
@@ -2772,10 +2971,11 @@ function getConfigMap() {
   for (let i = hIdx + 1; i &lt; rows.length; i++) {
     const k = String(rows[i][0] || '').trim().toUpperCase();
     const v = String(rows[i][1] != null ? rows[i][1] : '').trim();
-    if (!k || v === '') continue;
+    if (!k) continue;
+    if (v === '' &amp;&amp; k !== 'YAYASAN_ALAMAT') continue;
     if (k === 'YAYASAN_LAT' || k === 'YAYASAN_LNG' || k === 'RADIUS_METER') {
-      const n = Number(v);
-      if (!isNaN(n)) cfg[k] = n;
+      const n = Number(v.replace(',', '.'));
+      if (!isNaN(n)) cfg[k] = k === 'RADIUS_METER' ? Math.max(10, Math.min(5000, Math.round(n))) : n;
     } else if (cfg.hasOwnProperty(k)) {
       cfg[k] = v;
     }
@@ -3638,6 +3838,8 @@ function doGet(e) {
         yayasanLat: cfg.YAYASAN_LAT,
         yayasanLng: cfg.YAYASAN_LNG,
         radius: cfg.RADIUS_METER,
+        alamat: cfg.YAYASAN_ALAMAT || '',
+        lokasiLocked: String(cfg.LOKASI_LOCKED).toLowerCase() !== 'false',
         periodeJadwal: cfg.PERIODE_JADWAL,
         sheet: 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit',
         folderMasuk: 'https://drive.google.com/drive/folders/' + cfg.FOLDER_MASUK_ID,
@@ -3648,7 +3850,15 @@ function doGet(e) {
       if (params.sheet === SHEET_JADWAL) return jsonOut(getAllJadwalObjects());
       return jsonOut(sheetToObjects(params.sheet));
     }
-    return jsonOut({ status: 'ok', message: 'API ' + YAYASAN_NAME + ' aktif (6 Sheet)', sheets: ALLOWED_SHEETS, radius: cfg.RADIUS_METER });
+    return jsonOut({
+      status: 'ok',
+      message: 'API ' + YAYASAN_NAME + ' aktif (6 Sheet)',
+      sheets: ALLOWED_SHEETS,
+      yayasanLat: cfg.YAYASAN_LAT,
+      yayasanLng: cfg.YAYASAN_LNG,
+      radius: cfg.RADIUS_METER,
+      lokasiLocked: String(cfg.LOKASI_LOCKED).toLowerCase() !== 'false'
+    });
   } catch (err) {
     return jsonOut({ status: 'error', message: err.message });
   }
@@ -3661,6 +3871,59 @@ function doPost(e) {
     const cfg = getConfigMap();
     const tz = cfg.TIMEZONE || 'Asia/Jakarta';
 
+    if (action === 'setConfig') {
+      const currentLocked = String(cfg.LOKASI_LOCKED).toLowerCase() !== 'false';
+      const nextLocked = body.lokasiLocked !== undefined ? (body.lokasiLocked === true || String(body.lokasiLocked).toLowerCase() === 'true') : currentLocked;
+      const unlockOverride = body.unlockOverride === true || String(body.unlockOverride).toLowerCase() === 'true';
+
+      const reqLatRaw = body.yayasanLat != null ? body.yayasanLat : body.lat;
+      const reqLngRaw = body.yayasanLng != null ? body.yayasanLng : body.lng;
+      const wantsCoordChange = reqLatRaw !== undefined &amp;&amp; reqLngRaw !== undefined &amp;&amp; reqLatRaw !== '' &amp;&amp; reqLngRaw !== '';
+      if (wantsCoordChange) {
+        const nextLat = Number(String(reqLatRaw).replace(',', '.'));
+        const nextLng = Number(String(reqLngRaw).replace(',', '.'));
+        if (isNaN(nextLat) || isNaN(nextLng) || nextLat &lt; -90 || nextLat &gt; 90 || nextLng &lt; -180 || nextLng &gt; 180) {
+          return jsonOut({ status: 'error', message: 'Koordinat Latitude/Longitude tidak valid.' });
+        }
+        const latDiff = Math.abs(nextLat - Number(cfg.YAYASAN_LAT));
+        const lngDiff = Math.abs(nextLng - Number(cfg.YAYASAN_LNG));
+        if ((latDiff &gt; 0.0000001 || lngDiff &gt; 0.0000001) &amp;&amp; currentLocked &amp;&amp; !unlockOverride) {
+          return jsonOut({ status: 'error', message: 'Koordinat sedang terkunci. Buka kunci terlebih dahulu untuk mengubah titik yayasan.' });
+        }
+        setConfigValue('YAYASAN_LAT', String(nextLat), 'Latitude titik yayasan');
+        setConfigValue('YAYASAN_LNG', String(nextLng), 'Longitude titik yayasan');
+      }
+
+      if (body.radius !== undefined &amp;&amp; body.radius !== '') {
+        const radNum = Number(String(body.radius).replace(',', '.'));
+        if (isNaN(radNum) || radNum &lt; 10 || radNum &gt; 5000) {
+          return jsonOut({ status: 'error', message: 'Batas radius harus antara 10 sampai 5000 meter.' });
+        }
+        setConfigValue('RADIUS_METER', String(Math.round(radNum)), 'Batas radius presensi (meter, 10-5000)');
+      }
+
+      if (body.alamat !== undefined) {
+        setConfigValue('YAYASAN_ALAMAT', String(body.alamat || '').trim(), 'Alamat yayasan berdasarkan Google Maps');
+      }
+
+      if (body.lokasiLocked !== undefined) {
+        setConfigValue('LOKASI_LOCKED', nextLocked ? 'true' : 'false', 'Status kunci koordinat (true/false)');
+      }
+
+      const fresh = getConfigMap();
+      return jsonOut({
+        status: 'success',
+        data: {
+          yayasanLat: fresh.YAYASAN_LAT,
+          yayasanLng: fresh.YAYASAN_LNG,
+          radius: fresh.RADIUS_METER,
+          alamat: fresh.YAYASAN_ALAMAT || '',
+          lokasiLocked: String(fresh.LOKASI_LOCKED).toLowerCase() !== 'false'
+        },
+        message: 'Pengaturan lokasi &amp; jarak berhasil disimpan ke sheet Config.'
+      });
+    }
+
     if (action === 'cekLokasi') {
       const lat = Number(body.latitude != null ? body.latitude : body.lat);
       const lng = Number(body.longitude != null ? body.longitude : body.lng);
@@ -3670,6 +3933,9 @@ function doPost(e) {
       return jsonOut({
         status: valid ? 'success' : 'error',
         jarak, radius: cfg.RADIUS_METER,
+        yayasanLat: cfg.YAYASAN_LAT,
+        yayasanLng: cfg.YAYASAN_LNG,
+        lokasiLocked: String(cfg.LOKASI_LOCKED).toLowerCase() !== 'false',
         maps: 'https://maps.google.com/?q=' + lat + ',' + lng,
         message: valid ? 'Lokasi valid (' + jarak + 'm)' : 'Di luar radius (' + jarak + 'm, batas ' + cfg.RADIUS_METER + 'm)'
       });
@@ -3962,13 +4228,19 @@ function doPost(e) {
         // ============================================================
         const API_URL = 'https://script.google.com/macros/s/AKfycbwskzF1_uJRo9tLG5cpZmOyf0c3IecIJUpTFGolaVkEWAmu0SEj9dPpj_cHLadbGyCU/exec';
 
-        const ENFORCED_RADIUS_M = 50;
+        const LOCKED_DEFAULT_LAT = -7.8197521;
+        const LOCKED_DEFAULT_LNG = 112.7242615;
+        const DEFAULT_RADIUS_M = 50;
+        const MIN_RADIUS_M = 10;
+        const MAX_RADIUS_M = 5000;
         const DEFAULT_PASSWORD = '123456';
 
         const DEFAULT_CONFIG = {
-          yayasanLat: -7.8197548,
-          yayasanLng: 112.7242632,
-          radius: ENFORCED_RADIUS_M,
+          yayasanLat: LOCKED_DEFAULT_LAT,
+          yayasanLng: LOCKED_DEFAULT_LNG,
+          radius: DEFAULT_RADIUS_M,
+          alamat: '',
+          lokasiLocked: true,
           spreadsheetUrl: 'https://docs.google.com/spreadsheets/d/1Cv0wDlsaCEvRTm4auIfxyAOl5DBjiZqNViSNxy4ywM4/edit'
         };
 
@@ -4001,6 +4273,7 @@ function doPost(e) {
         const STORAGE_KEY = 'nawasena_presensi_user_v1';
         const EMP_STORAGE_KEY = 'nawasena_karyawan_custom_v1';
         const PW_STORAGE_KEY = 'nawasena_passwords_v1';
+        const LOC_STORAGE_KEY = 'nawasena_lokasi_config_v1';
 
         const state = {
           config: { ...DEFAULT_CONFIG },
@@ -4450,36 +4723,164 @@ function doPost(e) {
           return data;
         }
 
+        function normalizeRadius(val) {
+          const n = Number(String(val == null ? '' : val).trim().replace(',', '.'));
+          if (!isFinite(n) || n <= 0) return DEFAULT_RADIUS_M;
+          return Math.max(MIN_RADIUS_M, Math.min(MAX_RADIUS_M, Math.round(n)));
+        }
+
+        function parseNumberLocale(raw) {
+          const s = String(raw == null ? '' : raw).trim().replace(/\s+/g, '');
+          if (!s) return NaN;
+          return Number(s.replace(',', '.'));
+        }
+
+        function isValidCoordPair(lat, lng) {
+          return isFinite(lat) && isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+        }
+
+        function parseGoogleMapsCoords(raw) {
+          const input = String(raw || '').trim();
+          if (!input) return null;
+          let decoded = input;
+          try { decoded = decodeURIComponent(input); } catch (_) {}
+
+          // 1. Format !3dLAT!4dLNG (pin exact pada link Google Maps lengkap)
+          const pinMatch = decoded.match(/!3d(-?\d+(?:[.,]\d+)?)!4d(-?\d+(?:[.,]\d+)?)/i);
+          if (pinMatch) {
+            const lat = parseNumberLocale(pinMatch[1]);
+            const lng = parseNumberLocale(pinMatch[2]);
+            if (isValidCoordPair(lat, lng)) return { lat, lng };
+          }
+
+          // 2. Format query param (?q=lat,lng | &query= | &ll= | &center= | &destination=)
+          const qMatch = decoded.match(/[?&](?:q|query|ll|center|destination)=\s*(-?\d+(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d+(?:[.,]\d+)?)/i);
+          if (qMatch) {
+            const lat = parseNumberLocale(qMatch[1]);
+            const lng = parseNumberLocale(qMatch[2]);
+            if (isValidCoordPair(lat, lng)) return { lat, lng };
+          }
+
+          // 3. Format @LAT,LNG pada URL Google Maps
+          const atMatch = decoded.match(/@(-?\d+(?:[.,]\d+)?)\s*,\s*(-?\d+(?:[.,]\d+)?)/);
+          if (atMatch) {
+            const lat = parseNumberLocale(atMatch[1]);
+            const lng = parseNumberLocale(atMatch[2]);
+            if (isValidCoordPair(lat, lng)) return { lat, lng };
+          }
+
+          // 4. Format pasangan koordinat langsung (mendukung desimal koma Indonesia: -7,8197521, 112,7242615)
+          const pairMatch = decoded.match(/(-?\d+[.,]\d+)\s*[,;\s]+\s*(-?\d+[.,]\d+)/);
+          if (pairMatch) {
+            const lat = parseNumberLocale(pairMatch[1]);
+            const lng = parseNumberLocale(pairMatch[2]);
+            if (isValidCoordPair(lat, lng)) return { lat, lng };
+          }
+
+          return null;
+        }
+
+        function loadLocalLocationConfig() {
+          try {
+            const raw = localStorage.getItem(LOC_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return null;
+            const lat = parseNumberLocale(parsed.yayasanLat);
+            const lng = parseNumberLocale(parsed.yayasanLng);
+            const cfg = {
+              yayasanLat: isValidCoordPair(lat, lng) ? lat : LOCKED_DEFAULT_LAT,
+              yayasanLng: isValidCoordPair(lat, lng) ? lng : LOCKED_DEFAULT_LNG,
+              radius: normalizeRadius(parsed.radius),
+              alamat: String(parsed.alamat || '').trim(),
+              lokasiLocked: parsed.lokasiLocked !== false,
+              updatedAt: Number(parsed.updatedAt || 0)
+            };
+            state.config.yayasanLat = cfg.yayasanLat;
+            state.config.yayasanLng = cfg.yayasanLng;
+            state.config.radius = cfg.radius;
+            state.config.alamat = cfg.alamat;
+            state.config.lokasiLocked = cfg.lokasiLocked;
+            return cfg;
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function saveLocalLocationConfig(cfg) {
+          try {
+            localStorage.setItem(LOC_STORAGE_KEY, JSON.stringify({
+              yayasanLat: cfg.yayasanLat,
+              yayasanLng: cfg.yayasanLng,
+              radius: normalizeRadius(cfg.radius),
+              alamat: String(cfg.alamat || '').trim(),
+              lokasiLocked: cfg.lokasiLocked !== false,
+              updatedAt: Date.now()
+            }));
+          } catch (_) {}
+        }
+
         async function loadConfig() {
+          const localCfg = loadLocalLocationConfig();
           try {
             const cfg = await apiGet({ action: 'config' });
             const src = cfg.data && typeof cfg.data === 'object' ? cfg.data : cfg;
-            const lat = Number(pick(src, ['yayasanLat', 'lat', 'latitude'], DEFAULT_CONFIG.yayasanLat));
-            const lng = Number(pick(src, ['yayasanLng', 'lng', 'lon', 'longitude'], DEFAULT_CONFIG.yayasanLng));
-            const rad = Number(pick(src, ['radius', 'radiusMeter', 'maxRadius'], DEFAULT_CONFIG.radius));
             const sheetUrl = safeUrl(pick(src, ['sheet', 'spreadsheetUrl', 'sheetUrl', 'dashboardUrl', 'urlSpreadsheet'], DEFAULT_CONFIG.spreadsheetUrl));
-            if (!isNaN(lat) && !isNaN(lng)) {
-              state.config.yayasanLat = lat;
-              state.config.yayasanLng = lng;
-            }
-            if (!isNaN(rad) && rad > 0) {
-              state.config.radius = Math.min(rad, ENFORCED_RADIUS_M);
-            }
             if (sheetUrl) {
               state.config.spreadsheetUrl = sheetUrl;
             }
+
+            // Hanya sinkron lokasi dari server jika Apps Script sudah memakai versi terbaru (mendukung lokasiLocked)
+            const hasModernConfig = Object.prototype.hasOwnProperty.call(src, 'lokasiLocked');
+            if (hasModernConfig) {
+              const lat = parseNumberLocale(pick(src, ['yayasanLat', 'lat', 'latitude'], LOCKED_DEFAULT_LAT));
+              const lng = parseNumberLocale(pick(src, ['yayasanLng', 'lng', 'lon', 'longitude'], LOCKED_DEFAULT_LNG));
+              const rad = normalizeRadius(pick(src, ['radius', 'radiusMeter', 'maxRadius'], DEFAULT_RADIUS_M));
+              const alamat = String(pick(src, ['alamat', 'yayasanAlamat'], '') || '').trim();
+              const lokasiLocked = src.lokasiLocked !== false && String(src.lokasiLocked).toLowerCase() !== 'false';
+              if (isValidCoordPair(lat, lng)) {
+                state.config.yayasanLat = lat;
+                state.config.yayasanLng = lng;
+              }
+              state.config.radius = rad;
+              state.config.alamat = alamat;
+              state.config.lokasiLocked = lokasiLocked;
+              saveLocalLocationConfig(state.config);
+            } else if (!localCfg) {
+              // Server masih versi lama: tetap gunakan titik terkunci -7.8197521, 112.7242615 & radius 50m
+              state.config.yayasanLat = LOCKED_DEFAULT_LAT;
+              state.config.yayasanLng = LOCKED_DEFAULT_LNG;
+              state.config.radius = DEFAULT_RADIUS_M;
+              state.config.lokasiLocked = true;
+            }
           } catch (_) {
-            // Fallback tetap menggunakan koordinat & radius default Nawasena (50m)
+            // Fallback tetap menggunakan konfigurasi lokal atau titik terkunci Nawasena (-7.8197521, 112.7242615 · 50m)
           }
-          state.config.radius = Math.min(state.config.radius || ENFORCED_RADIUS_M, ENFORCED_RADIUS_M);
+          state.config.radius = normalizeRadius(state.config.radius);
           updateConfigUI();
+          if (state.activeAdminTab === 'pengaturan' && state.adminUnlocked) {
+            renderAdminLocationSettings(false);
+          }
         }
 
         function updateConfigUI() {
+          const lockLabel = state.config.lokasiLocked !== false ? ' (Terkunci)' : '';
           $('login-location-info').textContent =
             'Titik Yayasan: ' + state.config.yayasanLat + ', ' + state.config.yayasanLng +
-            ' · Radius ' + state.config.radius + 'm';
+            ' · Radius ' + state.config.radius + 'm' + lockLabel +
+            (state.config.alamat ? ' · ' + state.config.alamat : '');
           $('radius-text').textContent = 'Batas radius: ' + state.config.radius + 'm';
+
+          const addrEl = $('presensi-alamat-info');
+          if (addrEl) {
+            if (state.config.alamat) {
+              addrEl.textContent = 'Alamat Yayasan: ' + state.config.alamat;
+              addrEl.classList.remove('hidden');
+            } else {
+              addrEl.textContent = '';
+              addrEl.classList.add('hidden');
+            }
+          }
 
           const sheetLink = $('btn-open-spreadsheet');
           const sheetNote = $('spreadsheet-note');
@@ -4495,6 +4896,221 @@ function doPost(e) {
 
           if (!state.gps) {
             setMapCoordinates(state.config.yayasanLat, state.config.yayasanLng);
+          }
+        }
+
+        function syncRadiusPresetActive(val) {
+          const r = Math.round(Number(val));
+          document.querySelectorAll('.radius-preset-btn').forEach((btn) => {
+            btn.classList.toggle('active', Number(btn.dataset.radiusPreset) === r);
+          });
+        }
+
+        function updateAdminMapPreview(lat, lng) {
+          const iframe = $('admin-map-iframe');
+          const link = $('btn-loc-open-maps');
+          if (!isValidCoordPair(lat, lng)) return;
+          if (iframe) {
+            iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + '&z=18&output=embed';
+          }
+          if (link) {
+            link.href = 'https://maps.google.com/?q=' + encodeURIComponent(lat + ',' + lng);
+          }
+        }
+
+        function renderAdminLocationSettings(syncInputs = true) {
+          const banner = $('loc-lock-banner');
+          const badge = $('loc-lock-badge');
+          const desc = $('loc-lock-desc');
+          const btnLock = $('btn-toggle-loc-lock');
+          const latEl = $('loc-lat-input');
+          const lngEl = $('loc-lng-input');
+          const radEl = $('loc-radius-input');
+          const addrEl = $('loc-alamat-input');
+          const gmapsEl = $('loc-gmaps-input');
+          const btnParse = $('btn-parse-gmaps');
+          const btnGps = $('btn-loc-use-gps');
+
+          const locked = state.config.lokasiLocked !== false;
+          if (banner) banner.classList.toggle('is-unlocked', !locked);
+          if (badge) badge.textContent = locked ? '🔒 Koordinat Terkunci' : '🔓 Koordinat Dibuka (Siap Diedit)';
+          if (desc) {
+            desc.textContent = locked
+              ? state.config.yayasanLat + ', ' + state.config.yayasanLng + ' · Dilindungi agar tidak berubah tanpa sengaja.'
+              : 'Anda dapat mengubah titik Latitude/Longitude via link Google Maps, input manual, atau GPS lalu kunci kembali.';
+          }
+          if (btnLock) btnLock.textContent = locked ? 'Buka Kunci Koordinat' : 'Kunci Koordinat';
+          if (latEl) latEl.disabled = locked;
+          if (lngEl) lngEl.disabled = locked;
+          if (gmapsEl) gmapsEl.disabled = locked;
+          if (btnParse) btnParse.disabled = locked;
+          if (btnGps) btnGps.disabled = locked;
+
+          if (syncInputs) {
+            if (latEl) latEl.value = String(state.config.yayasanLat);
+            if (lngEl) lngEl.value = String(state.config.yayasanLng);
+            if (radEl) radEl.value = String(state.config.radius);
+            if (addrEl) addrEl.value = state.config.alamat || '';
+            syncRadiusPresetActive(state.config.radius);
+            updateAdminMapPreview(state.config.yayasanLat, state.config.yayasanLng);
+          }
+        }
+
+        function handleToggleLocationLock() {
+          const nextLocked = !(state.config.lokasiLocked !== false);
+          state.config.lokasiLocked = nextLocked;
+          renderAdminLocationSettings(false);
+          if (nextLocked) {
+            const lat = parseNumberLocale($('loc-lat-input').value);
+            const lng = parseNumberLocale($('loc-lng-input').value);
+            if (isValidCoordPair(lat, lng)) {
+              state.config.yayasanLat = lat;
+              state.config.yayasanLng = lng;
+              updateAdminMapPreview(lat, lng);
+            }
+            saveLocalLocationConfig(state.config);
+            updateConfigUI();
+            showAlert('admin-loc-feedback', 'info', 'Koordinat dikunci kembali di ' + state.config.yayasanLat + ', ' + state.config.yayasanLng + '. Klik Simpan untuk menyinkronkan ke sheet Config.');
+          } else {
+            showAlert('admin-loc-feedback', 'warning', 'Kunci koordinat dibuka sementara. Ubah titik lokasi lalu klik Simpan Pengaturan Lokasi & Jarak.');
+          }
+        }
+
+        function handleParseGoogleMapsInput() {
+          if (state.config.lokasiLocked !== false) {
+            showAlert('admin-loc-feedback', 'warning', 'Koordinat sedang terkunci. Klik Buka Kunci Koordinat terlebih dahulu.');
+            return;
+          }
+          const raw = $('loc-gmaps-input').value.trim();
+          if (!raw) {
+            showAlert('admin-loc-feedback', 'warning', 'Tempel link Google Maps atau koordinat terlebih dahulu.');
+            return;
+          }
+          const parsed = parseGoogleMapsCoords(raw);
+          if (!parsed) {
+            showAlert('admin-loc-feedback', 'error', 'Koordinat tidak terbaca. Gunakan link Google Maps lengkap (yang memuat @lat,lng atau ?q=lat,lng) atau ketik langsung seperti -7,8197521, 112,7242615.');
+            return;
+          }
+          $('loc-lat-input').value = String(parsed.lat);
+          $('loc-lng-input').value = String(parsed.lng);
+          updateAdminMapPreview(parsed.lat, parsed.lng);
+          showAlert('admin-loc-feedback', 'success', 'Koordinat berhasil diambil: ' + parsed.lat + ', ' + parsed.lng + '. Klik Simpan Pengaturan Lokasi & Jarak untuk menerapkan.');
+        }
+
+        function handleAdminUseCurrentGPS() {
+          if (state.config.lokasiLocked !== false) {
+            showAlert('admin-loc-feedback', 'warning', 'Koordinat sedang terkunci. Klik Buka Kunci Koordinat terlebih dahulu.');
+            return;
+          }
+          if (!navigator.geolocation) {
+            showAlert('admin-loc-feedback', 'error', 'Perangkat atau browser ini tidak mendukung GPS.');
+            return;
+          }
+          const btn = $('btn-loc-use-gps');
+          btn.disabled = true;
+          btn.textContent = 'Mencari GPS...';
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              btn.disabled = state.config.lokasiLocked !== false;
+              btn.textContent = '📍 Gunakan GPS Saya Sekarang';
+              const lat = Number(pos.coords.latitude.toFixed(7));
+              const lng = Number(pos.coords.longitude.toFixed(7));
+              $('loc-lat-input').value = String(lat);
+              $('loc-lng-input').value = String(lng);
+              updateAdminMapPreview(lat, lng);
+              showAlert('admin-loc-feedback', 'success', 'GPS terdeteksi: ' + lat + ', ' + lng + ' (±' + Math.round(pos.coords.accuracy || 0) + 'm). Klik Simpan untuk menerapkan.');
+            },
+            (err) => {
+              btn.disabled = state.config.lokasiLocked !== false;
+              btn.textContent = '📍 Gunakan GPS Saya Sekarang';
+              showAlert('admin-loc-feedback', 'error', 'Gagal membaca GPS: ' + (err.message || 'Pastikan izin lokasi aktif.'));
+            },
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+          );
+        }
+
+        async function handleSaveLocationConfig(e) {
+          e.preventDefault();
+          const radRaw = parseNumberLocale($('loc-radius-input').value);
+          if (isNaN(radRaw) || radRaw < MIN_RADIUS_M || radRaw > MAX_RADIUS_M) {
+            showAlert('admin-loc-feedback', 'error', 'Batas jarak presensi harus di antara ' + MIN_RADIUS_M + 'm sampai ' + MAX_RADIUS_M + 'm.');
+            return;
+          }
+          const radius = Math.round(radRaw);
+          const alamat = $('loc-alamat-input').value.trim();
+
+          let lat = state.config.yayasanLat;
+          let lng = state.config.yayasanLng;
+          const wasUnlocked = state.config.lokasiLocked === false;
+          if (wasUnlocked) {
+            const parsedLat = parseNumberLocale($('loc-lat-input').value);
+            const parsedLng = parseNumberLocale($('loc-lng-input').value);
+            if (!isValidCoordPair(parsedLat, parsedLng)) {
+              showAlert('admin-loc-feedback', 'error', 'Latitude/Longitude tidak valid. Gunakan angka seperti -7.8197521 dan 112.7242615.');
+              return;
+            }
+            lat = parsedLat;
+            lng = parsedLng;
+          }
+
+          const btn = $('btn-save-loc-config');
+          btn.disabled = true;
+          btn.textContent = 'Menyimpan...';
+
+          state.config.yayasanLat = lat;
+          state.config.yayasanLng = lng;
+          state.config.radius = radius;
+          state.config.alamat = alamat;
+          // Kunci otomatis setelah menyimpan koordinat baru agar aman
+          state.config.lokasiLocked = true;
+
+          saveLocalLocationConfig(state.config);
+          updateConfigUI();
+          renderAdminLocationSettings(true);
+
+          try {
+            await apiPost({
+              action: 'setConfig',
+              yayasanLat: lat,
+              yayasanLng: lng,
+              radius,
+              alamat,
+              lokasiLocked: true,
+              unlockOverride: wasUnlocked,
+              admin: state.user ? state.user.nama : 'Admin'
+            });
+            showAlert('admin-loc-feedback', 'success', 'Tersimpan & disinkronkan ke sheet Config: ' + lat + ', ' + lng + ' · Radius ' + radius + 'm (Terkunci).');
+          } catch (_) {
+            showAlert('admin-loc-feedback', 'warning', 'Tersimpan di perangkat ini (' + lat + ', ' + lng + ' · Radius ' + radius + 'm, Terkunci). Untuk menyamakan ke semua HP pegawai, salin & deploy Code.gs terbaru ke Apps Script.');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Simpan Pengaturan Lokasi & Jarak';
+          }
+        }
+
+        async function handleResetLocationConfig() {
+          state.config.yayasanLat = LOCKED_DEFAULT_LAT;
+          state.config.yayasanLng = LOCKED_DEFAULT_LNG;
+          state.config.radius = DEFAULT_RADIUS_M;
+          state.config.lokasiLocked = true;
+          saveLocalLocationConfig(state.config);
+          updateConfigUI();
+          renderAdminLocationSettings(true);
+
+          try {
+            await apiPost({
+              action: 'setConfig',
+              yayasanLat: LOCKED_DEFAULT_LAT,
+              yayasanLng: LOCKED_DEFAULT_LNG,
+              radius: DEFAULT_RADIUS_M,
+              alamat: state.config.alamat,
+              lokasiLocked: true,
+              unlockOverride: true,
+              admin: state.user ? state.user.nama : 'Admin'
+            });
+            showAlert('admin-loc-feedback', 'success', 'Direset ke titik terkunci ' + LOCKED_DEFAULT_LAT + ', ' + LOCKED_DEFAULT_LNG + ' · Radius ' + DEFAULT_RADIUS_M + 'm dan disinkronkan ke server.');
+          } catch (_) {
+            showAlert('admin-loc-feedback', 'info', 'Direset ke titik terkunci ' + LOCKED_DEFAULT_LAT + ', ' + LOCKED_DEFAULT_LNG + ' · Radius ' + DEFAULT_RADIUS_M + 'm di perangkat ini.');
           }
         }
 
@@ -4984,6 +5600,7 @@ function doPost(e) {
           if (sub === 'mod') renderAdminModList();
           if (sub === 'pegawai') renderAdminPegawaiList();
           if (sub === 'kalender') renderAdminKalender();
+          if (sub === 'pengaturan') renderAdminLocationSettings(true);
         }
 
         // ============================================================
@@ -5216,15 +5833,20 @@ function doPost(e) {
                   jarak: distRound
                 });
                 const serverJarak = cekRes && cekRes.jarak !== undefined ? Math.round(Number(cekRes.jarak)) : distRound;
-                const serverRadiusRaw = cekRes && cekRes.radius !== undefined ? Number(cekRes.radius) : state.config.radius;
-                const effectiveRadius = !isNaN(serverRadiusRaw) && serverRadiusRaw > 0
-                  ? Math.min(serverRadiusRaw, ENFORCED_RADIUS_M)
-                  : ENFORCED_RADIUS_M;
-                if (!isNaN(serverJarak)) {
+                const serverRadiusRaw = cekRes && cekRes.radius !== undefined ? Number(cekRes.radius) : NaN;
+                const serverHasCoords = cekRes && cekRes.yayasanLat !== undefined && cekRes.yayasanLng !== undefined;
+                const serverCoordsMatch = serverHasCoords &&
+                  Math.abs(Number(cekRes.yayasanLat) - state.config.yayasanLat) < 0.00001 &&
+                  Math.abs(Number(cekRes.yayasanLng) - state.config.yayasanLng) < 0.00001;
+                const activeRadius = normalizeRadius(state.config.radius);
+                const serverRadiusMatches = !isNaN(serverRadiusRaw) && Math.round(serverRadiusRaw) === activeRadius;
+
+                // Hanya adopsi jarak/radius server jika Apps Script sudah sinkron dengan titik & radius Admin aktif
+                if (!isNaN(serverJarak) && serverCoordsMatch && serverRadiusMatches) {
+                  const effectiveRadius = normalizeRadius(serverRadiusRaw);
                   const serverInside = serverJarak <= effectiveRadius;
                   state.gps.distance = serverJarak;
                   state.gps.inside = serverInside;
-                  state.config.radius = effectiveRadius;
                   bar.className = 'distance-bar tabular ' + (serverInside ? 'inside' : 'outside');
                   $('distance-text').textContent =
                     'Jarak kamu: ' + serverJarak + 'm dari Yayasan' +
@@ -7420,6 +8042,32 @@ function doPost(e) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
           $('btn-settings-goto-pegawai').addEventListener('click', () => switchAdminTab('pegawai'));
+
+          // Pengaturan Lokasi & Jarak Presensi (Admin)
+          $('btn-toggle-loc-lock').addEventListener('click', handleToggleLocationLock);
+          $('btn-parse-gmaps').addEventListener('click', handleParseGoogleMapsInput);
+          $('btn-loc-use-gps').addEventListener('click', handleAdminUseCurrentGPS);
+          $('form-loc-config').addEventListener('submit', handleSaveLocationConfig);
+          $('btn-reset-loc-config').addEventListener('click', handleResetLocationConfig);
+          $('loc-radius-input').addEventListener('input', (e) => syncRadiusPresetActive(e.target.value));
+          document.querySelectorAll('.radius-preset-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const val = btn.dataset.radiusPreset;
+              $('loc-radius-input').value = val;
+              syncRadiusPresetActive(val);
+            });
+          });
+          $('loc-lat-input').addEventListener('input', () => {
+            const lat = parseNumberLocale($('loc-lat-input').value);
+            const lng = parseNumberLocale($('loc-lng-input').value);
+            if (isValidCoordPair(lat, lng)) updateAdminMapPreview(lat, lng);
+          });
+          $('loc-lng-input').addEventListener('input', () => {
+            const lat = parseNumberLocale($('loc-lat-input').value);
+            const lng = parseNumberLocale($('loc-lng-input').value);
+            if (isValidCoordPair(lat, lng)) updateAdminMapPreview(lat, lng);
+          });
+
           $('btn-copy-gs').addEventListener('click', async () => {
             const box = $('gs-code-box');
             const btn = $('btn-copy-gs');
@@ -7602,6 +8250,7 @@ function doPost(e) {
         }
 
         async function init() {
+          loadLocalLocationConfig();
           populateEmployeeSelects();
           bindEvents();
           updateConfigUI();
