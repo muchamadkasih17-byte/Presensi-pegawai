@@ -3574,24 +3574,38 @@ function renderJadwalHorizontal(year, month1) {
   sh.setRowHeight(legendRow + 1, 20);
   sh.setRowHeight(legendRow + 2, 20);
 
-  // KOP ATAS YAYASAN (Baris 1-3)
-  sh.getRange(1, 1, 1, totalCols).merge()
+  // KOP ATAS YAYASAN (Baris 1-3) — dipisah rapi di batas kolom 3|4 agar setFrozenColumns(3) tidak error
+  sh.getRange(1, 1, 1, 3).merge()
     .setValue(YAYASAN_NAME)
-    .setFontFamily('Calibri').setFontSize(15).setFontWeight('bold')
+    .setFontFamily('Calibri').setFontSize(12).setFontWeight('bold')
     .setFontColor('#FFFFFF').setBackground(BRAND_PURPLE_DARK)
+    .setHorizontalAlignment('left').setVerticalAlignment('middle');
+  sh.getRange(1, 4, 1, days).merge()
+    .setValue('')
+    .setBackground(BRAND_PURPLE_DARK)
     .setHorizontalAlignment('center').setVerticalAlignment('middle');
 
-  sh.getRange(2, 1, 1, totalCols).merge()
+  sh.getRange(2, 1, 1, 3).merge()
     .setValue('JADWAL DUTY PEGAWAI')
-    .setFontFamily('Calibri').setFontSize(12).setFontWeight('bold').setFontStyle('italic')
+    .setFontFamily('Calibri').setFontSize(11).setFontWeight('bold').setFontStyle('italic')
     .setFontColor(BRAND_PURPLE_INK).setBackground(BRAND_LAVENDER)
+    .setHorizontalAlignment('left').setVerticalAlignment('middle');
+  sh.getRange(2, 4, 1, days).merge()
+    .setValue('')
+    .setBackground(BRAND_LAVENDER)
     .setHorizontalAlignment('center').setVerticalAlignment('middle');
 
-  sh.getRange(3, 1, 1, totalCols).merge()
-    .setValue('Periode : ' + BULAN_ID[m - 1] + ' ' + y + '   ·   Nama pegawai di kiri ke bawah, tanggal piket menyamping ke kanan')
+  sh.getRange(3, 1, 1, 3).merge()
+    .setValue('Periode : ' + BULAN_ID[m - 1] + ' ' + y)
     .setFontFamily('Calibri').setFontSize(9.5).setFontStyle('italic')
     .setFontColor('#475569').setBackground('#FFFFFF')
-    .setHorizontalAlignment('center').setVerticalAlignment('middle')
+    .setHorizontalAlignment('left').setVerticalAlignment('middle')
+    .setBorder(false, false, true, false, false, false, BRAND_LIME, SpreadsheetApp.BorderStyle.SOLID_THICK);
+  sh.getRange(3, 4, 1, days).merge()
+    .setValue('Nama pegawai di kiri ke bawah, tanggal piket menyamping ke kanan')
+    .setFontFamily('Calibri').setFontSize(9).setFontStyle('italic')
+    .setFontColor('#64748B').setBackground('#FFFFFF')
+    .setHorizontalAlignment('left').setVerticalAlignment('middle')
     .setBorder(false, false, true, false, false, false, BRAND_LIME, SpreadsheetApp.BorderStyle.SOLID_THICK);
 
   // HEADER TABEL (Baris 5-7)
@@ -3720,8 +3734,8 @@ function renderJadwalHorizontal(year, month1) {
       .setBorder(true, true, true, true, false, false, BRAND_BORDER, SpreadsheetApp.BorderStyle.SOLID);
   }
 
-  sh.setFrozenRows(7);
-  sh.setFrozenColumns(3);
+  try { sh.setFrozenRows(7); } catch (err) {}
+  try { sh.setFrozenColumns(3); } catch (err) {}
   try { sh.setTabColor('#7C229E'); } catch (err) {}
   setConfigValue('PERIODE_JADWAL', ym, 'Bulan aktif di sheet Jadwal (YYYY-MM)');
 }
