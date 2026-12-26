@@ -4239,7 +4239,13 @@ function doPost(e) {
         }
       }
       snapshotActiveJadwalToCache();
-      sh.appendRow([nama, body.bagian || 'Staff', body.role || 'Staff', body.noHp || '', body.password || '123456']);
+      const nextRow = sh.getLastRow() + 1;
+      sh.getRange(nextRow, 1, 1, 3).setValues([[nama, body.bagian || 'Staff', body.role || 'Staff']]);
+      const hpCell = sh.getRange(nextRow, 4);
+      const pwCell = sh.getRange(nextRow, 5);
+      try { hpCell.setNumberFormat('@'); pwCell.setNumberFormat('@'); } catch (err) {}
+      hpCell.setValue(String(body.noHp != null ? body.noHp : ''));
+      pwCell.setValue(String(body.password || '123456'));
       const t = detectTargetPeriode();
       renderJadwalHorizontal(t.year, t.month);
       return jsonOut({ status: 'success' });
@@ -4249,26 +4255,51 @@ function doPost(e) {
       const sh = getOrCreateSheet(SHEET_KARYAWAN, SHEET_META.Karyawan.headers);
       const rows = sh.getDataRange().getValues();
       const hIdx = findHeaderRowIndex(rows, 'Nama');
-      const oldNama = String(body.namaLama || body.nama || '').trim().toLowerCase();
+      const oldNamaRaw = String(body.namaLama || body.nama || '').trim();
+      const newNama = String(body.nama || oldNamaRaw).trim();
+      if (!newNama) return jsonOut({ status: 'error', message: 'Nama pegawai wajib diisi' });
+      const oldNama = oldNamaRaw.toLowerCase();
+      const newNamaLower = newNama.toLowerCase();
+
+      // Cari berdasarkan nama lama, lalu fallback ke nama baru
+      let foundIdx = -1;
       for (let i = hIdx + 1; i &lt; rows.length; i++) {
-        if (String(rows[i][0]).trim().toLowerCase() === oldNama) {
-          snapshotActiveJadwalToCache();
-          const newNama = String(body.nama || rows[i][0]).trim();
-          const oldPw = rows[i][4] || '123456';
-          sh.getRange(i + 1, 1, 1, 5).setValues([[
-            newNama,
-            body.bagian || rows[i][1],
-            body.role || rows[i][2],
-            body.noHp != null ? body.noHp : rows[i][3],
-            body.password ? body.password : oldPw
-          ]]);
-          if (newNama.toLowerCase() !== oldNama) renameEmployeeAcrossSchedules(oldNama, newNama);
-          const t = detectTargetPeriode();
-          renderJadwalHorizontal(t.year, t.month);
-          return jsonOut({ status: 'success' });
+        if (String(rows[i][0]).trim().toLowerCase() === oldNama) { foundIdx = i; break; }
+      }
+      if (foundIdx === -1 &amp;&amp; newNamaLower !== oldNama) {
+        for (let i = hIdx + 1; i &lt; rows.length; i++) {
+          if (String(rows[i][0]).trim().toLowerCase() === newNamaLower) { foundIdx = i; break; }
         }
       }
-      return jsonOut({ status: 'error', message: 'Pegawai tidak ditemukan' });
+
+      snapshotActiveJadwalToCache();
+      if (foundIdx !== -1) {
+        const rowNum = foundIdx + 1;
+        const oldPw = rows[foundIdx][4] || '123456';
+        sh.getRange(rowNum, 1, 1, 3).setValues([[
+          newNama,
+          body.bagian || rows[foundIdx][1],
+          body.role || rows[foundIdx][2]
+        ]]);
+        const hpCell = sh.getRange(rowNum, 4);
+        const pwCell = sh.getRange(rowNum, 5);
+        try { hpCell.setNumberFormat('@'); pwCell.setNumberFormat('@'); } catch (err) {}
+        hpCell.setValue(String(body.noHp != null ? body.noHp : (rows[foundIdx][3] || '')));
+        pwCell.setValue(String(body.password ? body.password : oldPw));
+        if (newNamaLower !== oldNama) renameEmployeeAcrossSchedules(oldNama, newNama);
+      } else {
+        // Upsert otomatis jika pegawai belum tercatat di sheet Karyawan
+        const nextRow = sh.getLastRow() + 1;
+        sh.getRange(nextRow, 1, 1, 3).setValues([[newNama, body.bagian || 'Staff', body.role || 'Staff']]);
+        const hpCell = sh.getRange(nextRow, 4);
+        const pwCell = sh.getRange(nextRow, 5);
+        try { hpCell.setNumberFormat('@'); pwCell.setNumberFormat('@'); } catch (err) {}
+        hpCell.setValue(String(body.noHp != null ? body.noHp : ''));
+        pwCell.setValue(String(body.password || '123456'));
+      }
+      const t = detectTargetPeriode();
+      renderJadwalHorizontal(t.year, t.month);
+      return jsonOut({ status: 'success' });
     }
 
     if (action === 'deleteKaryawan') {
@@ -6890,12 +6921,10 @@ function doPost(e) {
             renderAturJadwalKalender();
           }
 
-          // Sinkronkan setiap nama yang berubah ke Google Apps Script
-          let syncedCount = 0;
+          // Helper sinkron edit pegawai (otomatis fallback ke addKaryawan jika baris belum ada di sheet)
           const results = await Promise.allSettled(
             changes.map((c) =>
-              apiPost({
-                action: 'editKaryawan',
+              syncEmployeeUpsert({
                 admin: state.user ? state.user.nama : '',
                 namaLama: c.oldNama,
                 nama: c.newNama,
@@ -6905,8 +6934,11 @@ function doPost(e) {
               })
             )
           );
+          let syncedCount = 0;
+          const errNotes = [];
           results.forEach((r) => {
             if (r.status === 'fulfilled') syncedCount++;
+            else if (r.reason && r.reason.message) errNotes.push(r.reason.message);
           });
 
           btn.disabled = false;
@@ -6915,7 +6947,38 @@ function doPost(e) {
           if (syncedCount === changes.length) {
             showAlert('admin-pegawai-feedback', 'success', 'Berhasil mengubah ' + changes.length + ' nama pegawai dan menyinkronkan semuanya ke server/Sheet.');
           } else {
-            showAlert('admin-pegawai-feedback', 'warning', changes.length + ' nama pegawai sudah disimpan di aplikasi (' + syncedCount + '/' + changes.length + ' tersinkron ke server). Pastikan Kode GS terbaru sudah di-deploy di Apps Script agar tersinkron ke semua HP.');
+            const detail = errNotes.length ? ' (' + errNotes[0] + ')' : '';
+            showAlert('admin-pegawai-feedback', 'warning', changes.length + ' nama pegawai sudah disimpan di aplikasi (' + syncedCount + '/' + changes.length + ' tersinkron ke server)' + detail + '.');
+          }
+        }
+
+        async function syncEmployeeUpsert(payload) {
+          try {
+            return await apiPost({ action: 'editKaryawan', ...payload });
+          } catch (err) {
+            const msg = String(err && err.message ? err.message : '').toLowerCase();
+            // Jika baris lama belum ada di sheet Karyawan (mis. "Admin 1"), tambahkan otomatis
+            if (msg.includes('tidak ditemukan') || msg.includes('not found')) {
+              try {
+                return await apiPost({
+                  action: 'addKaryawan',
+                  admin: payload.admin || '',
+                  nama: payload.nama,
+                  bagian: payload.bagian || 'Staff',
+                  role: payload.role || 'Staff',
+                  noHp: payload.noHp || '',
+                  password: payload.password || DEFAULT_PASSWORD
+                });
+              } catch (addErr) {
+                const addMsg = String(addErr && addErr.message ? addErr.message : '').toLowerCase();
+                // Jika nama baru ternyata sudah ada di sheet, perbarui langsung baris nama baru tersebut
+                if (addMsg.includes('sudah ada')) {
+                  return await apiPost({ action: 'editKaryawan', ...payload, namaLama: payload.nama });
+                }
+                throw addErr;
+              }
+            }
+            throw err;
           }
         }
 
@@ -7099,6 +7162,7 @@ function doPost(e) {
           renderAdminPegawaiList();
 
           let synced = false;
+          let syncErrMsg = '';
           try {
             await apiPost({
               action: 'addKaryawan',
@@ -7110,8 +7174,13 @@ function doPost(e) {
               password: finalPw
             });
             synced = true;
-          } catch (_) {
-            synced = false;
+          } catch (err) {
+            const msg = String(err && err.message ? err.message : '');
+            if (msg.toLowerCase().includes('sudah ada')) {
+              synced = true;
+            } else {
+              syncErrMsg = msg;
+            }
           }
 
           $('add-emp-nama').value = '';
@@ -7122,8 +7191,10 @@ function doPost(e) {
 
           if (synced) {
             showAlert('admin-pegawai-feedback', 'success', 'Pegawai "' + nama + '" berhasil ditambahkan beserta passwordnya dan disinkronkan ke server.');
+          } else if (syncErrMsg.toLowerCase().includes('tidak dikenal')) {
+            showAlert('admin-pegawai-feedback', 'warning', 'Pegawai "' + nama + '" tersimpan di perangkat ini. Salin & deploy Code.gs terbaru agar action addKaryawan aktif.');
           } else {
-            showAlert('admin-pegawai-feedback', 'warning', 'Pegawai "' + nama + '" & passwordnya tersimpan di perangkat ini. Untuk sinkron ke semua HP, tambahkan action addKaryawan di Apps Script.');
+            showAlert('admin-pegawai-feedback', 'warning', 'Pegawai "' + nama + '" tersimpan di perangkat ini. Gagal sinkron ke server: ' + (syncErrMsg || 'periksa koneksi server.'));
           }
         }
 
@@ -7206,9 +7277,9 @@ function doPost(e) {
           }
 
           let synced = false;
+          let syncErrMsg = '';
           try {
             const payload = {
-              action: 'editKaryawan',
               admin: state.user ? state.user.nama : '',
               namaLama: oldNama,
               nama: newNama,
@@ -7217,16 +7288,18 @@ function doPost(e) {
               noHp: newHp
             };
             if (newPw) payload.password = newPw;
-            await apiPost(payload);
+            await syncEmployeeUpsert(payload);
             synced = true;
-          } catch (_) {
-            synced = false;
+          } catch (err) {
+            syncErrMsg = String(err && err.message ? err.message : '');
           }
 
           if (synced) {
             showAlert('admin-pegawai-feedback', 'success', 'Data "' + newNama + '" berhasil diperbarui' + (newPw ? ' (password ikut diganti)' : '') + ' dan disinkronkan ke server.');
+          } else if (syncErrMsg.toLowerCase().includes('tidak dikenal')) {
+            showAlert('admin-pegawai-feedback', 'warning', 'Data "' + newNama + '" diperbarui di perangkat ini' + (newPw ? ' (password ikut diganti)' : '') + '. Salin & deploy Code.gs terbaru agar action editKaryawan aktif.');
           } else {
-            showAlert('admin-pegawai-feedback', 'warning', 'Data "' + newNama + '" diperbarui di perangkat ini' + (newPw ? ' (password ikut diganti)' : '') + '. Untuk sinkron ke semua HP, tambahkan action editKaryawan di Apps Script.');
+            showAlert('admin-pegawai-feedback', 'warning', 'Data "' + newNama + '" diperbarui di perangkat ini' + (newPw ? ' (password ikut diganti)' : '') + '. Gagal sinkron ke server: ' + (syncErrMsg || 'periksa koneksi server.'));
           }
         }
 
@@ -7248,6 +7321,7 @@ function doPost(e) {
           renderAdminPegawaiList();
 
           let synced = false;
+          let syncErrMsg = '';
           try {
             await apiPost({
               action: 'deleteKaryawan',
@@ -7255,14 +7329,14 @@ function doPost(e) {
               nama: target.nama
             });
             synced = true;
-          } catch (_) {
-            synced = false;
+          } catch (err) {
+            syncErrMsg = String(err && err.message ? err.message : '');
           }
 
           if (synced) {
             showAlert('admin-pegawai-feedback', 'success', 'Pegawai "' + target.nama + '" dihapus dari daftar & server.');
           } else {
-            showAlert('admin-pegawai-feedback', 'warning', 'Pegawai "' + target.nama + '" dihapus di perangkat ini.');
+            showAlert('admin-pegawai-feedback', 'warning', 'Pegawai "' + target.nama + '" dihapus di perangkat ini.' + (syncErrMsg ? ' (' + syncErrMsg + ')' : ''));
           }
         }
 
