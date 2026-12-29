@@ -11,8 +11,14 @@
     <meta property="og:image" content="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#5B1478" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Nawasena" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <link rel="icon" type="image/jpeg" href="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg" />
-    <link rel="apple-touch-icon" href="/assets/aistudio/WhatsApp_Image_2026-12-16_at_19.00.51_651a56ad.jpeg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1053,6 +1059,66 @@
       .view-toggle.cols-3 {
         grid-template-columns: repeat(3, 1fr);
       }
+      @media (max-width: 520px) {
+        .view-toggle.cols-3 .view-toggle-btn {
+          font-size: 12px;
+          padding: 8px 6px;
+        }
+      }
+      .shift-jam-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .shift-jam-card {
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        padding: 14px;
+      }
+      .shift-jam-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .shift-jam-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .shift-jam-note {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+      .shift-jam-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .shift-jam-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      @media (max-width: 540px) {
+        .shift-jam-grid.cols-3 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .cal-cell.is-auto {
+        opacity: 0.92;
+      }
+      .cal-cell.is-sunday-auto {
+        background: var(--danger-soft);
+        border-color: var(--danger-border);
+      }
+      .cal-cell.is-sunday-auto .cal-day-num,
+      .cal-cell.is-sunday-auto .cal-tag {
+        color: var(--danger-dark);
+      }
       .bulk-name-list {
         display: flex;
         flex-direction: column;
@@ -1460,14 +1526,65 @@
         margin: 10px 0 12px;
       }
       @media (min-width: 520px) {
-        .shift-pick-grid {
+        .shift-pick-grid.cols-2 {
           grid-template-columns: repeat(2, 1fr);
         }
       }
-      @media (min-width: 820px) {
-        .shift-pick-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
+      .shift-pick-grid.cols-1 {
+        grid-template-columns: 1fr;
+      }
+      .cuti-picked-wrap {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border: 1.5px dashed var(--purple-border);
+        border-radius: var(--radius-sm);
+        background: var(--purple-soft);
+      }
+      .cuti-picked-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--purple-dark);
+      }
+      .cuti-picked-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .cuti-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: #FFFFFF;
+        border: 1px solid var(--purple-border);
+        color: var(--purple-dark);
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .cuti-chip-x {
+        border: none;
+        background: transparent;
+        color: var(--danger);
+        font-size: 15px;
+        font-weight: 800;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 2px;
+      }
+      .cuti-cal-cell.is-picked {
+        background: var(--purple-soft);
+        border: 2px solid var(--purple);
+        position: relative;
+      }
+      .cuti-cal-cell.is-picked .cal-day-num,
+      .cuti-cal-cell.is-picked .cal-tag {
+        color: var(--purple-dark);
       }
       .shift-pick-btn {
         min-height: 54px;
@@ -1750,6 +1867,145 @@
         border: 0;
       }
 
+      /* PWA INSTALL, IOS TIP & OFFLINE PENDING BAR */
+      .pwa-bar {
+        max-width: 900px;
+        margin: 10px auto 0;
+        padding: 0 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .pwa-bar.hidden {
+        display: none;
+      }
+      .pwa-install-btn {
+        appearance: none;
+        border: 1.5px solid var(--purple);
+        background: var(--purple);
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 38px;
+      }
+      .pwa-install-btn:active {
+        transform: scale(0.98);
+      }
+      .pending-sync-badge {
+        appearance: none;
+        border: 1.5px solid var(--warning-border);
+        background: var(--warning-soft);
+        color: var(--warning);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 38px;
+      }
+      .pending-sync-badge .pending-count {
+        background: #D97706;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 1px 7px;
+        border-radius: 999px;
+        line-height: 1.4;
+      }
+      .ios-install-banner {
+        flex: 1 1 100%;
+        background: #FFFFFF;
+        border: 1px solid var(--purple-border);
+        border-left: 4px solid var(--purple);
+        color: var(--text);
+        font-size: 13px;
+        padding: 9px 10px 9px 12px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: var(--shadow);
+      }
+      .ios-install-banner strong {
+        color: var(--purple);
+      }
+      .ios-banner-close {
+        appearance: none;
+        border: none;
+        background: var(--purple-soft);
+        color: var(--purple);
+        font-size: 16px;
+        font-weight: 800;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pending-inline-banner {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1.5px solid var(--warning-border);
+        background: var(--warning-soft);
+        color: var(--warning);
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .result-status-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .result-status-pill.pending {
+        background: var(--warning-soft);
+        color: var(--warning);
+        border: 1px solid var(--warning-border);
+      }
+      .result-status-pill.sent {
+        background: var(--green-soft);
+        color: var(--green-ink);
+        border: 1px solid var(--green-border);
+      }
+      .pwa-toast {
+        position: fixed;
+        bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 80;
+        background: #1B2118;
+        color: #FFFFFF;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        max-width: calc(100vw - 28px);
+        text-align: center;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           transition: none !important;
@@ -1771,6 +2027,21 @@
       </div>
       <div class="kop-bar-2">Dashboard Presensi • Kerja Lapangan • Sinyal Jelek Bisa Dikoreksi Admin</div>
     </header>
+
+    <!-- BAR PWA: INSTALL, PETUNJUK IPHONE & BADGE PENDING PRESENSI -->
+    <div id="pwa-bar" class="pwa-bar hidden" aria-live="polite">
+      <button id="btn-pwa-install" type="button" class="pwa-install-btn hidden">
+        <span>📲 Install Aplikasi</span>
+      </button>
+      <button id="pending-sync-badge" type="button" class="pending-sync-badge hidden" title="Ketuk untuk mencoba kirim ulang presensi yang menunggu">
+        <span class="pending-count tabular" id="pending-sync-count">0</span>
+        <span id="pending-sync-label">menunggu terkirim</span>
+      </button>
+      <div id="ios-install-banner" class="ios-install-banner hidden" role="note">
+        <span>Pasang di iPhone: <strong>Safari &gt; Share &gt; Add to Home Screen</strong></span>
+        <button id="btn-ios-banner-close" type="button" class="ios-banner-close" aria-label="Tutup petunjuk iPhone">&times;</button>
+      </div>
+    </div>
 
     <!-- HALAMAN LOGIN (1 LAYAR) -->
     <main id="login-view" class="login-wrap">
@@ -1799,13 +2070,16 @@
               <input
                 id="login-password"
                 type="password"
-                class="input"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                data-numeric-only="true"
+                class="input tabular"
                 autocomplete="current-password"
-                placeholder="Masukkan password"
+                placeholder="Masukkan password angka"
               />
               <button type="button" class="pw-toggle" data-toggle-pw="login-password">Lihat</button>
             </div>
-            <p class="helper-text">Password awal: <strong>123456</strong>. Dapat diubah setelah masuk.</p>
+            <p class="helper-text">Password berupa angka (awal: <strong>123456</strong>). Dapat diubah setelah masuk.</p>
           </div>
 
           <button id="btn-login" type="submit" class="btn btn-green">MASUK APLIKASI</button>
@@ -1862,21 +2136,21 @@
             <div class="field">
               <label class="field-label" for="my-pw-old">Password Lama</label>
               <div class="pw-wrap">
-                <input id="my-pw-old" type="password" class="input" autocomplete="current-password" placeholder="Default: 123456" />
+                <input id="my-pw-old" type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular" autocomplete="current-password" placeholder="Default: 123456" />
                 <button type="button" class="pw-toggle" data-toggle-pw="my-pw-old">Lihat</button>
               </div>
             </div>
             <div class="field">
               <label class="field-label" for="my-pw-new">Password Baru</label>
               <div class="pw-wrap">
-                <input id="my-pw-new" type="password" class="input" autocomplete="new-password" placeholder="Minimal 4 karakter" />
+                <input id="my-pw-new" type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular" autocomplete="new-password" placeholder="Minimal 4 angka" />
                 <button type="button" class="pw-toggle" data-toggle-pw="my-pw-new">Lihat</button>
               </div>
             </div>
             <div class="field">
               <label class="field-label" for="my-pw-confirm">Ulangi Password Baru</label>
               <div class="pw-wrap">
-                <input id="my-pw-confirm" type="password" class="input" autocomplete="new-password" placeholder="Ketik ulang" />
+                <input id="my-pw-confirm" type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular" autocomplete="new-password" placeholder="Ketik ulang angka" />
                 <button type="button" class="pw-toggle" data-toggle-pw="my-pw-confirm">Lihat</button>
               </div>
             </div>
@@ -1890,7 +2164,12 @@
 
       <!-- MENU 1: PRESENSI -->
       <section id="tab-presensi" class="tab-panel" aria-label="Menu Presensi">
-        <div class="card">
+        <div id="presensi-pending-card-banner" class="pending-inline-banner hidden" aria-live="polite">
+          <span id="presensi-pending-banner-text">0 presensi menunggu terkirim.</span>
+          <button id="btn-sync-pending-now" type="button" class="btn btn-outline btn-sm-inline">Kirim Sekarang</button>
+        </div>
+
+        <div id="presensi-form-card" class="card">
           <h2 class="card-title">Presensi Hari Ini</h2>
           <p class="card-subtitle">Ikuti urutan: 1. Cek Lokasi → 2. Ambil Gambar → 3. Kirim Laporan Presensi.</p>
 
@@ -1904,7 +2183,7 @@
           <div class="mode-grid" role="group" aria-label="Jenis presensi">
             <button id="mode-masuk" type="button" class="mode-btn mode-masuk active" aria-pressed="true">
               <span>MASUK</span>
-              <small>Jam masuk 08:00</small>
+              <small id="mode-masuk-sub">Jam masuk 08:00</small>
             </button>
             <button id="mode-pulang" type="button" class="mode-btn mode-pulang" aria-pressed="false">
               <span>PULANG</span>
@@ -1974,10 +2253,11 @@
 
           <!-- ALASAN PULANG CEPAT -->
           <div id="alasan-pulang-wrap" class="field hidden">
-            <label class="field-label" for="alasan-pulang-cepat">Alasan Pulang Cepat (Wajib diisi)</label>
+            <label class="field-label" for="alasan-pulang-cepat" id="alasan-pulang-label">Alasan Pulang Cepat (Wajib diisi)</label>
             <textarea
               id="alasan-pulang-cepat"
               class="textarea"
+              rows="3"
               placeholder="Contoh: Ada keperluan keluarga mendesak / izin tugas luar"
             ></textarea>
             <p class="helper-text" id="alasan-pulang-helper">Sekarang sebelum jam pulang shift hari ini.</p>
@@ -1996,10 +2276,11 @@
           </button>
         </div>
 
-        <!-- HASIL PRESENSI SUKSES -->
+        <!-- HASIL PRESENSI SUKSES / MENUNGGU TERKIRIM -->
         <div id="presensi-result-card" class="card hidden" aria-live="polite">
-          <h2 class="card-title">Presensi Berhasil Tercatat</h2>
-          <p class="card-subtitle" id="res-jenis-info">Data telah dikirim ke server Nawasena.</p>
+          <span id="res-sync-pill" class="result-status-pill pending">Menunggu Terkirim</span>
+          <h2 class="card-title" id="res-title">Presensi Tercatat</h2>
+          <p class="card-subtitle" id="res-jenis-info">Presensi tercatat.</p>
           <div class="result-grid tabular">
             <div class="result-item">
               <div class="result-label">Jam</div>
@@ -2022,6 +2303,9 @@
             <a id="res-link-maps" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Lihat Maps</a>
             <a id="res-link-foto" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Lihat Foto</a>
           </div>
+          <div style="margin-top:12px">
+            <button id="btn-presensi-baru" type="button" class="btn btn-outline-purple">Buka Form Presensi Lagi</button>
+          </div>
         </div>
       </section>
 
@@ -2029,24 +2313,18 @@
       <section id="tab-cuti" class="tab-panel hidden" aria-label="Menu Cuti">
         <div class="card">
           <h2 class="card-title">Pengajuan Cuti / Izin</h2>
-          <p class="card-subtitle">Isi rentang tanggal dan keterangan pengajuan cuti Anda.</p>
+          <p class="card-subtitle">Pilih satu atau beberapa tanggal langsung pada kalender, lalu isi keterangan pengajuan cuti Anda.</p>
 
           <div id="cuti-feedback" class="alert hidden" role="alert"></div>
 
           <form id="form-cuti" novalidate>
-            <div class="form-grid-2">
-              <div class="field">
-                <label class="field-label" for="cuti-dari">Dari Tanggal</label>
-                <input id="cuti-dari" type="date" class="input tabular" required />
-              </div>
-              <div class="field">
-                <label class="field-label" for="cuti-sampai">Sampai Tanggal</label>
-                <input id="cuti-sampai" type="date" class="input tabular" required />
-              </div>
+            <div class="field">
+              <label class="field-label">Pilih Tanggal Cuti pada Kalender</label>
+              <div id="cuti-calendar-picker"></div>
             </div>
             <div class="field">
               <label class="field-label" for="cuti-keterangan">Keterangan</label>
-              <textarea id="cuti-keterangan" class="textarea" placeholder="Mau ngapain" required></textarea>
+              <textarea id="cuti-keterangan" class="textarea" placeholder="Contoh: Izin keperluan keluarga" required></textarea>
             </div>
             <button id="btn-kirim-cuti" type="submit" class="btn btn-green">Kirim Pengajuan Cuti</button>
           </form>
@@ -2101,13 +2379,16 @@
                 <input
                   id="admin-gate-password"
                   type="password"
-                  class="input"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  data-numeric-only="true"
+                  class="input tabular"
                   autocomplete="current-password"
-                  placeholder="Masukkan password admin"
+                  placeholder="Masukkan password admin (angka)"
                 />
                 <button type="button" class="pw-toggle" data-toggle-pw="admin-gate-password">Lihat</button>
               </div>
-              <p class="helper-text">Password awal Admin: <strong>123456</strong>. Dapat diubah di tab Pengaturan setelah masuk.</p>
+              <p class="helper-text">Password Admin berupa angka (awal: <strong>123456</strong>). Dapat diubah di tab Pengaturan setelah masuk.</p>
             </div>
             <button id="btn-admin-unlock" type="submit" class="btn btn-purple">Masuk Pengaturan Admin</button>
           </form>
@@ -2121,7 +2402,6 @@
           </div>
           <div class="admin-tabs" role="tablist" aria-label="Bagian admin">
             <button type="button" class="admin-tab active" data-admin-tab="jadwal">Atur Jadwal</button>
-            <button type="button" class="admin-tab" data-admin-tab="mod">Tunjuk MOD</button>
             <button type="button" class="admin-tab" data-admin-tab="cuti">Approve Cuti</button>
             <button type="button" class="admin-tab" data-admin-tab="edit">Edit Presensi</button>
             <button type="button" class="admin-tab" data-admin-tab="rekap">Rekap Hari Ini</button>
@@ -2140,9 +2420,10 @@
             <button id="btn-jadwal-goto-pegawai" type="button" class="btn btn-outline-purple btn-sm-inline">+ Edit / Tambah Pegawai</button>
           </div>
 
-          <div class="view-toggle" role="tablist" aria-label="Mode atur jadwal">
+          <div class="view-toggle cols-3" role="tablist" aria-label="Mode atur jadwal">
             <button id="aj-mode-cal" type="button" class="view-toggle-btn active">Per Pegawai (Kalender)</button>
-            <button id="aj-mode-bulk" type="button" class="view-toggle-btn">Semua Pegawai (Per Tanggal)</button>
+            <button id="aj-mode-bulk" type="button" class="view-toggle-btn">Semua Pegawai (Tanggal)</button>
+            <button id="aj-mode-jam" type="button" class="view-toggle-btn">Jam Masuk &amp; Pulang</button>
           </div>
 
           <div id="admin-jadwal-feedback" class="alert hidden" role="alert"></div>
@@ -2195,12 +2476,117 @@
               <button id="btn-simpan-jadwal" type="button" class="btn btn-green">💾 Simpan Final Jadwal Tanggal Ini</button>
             </div>
           </div>
+
+          <!-- MODE 3: PENGATURAN JAM KEDATANGAN & KEPULANGAN PER BAGIAN -->
+          <div id="aj-panel-jam" class="hidden">
+            <div class="alert alert-info" style="margin-bottom:14px">
+              Tanggal yang <strong>tidak dipilih manual</strong> oleh Admin otomatis tercatat <strong>Masuk</strong> sesuai jam bagian masing-masing. Khusus <strong>Staff Administrasi</strong>, hari <strong>Minggu otomatis Libur (tanggal merah)</strong> dan hari <strong>Sabtu</strong> mengikuti jam pulang khusus Sabtu.
+            </div>
+            <div id="shift-jam-feedback" class="alert hidden" role="alert"></div>
+            <form id="form-shift-jam" novalidate>
+              <div class="shift-jam-list">
+                <div class="shift-jam-card">
+                  <div class="shift-jam-head">
+                    <span class="shift-jam-title">Staff Administrasi</span>
+                    <span class="shift-jam-note">Senin–Sabtu · Minggu otomatis tanggal merah (Libur)</span>
+                  </div>
+                  <div class="shift-jam-grid cols-3">
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-admin-start">Jam Masuk</label>
+                      <input id="sj-admin-start" type="time" class="input tabular" required />
+                    </div>
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-admin-end">Pulang (Sen–Jum)</label>
+                      <input id="sj-admin-end" type="time" class="input tabular" required />
+                    </div>
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-admin-sat">Pulang Khusus Sabtu</label>
+                      <input id="sj-admin-sat" type="time" class="input tabular" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="shift-jam-card">
+                  <div class="shift-jam-head">
+                    <span class="shift-jam-title">Staff Bag. Umum</span>
+                    <span class="shift-jam-note">Libur dapat dipilih manual oleh Admin</span>
+                  </div>
+                  <div class="shift-jam-grid">
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-umum-start">Jam Masuk</label>
+                      <input id="sj-umum-start" type="time" class="input tabular" required />
+                    </div>
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-umum-end">Jam Pulang</label>
+                      <input id="sj-umum-end" type="time" class="input tabular" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="shift-jam-card">
+                  <div class="shift-jam-head">
+                    <span class="shift-jam-title">Konselor Aktif</span>
+                    <span class="shift-jam-note">Libur dapat dipilih manual oleh Admin</span>
+                  </div>
+                  <div class="shift-jam-grid">
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-konselor-start">Jam Masuk</label>
+                      <input id="sj-konselor-start" type="time" class="input tabular" required />
+                    </div>
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-konselor-end">Jam Pulang</label>
+                      <input id="sj-konselor-end" type="time" class="input tabular" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="shift-jam-card">
+                  <div class="shift-jam-head">
+                    <span class="shift-jam-title">Program Manager</span>
+                    <span class="shift-jam-note">Libur dapat dipilih manual oleh Admin</span>
+                  </div>
+                  <div class="shift-jam-grid">
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-pm-start">Jam Masuk</label>
+                      <input id="sj-pm-start" type="time" class="input tabular" required />
+                    </div>
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-pm-end">Jam Pulang</label>
+                      <input id="sj-pm-end" type="time" class="input tabular" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="shift-jam-card">
+                  <div class="shift-jam-head">
+                    <span class="shift-jam-title">MOD (Mayor On Duty)</span>
+                    <span class="shift-jam-note">Dipilih Admin dari Konselor atau Program Manager</span>
+                  </div>
+                  <div class="shift-jam-grid">
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-mod-start">Jam Masuk</label>
+                      <input id="sj-mod-start" type="time" class="input tabular" required />
+                    </div>
+                    <div class="field" style="margin-bottom:0">
+                      <label class="field-label" for="sj-mod-end">Jam Pulang MOD</label>
+                      <input id="sj-mod-end" type="time" class="input tabular" required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-pair" style="margin-top:0">
+                <button id="btn-save-shift-jam" type="submit" class="btn btn-green">Simpan Jam Masuk &amp; Pulang</button>
+                <button id="btn-reset-shift-jam" type="button" class="btn btn-outline">Reset Default</button>
+              </div>
+            </form>
+          </div>
         </div>
 
         <!-- B. TUNJUK MOD -->
         <div id="admin-panel-mod" class="admin-subpanel card hidden">
           <h2 class="card-title">B. Tunjuk MOD</h2>
-          <p class="card-subtitle">1 hari 1 orang dari 9 Konselor. Jam pulang otomatis mengikuti 20:00.</p>
+          <p class="card-subtitle" id="admin-mod-subtitle">1 hari 1 orang dari bagian Konselor atau Program Manager. Jam pulang otomatis mengikuti 20:00.</p>
 
           <div id="admin-mod-feedback" class="alert hidden" role="alert"></div>
 
@@ -2211,7 +2597,7 @@
                 <input id="mod-tanggal" type="date" class="input tabular" required />
               </div>
               <div class="field">
-                <label class="field-label" for="mod-nama">Pilih Konselor</label>
+                <label class="field-label" for="mod-nama">Pilih Konselor / Program Manager</label>
                 <select id="mod-nama" class="select" required></select>
               </div>
             </div>
@@ -2412,10 +2798,10 @@
               <div class="field" style="grid-column: 1 / -1">
                 <label class="field-label" for="add-emp-password">Password Awal Pegawai</label>
                 <div class="pw-wrap">
-                  <input id="add-emp-password" type="password" class="input" autocomplete="new-password" placeholder="Kosongkan untuk pakai default 123456" />
+                  <input id="add-emp-password" type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular" autocomplete="new-password" placeholder="Angka, kosongkan untuk default 123456" />
                   <button type="button" class="pw-toggle" data-toggle-pw="add-emp-password">Lihat</button>
                 </div>
-                <p class="helper-text">Jika dikosongkan, password awal otomatis diset ke <strong>123456</strong>.</p>
+                <p class="helper-text">Hanya angka (minimal 4 angka). Jika dikosongkan, password awal otomatis <strong>123456</strong>.</p>
               </div>
             </div>
             <button id="btn-tambah-pegawai" type="submit" class="btn btn-green">Tambah Pegawai</button>
@@ -2550,21 +2936,21 @@
               <div class="field">
                 <label class="field-label" for="admin-pw-old">Password Admin Lama</label>
                 <div class="pw-wrap">
-                  <input id="admin-pw-old" type="password" class="input" autocomplete="current-password" placeholder="Default: 123456" />
+                  <input id="admin-pw-old" type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular" autocomplete="current-password" placeholder="Default: 123456" />
                   <button type="button" class="pw-toggle" data-toggle-pw="admin-pw-old">Lihat</button>
                 </div>
               </div>
               <div class="field">
                 <label class="field-label" for="admin-pw-new">Password Admin Baru</label>
                 <div class="pw-wrap">
-                  <input id="admin-pw-new" type="password" class="input" autocomplete="new-password" placeholder="Minimal 4 karakter" />
+                  <input id="admin-pw-new" type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular" autocomplete="new-password" placeholder="Minimal 4 angka" />
                   <button type="button" class="pw-toggle" data-toggle-pw="admin-pw-new">Lihat</button>
                 </div>
               </div>
               <div class="field">
                 <label class="field-label" for="admin-pw-confirm">Ulangi Password Baru</label>
                 <div class="pw-wrap">
-                  <input id="admin-pw-confirm" type="password" class="input" autocomplete="new-password" placeholder="Ketik ulang" />
+                  <input id="admin-pw-confirm" type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular" autocomplete="new-password" placeholder="Ketik ulang angka" />
                   <button type="button" class="pw-toggle" data-toggle-pw="admin-pw-confirm">Lihat</button>
                 </div>
               </div>
@@ -2617,10 +3003,12 @@
                 placeholder="https://script.google.com/macros/s/.../exec"
               />
             </div>
-            <div class="action-pair" style="margin-top:0;margin-bottom:18px">
+            <div class="action-pair" style="margin-top:0;margin-bottom:10px">
               <button id="btn-save-api-url" type="button" class="btn btn-purple">Simpan URL Server</button>
               <button id="btn-reset-api-url" type="button" class="btn btn-outline">Reset URL Default</button>
             </div>
+            <button id="btn-pull-all-sheets" type="button" class="btn btn-green" style="margin-bottom:10px">Tarik Semua Data Spreadsheet</button>
+            <p class="helper-text" style="margin:0 0 18px">Menarik ulang data langsung dari 6 sheet yang sudah terisi (<strong>Config</strong>, <strong>Karyawan</strong>, <strong>Presensi</strong>, <strong>Cuti</strong>, <strong>Jadwal</strong>, <strong>Jadwal_MOD</strong>) dan memperbarui tampilan aplikasi.</p>
           </div>
 
           <hr class="divider" />
@@ -3990,20 +4378,55 @@ function savePhotoToDrive(base64Str, folderId, filename) {
   return file.getUrl();
 }
 
-function getShiftJam(shiftName, ymd) {
-  const cfg = SHIFT_JAM[shiftName] || { start: '08:00', end: '17:00' };
-  let end = cfg.end;
+function getEffectiveShiftJamMap(cfg) {
+  const map = {};
+  Object.keys(SHIFT_JAM).forEach((k) => { map[k] = Object.assign({}, SHIFT_JAM[k]); });
+  try {
+    const raw = cfg &amp;&amp; cfg.SHIFT_JAM_JSON ? JSON.parse(cfg.SHIFT_JAM_JSON) : null;
+    if (raw &amp;&amp; typeof raw === 'object') {
+      Object.keys(map).forEach((k) => {
+        if (k === 'Libur' || !raw[k] || typeof raw[k] !== 'object') return;
+        if (/^\d{2}:\d{2}$/.test(String(raw[k].start || ''))) map[k].start = String(raw[k].start);
+        if (/^\d{2}:\d{2}$/.test(String(raw[k].end || ''))) map[k].end = String(raw[k].end);
+        if (k === 'Administrasi' &amp;&amp; /^\d{2}:\d{2}$/.test(String(raw[k].satEnd || ''))) map[k].satEnd = String(raw[k].satEnd);
+      });
+    }
+  } catch (err) {}
+  return map;
+}
+
+function getShiftJam(shiftName, ymd, cfg) {
+  const all = cfg ? getEffectiveShiftJamMap(cfg) : SHIFT_JAM;
+  const item = all[shiftName] || { start: '08:00', end: '17:00' };
+  let end = item.end;
   if (shiftName === 'Administrasi' &amp;&amp; ymd) {
     const d = new Date(ymd + 'T12:00:00+07:00');
-    if (d.getDay() === 6) end = cfg.satEnd;
+    if (d.getDay() === 6) end = item.satEnd || '14:00';
   }
-  return { start: cfg.start, end };
+  return { start: item.start, end };
 }
 
 function toMinutes(hhmm) {
   if (!hhmm || !hhmm.includes(':')) return null;
   const p = hhmm.split(':').map(Number);
   return p[0] * 60 + p[1];
+}
+
+function defaultShiftForEmployeeServer(nama, ymd) {
+  const nm = String(nama || '').trim().toLowerCase();
+  const emp = sheetToObjects(SHEET_KARYAWAN).find((k) =&gt; String(k.Nama || '').trim().toLowerCase() === nm);
+  const b = String(emp ? (emp.Bagian || '') : '').trim().toLowerCase();
+  const r = String(emp ? (emp.Role || '') : '').trim().toLowerCase();
+  let shift = 'Staf Bag. Umum';
+  if (b.includes('program manager') || b.includes('manager') || b === 'pm') shift = 'Program Manager';
+  else if (b.includes('konselor') || (!b &amp;&amp; nm.startsWith('konselor'))) shift = 'Konselor Aktif';
+  else if (b.includes('umum') || b.includes('sarpras')) shift = 'Staf Bag. Umum';
+  else if (b.includes('administrasi') || b === 'admin' || (!b &amp;&amp; r === 'admin') || r === 'admin') shift = 'Administrasi';
+  if (shift === 'Administrasi' &amp;&amp; ymd) {
+    const d = new Date(ymd + 'T12:00:00+07:00');
+    if (d.getDay() === 0) return 'Libur';
+  }
+  return shift;
 }
 
 function findShiftFor(nama, ymd) {
@@ -4016,11 +4439,14 @@ function findShiftFor(nama, ymd) {
 
   const active = readActiveJadwalSheet();
   const key = tgl + '|' + nm;
-  if (active.mode === 'horizontal' &amp;&amp; active.ym === tgl.slice(0, 7)) {
-    return active.entries[key] ? active.entries[key].shift : '';
+  if (active.mode === 'horizontal' &amp;&amp; active.ym === tgl.slice(0, 7) &amp;&amp; active.entries[key]) {
+    return active.entries[key].shift;
   }
   const cached = readMonthCache(tgl.slice(0, 7));
-  return cached[key] ? String(cached[key].shift || '') : '';
+  if (cached[key] &amp;&amp; cached[key].shift) {
+    return String(cached[key].shift);
+  }
+  return defaultShiftForEmployeeServer(nama, tgl);
 }
 
 // ============================================================
@@ -4039,6 +4465,7 @@ function doGet(e) {
         alamat: cfg.YAYASAN_ALAMAT || '',
         lokasiLocked: String(cfg.LOKASI_LOCKED).toLowerCase() !== 'false',
         periodeJadwal: cfg.PERIODE_JADWAL,
+        shiftJam: cfg.SHIFT_JAM_JSON || '',
         sheet: 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit',
         folderMasuk: 'https://drive.google.com/drive/folders/' + cfg.FOLDER_MASUK_ID,
         folderPulang: 'https://drive.google.com/drive/folders/' + cfg.FOLDER_PULANG_ID
@@ -4111,6 +4538,11 @@ function doPost(e) {
         setConfigValue('LOKASI_LOCKED', nextLocked ? 'true' : 'false', 'Status kunci koordinat (true/false)');
       }
 
+      if (body.shiftJam !== undefined) {
+        const sjStr = typeof body.shiftJam === 'string' ? body.shiftJam : JSON.stringify(body.shiftJam);
+        setConfigValue('SHIFT_JAM_JSON', sjStr, 'Pengaturan jam masuk &amp; pulang per bagian (JSON)');
+      }
+
       const fresh = getConfigMap();
       return jsonOut({
         status: 'success',
@@ -4155,9 +4587,17 @@ function doPost(e) {
         return jsonOut({ status: 'error', message: 'Di luar area yayasan (' + jarak + 'm, batas ' + cfg.RADIUS_METER + 'm)' });
       }
 
-      const now = new Date();
-      const ymd = fmtDate(body.tanggal) || Utilities.formatDate(now, tz, 'yyyy-MM-dd');
-      const jamNow = Utilities.formatDate(now, tz, 'HH:mm');
+      let eventTime = new Date();
+      let hasClientTime = false;
+      if (body.waktuPresensi) {
+        const parsedTime = new Date(String(body.waktuPresensi));
+        if (!isNaN(parsedTime.getTime())) {
+          eventTime = parsedTime;
+          hasClientTime = true;
+        }
+      }
+      const ymd = (hasClientTime ? Utilities.formatDate(eventTime, tz, 'yyyy-MM-dd') : '') || fmtDate(body.tanggal) || Utilities.formatDate(eventTime, tz, 'yyyy-MM-dd');
+      const jamNow = Utilities.formatDate(eventTime, tz, 'HH:mm');
       const shift = String(body.shift || findShiftFor(nama, ymd) || 'Staf Bag. Umum');
       if (shift === 'Libur') {
         return jsonOut({ status: 'error', message: 'Hari ini jadwal Anda Libur, tidak wajib presensi.' });
@@ -4179,7 +4619,7 @@ function doPost(e) {
         body.foto || body.fotoBase64 || '', folderId,
         ymd + '_' + tipe + '_' + nama.replace(/\s+/g, '_') + '.jpg'
       );
-      const jamShift = getShiftJam(shift, ymd);
+      const jamShift = getShiftJam(shift, ymd, cfg);
 
       if (tipe === 'MASUK') {
         if (foundRow !== -1 &amp;&amp; rows[foundRow - 1][3]) {
@@ -4502,11 +4942,25 @@ function doPost(e) {
           'Konselor (MOD)'
         ];
 
+        const DEFAULT_SHIFT_JAM = {
+          'Administrasi': { start: '08:00', end: '16:00', satEnd: '14:00' },
+          'Staf Bag. Umum': { start: '08:00', end: '17:00' },
+          'Konselor Aktif': { start: '08:00', end: '19:00' },
+          'Program Manager': { start: '08:00', end: '19:00' },
+          'Konselor (MOD)': { start: '08:00', end: '20:00' }
+        };
+
         const STORAGE_KEY = 'nawasena_presensi_user_v1';
         const EMP_STORAGE_KEY = 'nawasena_karyawan_custom_v1';
         const PW_STORAGE_KEY = 'nawasena_passwords_v1';
         const LOC_STORAGE_KEY = 'nawasena_lokasi_config_v1';
+        const SHIFT_JAM_STORAGE_KEY = 'nawasena_shift_jam_v1';
         const API_URL_STORAGE_KEY = 'nawasena_api_url_v1';
+        const IOS_TIP_DISMISSED_KEY = 'nawasena_ios_tip_dismissed_v1';
+
+        const OFFLINE_DB_NAME = 'nawasena_presensi_db';
+        const OFFLINE_DB_VERSION = 1;
+        const OFFLINE_STORE_NAME = 'pending_presensi';
 
         function getApiUrl() {
           try {
@@ -4528,6 +4982,10 @@ function doPost(e) {
 
         const state = {
           config: { ...DEFAULT_CONFIG },
+          shiftJam: Object.keys(DEFAULT_SHIFT_JAM).reduce((acc, k) => {
+            acc[k] = { ...DEFAULT_SHIFT_JAM[k] };
+            return acc;
+          }, {}),
           serverEmployees: DEFAULT_EMPLOYEES.map(e => ({ ...e })),
           employees: DEFAULT_EMPLOYEES.map(e => ({ ...e })),
           user: null,
@@ -4559,7 +5017,12 @@ function doPost(e) {
             month: new Date().getMonth(),
             selectedYMD: todayYMD()
           },
-          ajMode: 'calendar', // 'calendar' | 'bulk'
+          ajMode: 'calendar', // 'calendar' | 'bulk' | 'jam'
+          cutiCal: {
+            year: new Date().getFullYear(),
+            month: new Date().getMonth(),
+            selectedDates: []
+          },
           jadwalCal: {
             nama: '',
             year: new Date().getFullYear(),
@@ -4682,37 +5145,120 @@ function doPost(e) {
           return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay();
         }
 
+        function cloneDefaultShiftJam() {
+          const out = {};
+          Object.keys(DEFAULT_SHIFT_JAM).forEach((k) => {
+            out[k] = { ...DEFAULT_SHIFT_JAM[k] };
+          });
+          return out;
+        }
+
+        function sanitizeShiftJamMap(raw) {
+          const out = cloneDefaultShiftJam();
+          if (!raw || typeof raw !== 'object') return out;
+          Object.keys(out).forEach((k) => {
+            const item = raw[k];
+            if (!item || typeof item !== 'object') return;
+            if (/^\d{2}:\d{2}$/.test(String(item.start || ''))) out[k].start = String(item.start);
+            if (/^\d{2}:\d{2}$/.test(String(item.end || ''))) out[k].end = String(item.end);
+            if (k === 'Administrasi' && /^\d{2}:\d{2}$/.test(String(item.satEnd || ''))) {
+              out[k].satEnd = String(item.satEnd);
+            }
+          });
+          return out;
+        }
+
+        function loadLocalShiftJam() {
+          try {
+            const raw = localStorage.getItem(SHIFT_JAM_STORAGE_KEY);
+            if (!raw) return false;
+            const parsed = JSON.parse(raw);
+            state.shiftJam = sanitizeShiftJamMap(parsed);
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function saveLocalShiftJam(map) {
+          try {
+            localStorage.setItem(SHIFT_JAM_STORAGE_KEY, JSON.stringify(sanitizeShiftJamMap(map)));
+          } catch (_) {}
+        }
+
         function getShiftSchedule(shiftName, ymd) {
           const s = String(shiftName || '').trim();
           const day = getDayOfWeek(ymd || todayYMD());
           if (!s || s === 'Libur') {
             return { shift: 'Libur', start: '', end: '', label: 'Libur (tidak wajib presensi)' };
           }
+          const sj = state.shiftJam || DEFAULT_SHIFT_JAM;
           if (s === 'Administrasi') {
-            const end = day === 6 ? '14:00' : '16:00';
-            return { shift: s, start: '08:00', end, label: '08:00-' + end + (day === 6 ? ' (Sabtu)' : '') };
+            const cfg = sj['Administrasi'] || DEFAULT_SHIFT_JAM['Administrasi'];
+            const start = cfg.start || '08:00';
+            const end = day === 6 ? (cfg.satEnd || '14:00') : (cfg.end || '16:00');
+            return { shift: s, start, end, label: start + '-' + end + (day === 6 ? ' (Sabtu)' : '') };
           }
           if (s === 'Staf Bag. Umum') {
-            return { shift: s, start: '08:00', end: '17:00', label: '08:00-17:00' };
+            const cfg = sj['Staf Bag. Umum'] || DEFAULT_SHIFT_JAM['Staf Bag. Umum'];
+            const start = cfg.start || '08:00';
+            const end = cfg.end || '17:00';
+            return { shift: s, start, end, label: start + '-' + end };
           }
           if (s === 'Konselor Aktif') {
-            return { shift: s, start: '08:00', end: '19:00', label: '08:00-19:00' };
+            const cfg = sj['Konselor Aktif'] || DEFAULT_SHIFT_JAM['Konselor Aktif'];
+            const start = cfg.start || '08:00';
+            const end = cfg.end || '19:00';
+            return { shift: s, start, end, label: start + '-' + end };
           }
           if (s === 'Program Manager') {
-            return { shift: s, start: '08:00', end: '19:00', label: '08:00-19:00' };
+            const cfg = sj['Program Manager'] || DEFAULT_SHIFT_JAM['Program Manager'];
+            const start = cfg.start || '08:00';
+            const end = cfg.end || '19:00';
+            return { shift: s, start, end, label: start + '-' + end };
           }
           if (s === 'Konselor (MOD)' || s.toUpperCase().includes('MOD')) {
-            return { shift: 'Konselor (MOD)', start: '08:00', end: '20:00', label: '08:00-20:00' };
+            const cfg = sj['Konselor (MOD)'] || DEFAULT_SHIFT_JAM['Konselor (MOD)'];
+            const start = cfg.start || '08:00';
+            const end = cfg.end || '20:00';
+            return { shift: 'Konselor (MOD)', start, end, label: start + '-' + end };
           }
-          return { shift: s, start: '08:00', end: '17:00', label: '08:00-17:00' };
+          const fallback = sj['Staf Bag. Umum'] || DEFAULT_SHIFT_JAM['Staf Bag. Umum'];
+          return { shift: s, start: fallback.start || '08:00', end: fallback.end || '17:00', label: (fallback.start || '08:00') + '-' + (fallback.end || '17:00') };
         }
 
-        function defaultShiftForEmployee(emp) {
-          if (!emp) return 'Libur';
-          if (emp.bagian === 'Admin' || emp.role === 'Admin') return 'Administrasi';
-          if (emp.bagian === 'Bag Umum') return 'Staf Bag. Umum';
-          if (emp.bagian === 'Konselor') return 'Konselor Aktif';
-          return 'Administrasi';
+        function isModEligibleEmployee(emp) {
+          if (!emp) return false;
+          const b = String(emp.bagian || '').trim().toLowerCase();
+          const n = String(emp.nama || '').trim().toLowerCase();
+          return (
+            b.includes('konselor') ||
+            b.includes('program manager') ||
+            b.includes('manager') ||
+            b === 'pm' ||
+            n.startsWith('konselor')
+          );
+        }
+
+        function normalizeBagianKey(emp) {
+          if (!emp) return 'Staf Bag. Umum';
+          const b = String(emp.bagian || '').trim().toLowerCase();
+          const r = String(emp.role || '').trim().toLowerCase();
+          const n = String(emp.nama || '').trim().toLowerCase();
+          if (b.includes('program manager') || b.includes('manager') || b === 'pm') return 'Program Manager';
+          if (b.includes('konselor') || (!b && n.startsWith('konselor'))) return 'Konselor Aktif';
+          if (b.includes('umum') || b.includes('sarpras')) return 'Staf Bag. Umum';
+          if (b.includes('administrasi') || b === 'admin' || (!b && r === 'admin') || r === 'admin') return 'Administrasi';
+          return 'Staf Bag. Umum';
+        }
+
+        function defaultShiftForEmployee(emp, ymd) {
+          if (!emp) return 'Staf Bag. Umum';
+          const baseShift = normalizeBagianKey(emp);
+          if (baseShift === 'Administrasi' && ymd && getDayOfWeek(ymd) === 0) {
+            return 'Libur';
+          }
+          return baseShift;
         }
 
         function isAdminUser(user) {
@@ -5075,6 +5621,8 @@ function doPost(e) {
 
         async function loadConfig() {
           const localCfg = loadLocalLocationConfig();
+          let ok = false;
+          let errMsg = '';
           try {
             const cfg = await apiGet({ action: 'config' });
             const src = cfg.data && typeof cfg.data === 'object' ? cfg.data : cfg;
@@ -5110,7 +5658,18 @@ function doPost(e) {
               state.config.radius = DEFAULT_RADIUS_M;
               state.config.lokasiLocked = true;
             }
-          } catch (_) {
+            if (src.shiftJam) {
+              try {
+                const parsedSJ = typeof src.shiftJam === 'string' ? JSON.parse(src.shiftJam) : src.shiftJam;
+                if (parsedSJ && typeof parsedSJ === 'object') {
+                  state.shiftJam = sanitizeShiftJamMap(parsedSJ);
+                  saveLocalShiftJam(state.shiftJam);
+                }
+              } catch (_) {}
+            }
+            ok = true;
+          } catch (err) {
+            errMsg = String(err && err.message ? err.message : '');
             // Fallback tetap menggunakan konfigurasi lokal atau titik terkunci Nawasena (-7.8197521, 112.7242615 · 50m)
           }
           state.config.radius = normalizeRadius(state.config.radius);
@@ -5118,6 +5677,7 @@ function doPost(e) {
           if (state.activeAdminTab === 'pengaturan' && state.adminUnlocked) {
             renderAdminLocationSettings(false);
           }
+          return { ok, error: errMsg };
         }
 
         function updateConfigUI() {
@@ -5274,7 +5834,7 @@ function doPost(e) {
           }
           saveCustomApiUrl(raw);
           await testApiConnection();
-          await Promise.all([loadConfig(), loadEmployees()]);
+          await Promise.all([loadConfig(), loadEmployees(true), refreshCoreSheets()]);
         }
 
         async function handleResetApiUrl() {
@@ -5282,7 +5842,7 @@ function doPost(e) {
           const input = $('api-url-input');
           if (input) input.value = API_URL;
           await testApiConnection();
-          await Promise.all([loadConfig(), loadEmployees()]);
+          await Promise.all([loadConfig(), loadEmployees(true), refreshCoreSheets()]);
         }
 
         function handleToggleLocationLock() {
@@ -5470,6 +6030,8 @@ function doPost(e) {
         }
 
         async function loadEmployees(ignoreLocalOverride) {
+          let fetchedFromServer = false;
+          let fetchErrMsg = '';
           try {
             const res = await apiGet({ sheet: 'Karyawan' });
             const rows = extractRows(res);
@@ -5483,21 +6045,55 @@ function doPost(e) {
               .filter((e) => e.nama);
             if (parsed.length > 0) {
               state.serverEmployees = parsed;
+              fetchedFromServer = true;
+              // Simpan sebagai cache offline agar data sheet tetap tersedia saat tidak ada sinyal
+              saveLocalEmployees(parsed);
             }
-          } catch (_) {
-            // Gunakan daftar default jika sheet gagal dimuat
+          } catch (err) {
+            fetchErrMsg = String(err && err.message ? err.message : '');
           }
-          const localOverride = ignoreLocalOverride ? null : loadLocalEmployees();
-          state.employees = localOverride
-            ? localOverride
-            : state.serverEmployees.map((e) => ({ ...e }));
-          if (!state.calAdmin.nama && state.employees.length > 0) {
-            state.calAdmin.nama = state.employees[0].nama;
+
+          // Prioritaskan data live dari Google Spreadsheet jika tersedia
+          const localCache = !fetchedFromServer && !ignoreLocalOverride ? loadLocalEmployees() : null;
+          let source = 'default';
+          if (fetchedFromServer) {
+            state.employees = state.serverEmployees.map((e) => ({ ...e }));
+            source = 'server';
+          } else if (localCache) {
+            state.employees = localCache;
+            source = 'local';
+          } else {
+            state.employees = state.serverEmployees.map((e) => ({ ...e }));
           }
+
+          if (state.employees.length > 0) {
+            const calExists = state.employees.some((e) => e.nama === state.calAdmin.nama);
+            if (!state.calAdmin.nama || !calExists) {
+              state.calAdmin.nama = state.employees[0].nama;
+            }
+          }
+
+          if (state.user && state.user.nama) {
+            const target = state.user.nama.trim().toLowerCase();
+            const freshUser = state.employees.find((e) => e.nama.trim().toLowerCase() === target);
+            if (freshUser) {
+              state.user = freshUser;
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(freshUser));
+              } catch (_) {}
+            }
+          }
+
           populateEmployeeSelects();
           if (state.adminUnlocked) {
             renderAdminPegawaiList();
           }
+          return {
+            ok: fetchedFromServer,
+            source,
+            count: state.employees.length,
+            error: fetchErrMsg
+          };
         }
 
         function populateEmployeeSelects() {
@@ -5512,16 +6108,20 @@ function doPost(e) {
 
           const modSel = $('mod-nama');
           const prevMod = modSel.value;
-          const konselors = state.employees.filter(
-            (e) => e.bagian.toLowerCase().includes('konselor') || e.nama.toLowerCase().startsWith('konselor')
-          );
-          const modOptions = konselors.length ? konselors : state.employees;
+          const eligibleMod = state.employees.filter((e) => isModEligibleEmployee(e));
+          const modOptions = eligibleMod.length ? eligibleMod : state.employees;
           modSel.innerHTML =
-            '<option value="">-- Pilih Konselor --</option>' +
+            '<option value="">-- Pilih Konselor / Program Manager --</option>' +
             modOptions
-              .map((e) => '<option value="' + esc(e.nama) + '">' + esc(e.nama) + '</option>')
+              .map((e) => '<option value="' + esc(e.nama) + '">' + esc(e.nama) + ' (' + esc(e.bagian) + ')</option>')
               .join('');
           if (prevMod && modOptions.some((e) => e.nama === prevMod)) modSel.value = prevMod;
+
+          const modSub = $('admin-mod-subtitle');
+          if (modSub) {
+            const modCfg = (state.shiftJam && state.shiftJam['Konselor (MOD)']) || DEFAULT_SHIFT_JAM['Konselor (MOD)'];
+            modSub.textContent = '1 hari 1 orang dari bagian Konselor atau Program Manager. Jam pulang otomatis mengikuti ' + (modCfg.end || '20:00') + '.';
+          }
 
           const editNamaSel = $('edit-cari-nama');
           const prevEdit = editNamaSel.value;
@@ -5596,13 +6196,13 @@ function doPost(e) {
           const targetDate = normalizeDateYMD(ymd);
           const targetName = String(nama || '').trim().toLowerCase();
 
-          // Cek apakah ditunjuk sebagai MOD pada tanggal tersebut
+          // 1. Cek apakah ditunjuk sebagai MOD pada tanggal tersebut
           const modNama = findModForDate(targetDate);
           if (modNama && modNama.toLowerCase() === targetName) {
-            return { ...getShiftSchedule('Konselor (MOD)', targetDate), hasRecord: true, source: 'MOD' };
+            return { ...getShiftSchedule('Konselor (MOD)', targetDate), hasRecord: true, source: 'MOD', isDefault: false };
           }
 
-          // Cek Sheet Jadwal
+          // 2. Cek jadwal eksplisit di Sheet Jadwal
           const found = state.sheets.jadwal.find((r) => {
             const d = normalizeDateYMD(pick(r, ['tanggal', 'date', 'tgl']));
             const n = String(pick(r, ['nama', 'pegawai', 'name'])).trim().toLowerCase();
@@ -5611,10 +6211,21 @@ function doPost(e) {
 
           if (found) {
             const shiftName = String(pick(found, ['shift', 'jadwal', 'jenisShift'])).trim();
-            return { ...getShiftSchedule(shiftName, targetDate), hasRecord: true, source: 'Jadwal' };
+            return { ...getShiftSchedule(shiftName, targetDate), hasRecord: true, source: 'Jadwal', isDefault: false };
           }
 
-          return { shift: '', start: '', end: '', label: 'Belum dijadwalkan', hasRecord: false, source: '' };
+          // 3. Otomatis ikut bagian pegawai jika tanggal belum dipilih Admin
+          //    (Staff Administrasi: Minggu otomatis Libur / tanggal merah)
+          const emp = state.employees.find((e) => e.nama.trim().toLowerCase() === targetName)
+            || (state.user && state.user.nama && state.user.nama.trim().toLowerCase() === targetName ? state.user : null);
+          const autoShift = defaultShiftForEmployee(emp, targetDate);
+          const sched = getShiftSchedule(autoShift, targetDate);
+          return {
+            ...sched,
+            hasRecord: true,
+            source: autoShift === 'Libur' ? 'Otomatis (Minggu)' : 'Otomatis',
+            isDefault: true
+          };
         }
 
         function updateGreetingAndShift() {
@@ -5627,19 +6238,27 @@ function doPost(e) {
           $('info-mod').textContent = modToday || 'Belum ditentukan';
 
           const myShift = findShiftForUserDate(state.user.nama, today);
+          const masukSub = $('mode-masuk-sub');
           if (myShift.hasRecord) {
-            $('info-shift').textContent = myShift.shift;
+            const isAutoSuffix = myShift.isDefault ? ' (Otomatis)' : '';
+            $('info-shift').textContent = myShift.shift + (myShift.source === 'Otomatis (Minggu)' ? ' (Minggu)' : isAutoSuffix);
             $('info-jam-pulang').textContent = myShift.shift === 'Libur' ? 'Libur' : myShift.end;
             $('mode-pulang-sub').textContent = myShift.shift === 'Libur' ? 'Hari libur' : 'Jam pulang ' + myShift.end;
+            if (masukSub) {
+              masukSub.textContent = myShift.shift === 'Libur' ? 'Hari libur' : 'Jam masuk ' + (myShift.start || '08:00');
+            }
           } else {
             $('info-shift').textContent = 'Belum ada jadwal';
             $('info-jam-pulang').textContent = '-';
             $('mode-pulang-sub').textContent = 'Ikut shift hari ini';
+            if (masukSub) masukSub.textContent = 'Jam masuk 08:00';
           }
 
           const notice = $('presensi-shift-notice');
           if (myShift.hasRecord && myShift.shift === 'Libur') {
-            notice.textContent = 'Jadwal hari ini adalah Libur. Anda tidak wajib presensi hari ini.';
+            notice.textContent = myShift.source === 'Otomatis (Minggu)'
+              ? 'Hari Minggu adalah libur otomatis (tanggal merah) untuk Staff Administrasi. Anda tidak wajib presensi hari ini.'
+              : 'Jadwal hari ini adalah Libur. Anda tidak wajib presensi hari ini.';
             notice.className = 'alert alert-warning';
           } else {
             notice.className = 'alert hidden';
@@ -5649,27 +6268,62 @@ function doPost(e) {
           updatePulangCepatVisibility();
         }
 
+        function getEffectiveShiftInfo() {
+          const fallbackEnd = ((state.shiftJam && state.shiftJam['Staf Bag. Umum']) || DEFAULT_SHIFT_JAM['Staf Bag. Umum']).end || '17:00';
+          if (!state.user) return { hasRecord: false, shift: '', end: fallbackEnd, isDefault: true };
+          const myShift = findShiftForUserDate(state.user.nama, todayYMD());
+          if (myShift.hasRecord && myShift.shift === 'Libur') {
+            return { ...myShift, end: '', isDefault: Boolean(myShift.isDefault) };
+          }
+          if (myShift.hasRecord && myShift.end) {
+            return { ...myShift };
+          }
+          return { ...myShift, end: fallbackEnd, isDefault: true };
+        }
+
         function isBeforeShiftEnd() {
           if (!state.user) return false;
-          const today = todayYMD();
-          const myShift = findShiftForUserDate(state.user.nama, today);
-          if (!myShift.hasRecord || myShift.shift === 'Libur' || !myShift.end) return false;
-          const [eh, em] = myShift.end.split(':').map(Number);
+          const eff = getEffectiveShiftInfo();
+          if (eff.shift === 'Libur' || !eff.end) return false;
+          const parts = eff.end.split(':').map(Number);
+          if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return false;
           const now = new Date();
           const nowMin = now.getHours() * 60 + now.getMinutes();
-          const endMin = eh * 60 + em;
+          const endMin = parts[0] * 60 + parts[1];
           return nowMin < endMin;
         }
 
-        function updatePulangCepatVisibility() {
+        function updatePulangCepatVisibility(forceRequired) {
           const wrap = $('alasan-pulang-wrap');
+          const label = $('alasan-pulang-label');
           const helper = $('alasan-pulang-helper');
-          if (state.presensiMode === 'PULANG' && isBeforeShiftEnd()) {
-            const myShift = findShiftForUserDate(state.user.nama, todayYMD());
-            helper.textContent = 'Jam pulang shift Anda hari ini adalah ' + myShift.end + '. Karena sekarang lebih awal, alasan wajib diisi.';
-            wrap.classList.remove('hidden');
-          } else {
+          if (!wrap) return;
+          if (state.presensiMode !== 'PULANG') {
+            state.forcePulangReason = false;
             wrap.classList.add('hidden');
+            return;
+          }
+          if (forceRequired === true) {
+            state.forcePulangReason = true;
+          }
+          const eff = getEffectiveShiftInfo();
+          const early = Boolean(state.forcePulangReason) || isBeforeShiftEnd();
+          wrap.classList.remove('hidden');
+          if (early) {
+            if (label) label.textContent = 'Alasan Pulang Cepat (Wajib diisi)';
+            if (helper) {
+              const info = eff.isDefault
+                ? 'Jadwal shift hari ini belum tercatat (jam pulang default ' + eff.end + ').'
+                : 'Jam pulang shift Anda (' + eff.shift + ') hari ini adalah ' + eff.end + '.';
+              helper.textContent = info + ' Karena sekarang lebih awal, alasan pulang cepat wajib diisi.';
+            }
+          } else {
+            if (label) label.textContent = 'Alasan Pulang Cepat / Catatan Pulang (Opsional)';
+            if (helper) {
+              helper.textContent = eff.shift === 'Libur'
+                ? 'Hari ini dijadwalkan Libur. Isi catatan jika diperlukan.'
+                : 'Opsional — isi bila ada keterangan tambahan atau diminta karena pulang lebih awal.';
+            }
           }
         }
 
@@ -5698,6 +6352,83 @@ function doPost(e) {
           }
         }
 
+        async function pullAllSpreadsheetData(feedbackId, btn) {
+          const origLabel = btn ? btn.textContent : '';
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Menarik data...';
+          }
+          if (feedbackId) {
+            showAlert(feedbackId, 'info', 'Menarik seluruh data dari 6 sheet Google Spreadsheet...');
+          }
+          try {
+            const [cfgRes, empRes, jadwalRes, modRes, cutiRes, presensiRes] = await Promise.allSettled([
+              loadConfig(),
+              loadEmployees(true),
+              loadSheetData('Jadwal'),
+              loadSheetData('Jadwal_MOD'),
+              loadSheetData('Cuti'),
+              loadSheetData('Presensi')
+            ]);
+
+            const failed = [];
+            const cfgInfo = cfgRes.status === 'fulfilled' ? cfgRes.value : { ok: false, error: '' };
+            if (!cfgInfo || !cfgInfo.ok) failed.push('Config');
+
+            const empInfo = empRes.status === 'fulfilled' ? empRes.value : { ok: false, count: state.employees.length, error: '' };
+            if (!empInfo.ok) failed.push('Karyawan');
+
+            if (jadwalRes.status === 'fulfilled') state.sheets.jadwal = jadwalRes.value;
+            else failed.push('Jadwal');
+
+            if (modRes.status === 'fulfilled') state.sheets.mod = modRes.value;
+            else failed.push('Jadwal_MOD');
+
+            if (cutiRes.status === 'fulfilled') state.sheets.cuti = cutiRes.value;
+            else failed.push('Cuti');
+
+            if (presensiRes.status === 'fulfilled') state.sheets.presensi = presensiRes.value;
+            else failed.push('Presensi');
+
+            updateConfigUI();
+            updateGreetingAndShift();
+            renderJadwalSaya();
+            renderRiwayatCuti();
+            if (state.adminUnlocked) {
+              renderAdminPegawaiList();
+              renderAdminModList();
+              renderApproveCuti();
+              renderAdminKalender();
+              if (state.ajMode === 'calendar') renderAturJadwalKalender();
+              renderAdminLocationSettings(false);
+            }
+
+            const summary =
+              'Karyawan: ' + state.employees.length +
+              ' · Jadwal: ' + state.sheets.jadwal.length +
+              ' · Presensi: ' + state.sheets.presensi.length +
+              ' · Cuti: ' + state.sheets.cuti.length +
+              ' · MOD: ' + state.sheets.mod.length;
+
+            if (feedbackId) {
+              if (failed.length === 0) {
+                showAlert(feedbackId, 'success', 'Berhasil tarik data Spreadsheet! ' + summary + '.');
+              } else if (failed.length === 6) {
+                const detail = empInfo && empInfo.error ? ' (' + empInfo.error + ')' : '';
+                showAlert(feedbackId, 'error', 'Gagal menarik data dari Google Spreadsheet' + detail + '. Periksa URL /exec dan akses Anyone.');
+              } else {
+                showAlert(feedbackId, 'warning', 'Sebagian data ditarik (' + summary + '). Belum berhasil: ' + failed.join(', ') + '.');
+              }
+            }
+            return { ok: failed.length === 0, failed };
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = origLabel || 'Tarik Semua Data Spreadsheet';
+            }
+          }
+        }
+
         // ============================================================
         // LOGIN & NAVIGASI
         // ============================================================
@@ -5715,8 +6446,14 @@ function doPost(e) {
             $('login-password').focus();
             return;
           }
+          if (!/^\d+$/.test(password)) {
+            showAlert('login-error', 'error', 'Password hanya boleh berupa angka.');
+            $('login-password').value = '';
+            $('login-password').focus();
+            return;
+          }
           if (!verifyEmployeePassword(nama, password)) {
-            showAlert('login-error', 'error', 'Password salah. Gunakan password akun Anda (default awal: 123456).');
+            showAlert('login-error', 'error', 'Password salah. Gunakan password angka akun Anda (default awal: 123456).');
             $('login-password').value = '';
             $('login-password').focus();
             return;
@@ -5751,6 +6488,9 @@ function doPost(e) {
           $('login-view').classList.remove('hidden');
           $('login-nama').value = '';
           $('login-password').value = '';
+          if ($('presensi-form-card')) $('presensi-form-card').classList.remove('hidden');
+          if ($('presensi-result-card')) $('presensi-result-card').classList.add('hidden');
+          lastLocalPresensiId = '';
           syncPresensiFlowUI();
         }
 
@@ -5765,12 +6505,13 @@ function doPost(e) {
           $('bottom-nav-inner').classList.add('cols-4');
 
           const today = todayYMD();
-          $('cuti-dari').value = today;
-          $('cuti-sampai').value = today;
+          state.cutiCal.year = new Date().getFullYear();
+          state.cutiCal.month = new Date().getMonth();
           $('admin-jadwal-tanggal').value = today;
           $('mod-tanggal').value = today;
           $('edit-cari-tanggal').value = today;
           $('rekap-tanggal').value = today;
+          renderCutiCalendarPicker();
 
           setMapCoordinates(state.config.yayasanLat, state.config.yayasanLng);
           syncPresensiFlowUI();
@@ -5797,6 +6538,12 @@ function doPost(e) {
           const pw = $('admin-gate-password').value;
           if (!pw) {
             showAlert('admin-gate-error', 'error', 'Silakan masukkan password Admin.');
+            $('admin-gate-password').focus();
+            return;
+          }
+          if (!/^\d+$/.test(pw)) {
+            showAlert('admin-gate-error', 'error', 'Password Admin hanya boleh berupa angka.');
+            $('admin-gate-password').value = '';
             $('admin-gate-password').focus();
             return;
           }
@@ -5830,8 +6577,8 @@ function doPost(e) {
             $('my-pw-old').focus();
             return;
           }
-          if (!newPw || newPw.length < 4) {
-            showAlert('my-pw-feedback', 'error', 'Password baru minimal 4 karakter.');
+          if (!/^\d{4,}$/.test(newPw)) {
+            showAlert('my-pw-feedback', 'error', 'Password baru harus berupa angka (minimal 4 angka).');
             $('my-pw-new').focus();
             return;
           }
@@ -5862,8 +6609,8 @@ function doPost(e) {
             $('admin-pw-old').focus();
             return;
           }
-          if (!newPw || newPw.length < 4) {
-            showAlert('admin-pw-feedback', 'error', 'Password Admin baru minimal 4 karakter.');
+          if (!/^\d{4,}$/.test(newPw)) {
+            showAlert('admin-pw-feedback', 'error', 'Password Admin baru harus berupa angka (minimal 4 angka).');
             $('admin-pw-new').focus();
             return;
           }
@@ -5904,6 +6651,7 @@ function doPost(e) {
           if (tabName === 'jadwal') {
             renderJadwalSaya();
           } else if (tabName === 'cuti') {
+            renderCutiCalendarPicker();
             renderRiwayatCuti();
           } else if (tabName === 'admin') {
             syncAdminGateUI();
@@ -6096,6 +6844,8 @@ function doPost(e) {
             btnSend.className = 'btn btn-green';
             btnSend.textContent = 'Kirim Laporan Presensi ' + state.presensiMode;
           }
+
+          updatePulangCepatVisibility();
         }
 
         function updatePresensiSubmitButton() {
@@ -6318,25 +7068,479 @@ function doPost(e) {
           if (!state.cameraStream || !video.videoWidth || !video.videoHeight) {
             return '';
           }
-          const maxDim = 640;
+          const maxWidth = 800;
           let w = video.videoWidth;
           let h = video.videoHeight;
-          if (w > maxDim || h > maxDim) {
-            if (w >= h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
           }
           const canvas = document.createElement('canvas');
           canvas.width = w;
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(video, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
           return dataUrl && dataUrl.startsWith('data:image/') ? dataUrl : '';
+        }
+
+        // ============================================================
+        // OFFLINE-FIRST PRESENSI QUEUE (IndexedDB) & PWA HELPERS
+        // ============================================================
+        let isSyncingQueue = false;
+        let pendingCountCache = 0;
+        let lastLocalPresensiId = '';
+        let deferredInstallPrompt = null;
+        let swUpdateReloading = false;
+        let syncIntervalHandle = null;
+
+        function generatePresensiId() {
+          if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+            return crypto.randomUUID();
+          }
+          return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+            const r = (Math.random() * 16) | 0;
+            const v = c === 'x' ? r : (r & 0x3) | 0x8;
+            return v.toString(16);
+          });
+        }
+
+        function formatJamFromISO(isoStr) {
+          const d = new Date(isoStr);
+          if (isNaN(d.getTime())) return '--:--';
+          return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+
+        function formatWaktuLokalFromISO(isoStr) {
+          const d = new Date(isoStr);
+          if (isNaN(d.getTime())) return String(isoStr || '');
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          const ss = String(d.getSeconds()).padStart(2, '0');
+          return hh + ':' + mm + ':' + ss;
+        }
+
+        function openPresensiDB() {
+          return new Promise((resolve, reject) => {
+            if (typeof indexedDB === 'undefined') {
+              reject(new Error('Browser tidak mendukung penyimpanan offline (IndexedDB).'));
+              return;
+            }
+            const req = indexedDB.open(OFFLINE_DB_NAME, OFFLINE_DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(OFFLINE_STORE_NAME)) {
+                const store = db.createObjectStore(OFFLINE_STORE_NAME, { keyPath: 'id' });
+                store.createIndex('status', 'status', { unique: false });
+                store.createIndex('waktuPresensi', 'waktuPresensi', { unique: false });
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => reject(req.error || new Error('Gagal membuka database lokal.'));
+          });
+        }
+
+        async function idbAddPending(record) {
+          const db = await openPresensiDB();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(OFFLINE_STORE_NAME, 'readwrite');
+            const store = tx.objectStore(OFFLINE_STORE_NAME);
+            store.put(record);
+            tx.oncomplete = () => {
+              db.close();
+              resolve(record);
+            };
+            tx.onerror = () => {
+              db.close();
+              reject(tx.error || new Error('Gagal menyimpan presensi ke perangkat.'));
+            };
+            tx.onabort = () => {
+              db.close();
+              reject(tx.error || new Error('Penyimpanan lokal dibatalkan.'));
+            };
+          });
+        }
+
+        async function idbGetAllPending() {
+          const db = await openPresensiDB();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(OFFLINE_STORE_NAME, 'readonly');
+            const store = tx.objectStore(OFFLINE_STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = () => {
+              const rows = Array.isArray(req.result) ? req.result : [];
+              rows.sort((a, b) => String(a.waktuPresensi || '').localeCompare(String(b.waktuPresensi || '')));
+              db.close();
+              resolve(rows.filter((r) => !r.status || r.status === 'pending'));
+            };
+            req.onerror = () => {
+              db.close();
+              reject(req.error || new Error('Gagal membaca antrian presensi.'));
+            };
+          });
+        }
+
+        async function idbDeletePending(id) {
+          const db = await openPresensiDB();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(OFFLINE_STORE_NAME, 'readwrite');
+            const store = tx.objectStore(OFFLINE_STORE_NAME);
+            store.delete(id);
+            tx.oncomplete = () => {
+              db.close();
+              resolve(true);
+            };
+            tx.onerror = () => {
+              db.close();
+              reject(tx.error || new Error('Gagal menghapus item antrian.'));
+            };
+          });
+        }
+
+        function isStandaloneDisplayMode() {
+          try {
+            return (
+              (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+              window.navigator.standalone === true
+            );
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function isIosSafariDevice() {
+          try {
+            const ua = window.navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            return isIOS && !isStandaloneDisplayMode();
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function syncPwaBarVisibility() {
+          const bar = $('pwa-bar');
+          if (!bar) return;
+          const btnInstall = $('btn-pwa-install');
+          const pendingBadge = $('pending-sync-badge');
+          const iosBanner = $('ios-install-banner');
+
+          const showInstall = !!deferredInstallPrompt && !isStandaloneDisplayMode();
+          const showPending = pendingCountCache > 0;
+          let iosDismissed = false;
+          try {
+            iosDismissed = localStorage.getItem(IOS_TIP_DISMISSED_KEY) === '1';
+          } catch (_) {}
+          const showIos = isIosSafariDevice() && !iosDismissed;
+
+          if (btnInstall) btnInstall.classList.toggle('hidden', !showInstall);
+          if (pendingBadge) pendingBadge.classList.toggle('hidden', !showPending);
+          if (iosBanner) iosBanner.classList.toggle('hidden', !showIos);
+          bar.classList.toggle('hidden', !(showInstall || showPending || showIos));
+        }
+
+        async function updatePendingBadge() {
+          try {
+            const list = await idbGetAllPending();
+            pendingCountCache = list.length;
+          } catch (_) {
+            pendingCountCache = 0;
+          }
+          const countEl = $('pending-sync-count');
+          const labelEl = $('pending-sync-label');
+          const cardBanner = $('presensi-pending-card-banner');
+          const cardBannerText = $('presensi-pending-banner-text');
+
+          if (countEl) countEl.textContent = String(pendingCountCache);
+          if (labelEl) {
+            labelEl.textContent = isSyncingQueue
+              ? 'mengirim presensi...'
+              : 'presensi pending (ketuk untuk kirim)';
+          }
+          if (cardBanner && cardBannerText) {
+            cardBanner.classList.toggle('hidden', pendingCountCache === 0);
+            cardBannerText.textContent = isSyncingQueue
+              ? 'Mengirim ' + pendingCountCache + ' presensi pending ke server...'
+              : pendingCountCache + ' presensi menunggu terkirim ke server.';
+          }
+          syncPwaBarVisibility();
+          return pendingCountCache;
+        }
+
+        function showPwaToast(message) {
+          let toast = document.getElementById('pwa-toast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'pwa-toast';
+            toast.className = 'pwa-toast';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            document.body.appendChild(toast);
+          }
+          toast.textContent = message;
+          toast.classList.remove('hidden');
+          clearTimeout(showPwaToast._t);
+          showPwaToast._t = setTimeout(() => {
+            if (toast) toast.classList.add('hidden');
+          }, 4200);
+        }
+
+        function renderPresensiResultCard(opts) {
+          const pill = $('res-sync-pill');
+          const title = $('res-title');
+          const info = $('res-jenis-info');
+          const isSent = !!opts.sent;
+          if (pill) {
+            pill.className = 'result-status-pill ' + (isSent ? 'sent' : 'pending');
+            pill.textContent = isSent ? 'Terkirim' : 'Menunggu Terkirim';
+          }
+          if (title) {
+            title.textContent = isSent ? 'Terkirim' : 'Presensi Tercatat (Pending)';
+          }
+          if (info) {
+            info.textContent = opts.message || (
+              isSent
+                ? 'Terkirim'
+                : 'Presensi tercatat jam ' + (opts.jamText || '--:--') + ', menunggu terkirim'
+            );
+          }
+          $('res-jam').textContent = opts.jamDisplay || opts.jamText || '-';
+          $('res-shift').textContent = opts.shift || '-';
+          $('res-status').textContent = opts.status || (isSent ? 'Tercatat' : 'Menunggu Terkirim');
+          const jarakStr = opts.jarak != null ? String(opts.jarak) : '-';
+          $('res-jarak').textContent = jarakStr === '-' || jarakStr.endsWith('m') ? jarakStr : jarakStr + 'm';
+          $('res-link-maps').href = safeUrl(opts.mapsUrl) || '#';
+          const linkFoto = $('res-link-foto');
+          if (opts.fotoUrl && safeUrl(opts.fotoUrl)) {
+            linkFoto.href = safeUrl(opts.fotoUrl);
+            linkFoto.classList.remove('hidden');
+          } else {
+            linkFoto.href = '#';
+            linkFoto.classList.add('hidden');
+          }
+          $('presensi-result-card').classList.remove('hidden');
+        }
+
+        function resetAndClosePresensiForm() {
+          stopCamera();
+          $('alasan-pulang-cepat').value = '';
+          state.forcePulangReason = false;
+          state.lastPhotoDataUrl = '';
+          $('camera-preview').classList.add('hidden');
+          if ($('presensi-form-card')) $('presensi-form-card').classList.add('hidden');
+          syncPresensiFlowUI();
+        }
+
+        function reopenPresensiForm() {
+          if ($('presensi-form-card')) $('presensi-form-card').classList.remove('hidden');
+          showAlert('presensi-feedback', '', '');
+          syncPresensiFlowUI();
+          if ($('presensi-form-card')) {
+            $('presensi-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        async function syncQueue() {
+          if (isSyncingQueue) return { sent: 0, remaining: pendingCountCache, busy: true };
+          let pendingList = [];
+          try {
+            pendingList = await idbGetAllPending();
+          } catch (_) {
+            return { sent: 0, remaining: 0 };
+          }
+          pendingCountCache = pendingList.length;
+          if (!pendingList.length) {
+            await updatePendingBadge();
+            return { sent: 0, remaining: 0 };
+          }
+          if (!navigator.onLine) {
+            await updatePendingBadge();
+            return { sent: 0, remaining: pendingList.length, offline: true };
+          }
+
+          isSyncingQueue = true;
+          await updatePendingBadge();
+          let sentCount = 0;
+
+          try {
+            for (let i = 0; i < pendingList.length; i++) {
+              const item = pendingList[i];
+              if (!navigator.onLine) break;
+              try {
+                const resp = await apiPost({
+                  action: 'addPresensi',
+                  clientId: item.id,
+                  nama: item.nama,
+                  role: item.role || '',
+                  tipe: item.tipe || item.jenis || 'MASUK',
+                  jenis: item.jenis || item.tipe || 'MASUK',
+                  tanggal: item.tanggal || item.waktuPresensi.slice(0, 10),
+                  waktuPresensi: item.waktuPresensi,
+                  shift: item.shift || '',
+                  jamPulangShift: item.jamPulangShift || '',
+                  latitude: item.latitude,
+                  longitude: item.longitude,
+                  lat: item.latitude,
+                  lng: item.longitude,
+                  accuracy: Math.round(item.accuracy || 0),
+                  jarak: item.jarak,
+                  alasanPulangCepat: item.alasanPulangCepat || '',
+                  alasan: item.alasan || '',
+                  keterangan: item.keterangan || '',
+                  foto: item.foto || '',
+                  fotoBase64: item.foto || ''
+                }, 45000);
+
+                // Hanya hapus dari antrian jika server benar-benar mengembalikan sukses
+                await idbDeletePending(item.id);
+                sentCount++;
+
+                // Jika kartu hasil yang sedang tampil adalah presensi ini, perbarui jadi "Terkirim"
+                if (item.id === lastLocalPresensiId) {
+                  const d = resp.data && typeof resp.data === 'object' ? resp.data : resp;
+                  const fallbackJam = formatJamFromISO(item.waktuPresensi);
+                  const resJam = pick(d, ['jam', 'jamMasuk', 'jamPulang', 'waktu'], fallbackJam);
+                  const resShift = pick(d, ['shift'], item.shift || '-');
+                  const resStatus = pick(d, ['status', 'statusMasuk', 'statusPulang'], 'Tercatat');
+                  const resJarak = pick(d, ['jarak', 'distance'], (item.jarak != null ? item.jarak : '-') + 'm');
+                  const mapsUrl =
+                    safeUrl(pick(d, ['linkMaps', 'mapsUrl', 'maps'])) ||
+                    'https://maps.google.com/?q=' + encodeURIComponent(item.latitude + ',' + item.longitude);
+                  const fotoUrl = safeUrl(pick(d, ['linkFoto', 'fotoUrl', 'foto']));
+                  renderPresensiResultCard({
+                    sent: true,
+                    message: 'Terkirim',
+                    jamDisplay: normalizeTimeHHMM(resJam) || String(resJam),
+                    shift: resShift,
+                    status: resStatus,
+                    jarak: resJarak,
+                    mapsUrl,
+                    fotoUrl
+                  });
+                  showAlert('presensi-feedback', 'success', 'Terkirim');
+                }
+              } catch (err) {
+                // Jangan hapus item yang gagal; biarkan tetap status "pending" untuk dicoba ulang nanti
+                const errMsg = err && err.message ? err.message : '';
+                if (item.id === lastLocalPresensiId && /alasan|pulang cepat/i.test(errMsg)) {
+                  showPwaToast('Presensi pending belum terkirim: ' + errMsg);
+                }
+              }
+            }
+          } finally {
+            isSyncingQueue = false;
+            const remaining = await updatePendingBadge();
+            if (sentCount > 0 && remaining === 0) {
+              showPwaToast(sentCount === 1 ? 'Presensi pending terkirim.' : sentCount + ' presensi pending terkirim.');
+            }
+            return { sent: sentCount, remaining };
+          }
+        }
+
+        function registerServiceWorker() {
+          if (!('serviceWorker' in navigator)) return;
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js', { scope: '/' })
+              .then((reg) => {
+                // Auto-check pembaruan versi aplikasi saat dibuka & saat kembali aktif
+                if (reg.waiting) {
+                  reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                }
+                reg.addEventListener('updatefound', () => {
+                  const newWorker = reg.installing;
+                  if (!newWorker) return;
+                  newWorker.addEventListener('statechange', () => {
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                      newWorker.postMessage({ type: 'SKIP_WAITING' });
+                    }
+                  });
+                });
+                reg.update().catch(() => {});
+                document.addEventListener('visibilitychange', () => {
+                  if (document.visibilityState === 'visible') {
+                    reg.update().catch(() => {});
+                  }
+                });
+                setInterval(() => {
+                  if (navigator.onLine) reg.update().catch(() => {});
+                }, 5 * 60 * 1000);
+              })
+              .catch(() => {});
+          });
+
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (swUpdateReloading) return;
+            // Jangan ganggu jika user sedang mengambil foto
+            if (state.cameraStream) return;
+            swUpdateReloading = true;
+            window.location.reload();
+          });
+        }
+
+        function setupPwaInstallListeners() {
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            syncPwaBarVisibility();
+          });
+
+          window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            syncPwaBarVisibility();
+            showPwaToast('Aplikasi Presensi Nawasena berhasil dipasang.');
+          });
+
+          const btnInstall = $('btn-pwa-install');
+          if (btnInstall) {
+            btnInstall.addEventListener('click', async () => {
+              if (!deferredInstallPrompt) return;
+              try {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+              } catch (_) {}
+              deferredInstallPrompt = null;
+              syncPwaBarVisibility();
+            });
+          }
+
+          const btnIosClose = $('btn-ios-banner-close');
+          if (btnIosClose) {
+            btnIosClose.addEventListener('click', () => {
+              try {
+                localStorage.setItem(IOS_TIP_DISMISSED_KEY, '1');
+              } catch (_) {}
+              syncPwaBarVisibility();
+            });
+          }
+
+          const pendingBadge = $('pending-sync-badge');
+          if (pendingBadge) {
+            pendingBadge.addEventListener('click', () => {
+              if (!navigator.onLine) {
+                showPwaToast('Perangkat sedang offline. Presensi akan otomatis dikirim saat online.');
+                return;
+              }
+              syncQueue();
+            });
+          }
+
+          const btnSyncNow = $('btn-sync-pending-now');
+          if (btnSyncNow) {
+            btnSyncNow.addEventListener('click', () => {
+              if (!navigator.onLine) {
+                showPwaToast('Perangkat sedang offline. Presensi akan otomatis dikirim saat online.');
+                return;
+              }
+              syncQueue();
+            });
+          }
+
+          const btnBaru = $('btn-presensi-baru');
+          if (btnBaru) {
+            btnBaru.addEventListener('click', reopenPresensiForm);
+          }
+
+          syncPwaBarVisibility();
         }
 
         async function submitPresensi() {
@@ -6371,85 +7575,78 @@ function doPost(e) {
 
           const alasanPulang = $('alasan-pulang-cepat').value.trim();
           if (state.presensiMode === 'PULANG' && isBeforeShiftEnd() && !alasanPulang) {
+            updatePulangCepatVisibility(true);
             showAlert(
               'presensi-feedback',
               'error',
               'Karena pulang sebelum jam pulang shift, kolom "Alasan Pulang Cepat" wajib diisi.'
             );
+            $('alasan-pulang-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
             $('alasan-pulang-cepat').focus();
             return;
           }
 
-          const photoDataUrl = state.lastPhotoDataUrl;
+          const waktuPresensi = new Date().toISOString();
+          const jamText = formatWaktuLokalFromISO(waktuPresensi);
+          const jamShort = formatJamFromISO(waktuPresensi);
           const myShift = findShiftForUserDate(state.user.nama, todayYMD());
+          const mapsUrl = 'https://maps.google.com/?q=' + encodeURIComponent(state.gps.lat + ',' + state.gps.lng);
+          const pendingRecord = {
+            id: generatePresensiId(),
+            status: 'pending',
+            nama: state.user.nama,
+            role: state.user.role || '',
+            tipe: state.presensiMode,
+            jenis: state.presensiMode,
+            tanggal: todayYMD(),
+            waktuPresensi: waktuPresensi,
+            shift: myShift.shift || '',
+            jamPulangShift: myShift.end || '',
+            latitude: state.gps.lat,
+            longitude: state.gps.lng,
+            accuracy: Math.round(state.gps.accuracy || 0),
+            jarak: distRound,
+            alasanPulangCepat: alasanPulang,
+            alasan: alasanPulang,
+            keterangan: alasanPulang,
+            foto: state.lastPhotoDataUrl
+          };
+
           const btn = $('btn-kirim-presensi');
           btn.disabled = true;
-          btn.textContent = 'Mengirim laporan...';
+          btn.textContent = 'Menyimpan presensi...';
 
           try {
-            const resp = await apiPost({
-              action: 'addPresensi',
-              nama: state.user.nama,
-              role: state.user.role,
-              tipe: state.presensiMode,
-              jenis: state.presensiMode,
-              tanggal: todayYMD(),
-              shift: myShift.shift || '',
-              jamPulangShift: myShift.end || '',
-              latitude: state.gps.lat,
-              longitude: state.gps.lng,
-              lat: state.gps.lat,
-              lng: state.gps.lng,
-              accuracy: Math.round(state.gps.accuracy || 0),
-              jarak: distRound,
-              alasanPulangCepat: alasanPulang,
-              alasan: alasanPulang,
-              keterangan: alasanPulang,
-              fotoBase64: photoDataUrl
-            }, 45000);
+            // 1. Selalu simpan dulu ke IndexedDB status "pending" (jangan langsung ke Spreadsheet)
+            await idbAddPending(pendingRecord);
+            lastLocalPresensiId = pendingRecord.id;
 
-            const d = resp.data && typeof resp.data === 'object' ? resp.data : resp;
-            const jamNow = new Date();
-            const fallbackJam =
-              String(jamNow.getHours()).padStart(2, '0') + ':' +
-              String(jamNow.getMinutes()).padStart(2, '0');
-            const resJam = pick(d, ['jam', 'jamMasuk', 'jamPulang', 'waktu'], fallbackJam);
-            const resShift = pick(d, ['shift'], myShift.shift || '-');
-            const resStatus = pick(d, ['status', 'statusMasuk', 'statusPulang'], 'Tercatat');
-            const resJarak = pick(d, ['jarak', 'distance'], distRound + 'm');
-            const mapsUrl =
-              safeUrl(pick(d, ['linkMaps', 'mapsUrl', 'maps'])) ||
-              'https://maps.google.com/?q=' + encodeURIComponent(state.gps.lat + ',' + state.gps.lng);
-            const fotoUrl = safeUrl(pick(d, ['linkFoto', 'fotoUrl', 'foto']));
+            // 2. Segera tutup & reset form agar siap dan tidak terkirim dobel
+            resetAndClosePresensiForm();
+            await updatePendingBadge();
 
-            $('res-jenis-info').textContent = 'Laporan presensi ' + state.presensiMode + ' untuk ' + state.user.nama + ' berhasil disimpan.';
-            $('res-jam').textContent = normalizeTimeHHMM(resJam) || String(resJam);
-            $('res-shift').textContent = resShift;
-            $('res-status').textContent = resStatus;
-            $('res-jarak').textContent = String(resJarak).endsWith('m') ? resJarak : resJarak + 'm';
-            $('res-link-maps').href = mapsUrl;
-            const linkFoto = $('res-link-foto');
-            if (fotoUrl) {
-              linkFoto.href = fotoUrl;
-              linkFoto.classList.remove('hidden');
-            } else {
-              linkFoto.href = '#';
-              linkFoto.classList.add('hidden');
-            }
-
-            $('presensi-result-card').classList.remove('hidden');
-            $('alasan-pulang-cepat').value = '';
-            // Reset foto siap kirim agar tidak terkirim dobel
-            state.lastPhotoDataUrl = '';
-            $('camera-preview').classList.add('hidden');
-            showAlert('presensi-feedback', 'success', 'Laporan presensi ' + state.presensiMode + ' berhasil dikirim.');
+            // 3. Tampilkan status awal lokal
+            const pendingMsg = 'Presensi tercatat jam ' + jamText + ', menunggu terkirim';
+            renderPresensiResultCard({
+              sent: false,
+              message: pendingMsg,
+              jamText: jamText,
+              jamDisplay: jamShort,
+              shift: pendingRecord.shift || '-',
+              status: 'Menunggu Terkirim',
+              jarak: distRound + 'm',
+              mapsUrl
+            });
+            showAlert('presensi-feedback', 'info', pendingMsg);
             $('presensi-result-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // 4. Jika online, langsung jalankan syncQueue() agar status berubah jadi "Terkirim"
+            if (navigator.onLine) {
+              await syncQueue();
+            }
           } catch (err) {
-            const msg = err && err.name === 'AbortError'
-              ? 'Waktu upload foto habis (jaringan lambat). Coba tekan "Kirim Laporan Presensi" lagi.'
-              : (err && err.message ? err.message : 'Periksa koneksi internet & izin Drive di Apps Script.');
-            showAlert('presensi-feedback', 'error', 'Gagal mengirim laporan presensi: ' + msg);
-          } finally {
+            const msg = err && err.message ? err.message : 'Gagal menyimpan presensi di perangkat.';
+            showAlert('presensi-feedback', 'error', msg);
             syncPresensiFlowUI();
           }
         }
@@ -6493,19 +7690,162 @@ function doPost(e) {
             .join('');
         }
 
+        function groupConsecutiveDates(dates) {
+          const sorted = Array.from(new Set(dates || [])).filter(Boolean).sort();
+          const ranges = [];
+          for (let i = 0; i < sorted.length; i++) {
+            const cur = sorted[i];
+            if (ranges.length === 0) {
+              ranges.push({ dari: cur, sampai: cur });
+            } else {
+              const last = ranges[ranges.length - 1];
+              if (addDaysYMD(last.sampai, 1) === cur) {
+                last.sampai = cur;
+              } else {
+                ranges.push({ dari: cur, sampai: cur });
+              }
+            }
+          }
+          return ranges;
+        }
+
+        function renderCutiCalendarPicker() {
+          const container = $('cuti-calendar-picker');
+          if (!container) return;
+          const { year, month } = state.cutiCal;
+          const selected = new Set(Array.isArray(state.cutiCal.selectedDates) ? state.cutiCal.selectedDates : []);
+          const today = todayYMD();
+          const daysInMonth = new Date(year, month + 1, 0).getDate();
+          const firstDayJS = new Date(year, month, 1).getDay();
+          const leadingBlanks = (firstDayJS + 6) % 7;
+          const monthPrefix = year + '-' + String(month + 1).padStart(2, '0') + '-';
+
+          const cells = [];
+          for (let b = 0; b < leadingBlanks; b++) {
+            cells.push('<div class="cal-cell empty" aria-hidden="true"></div>');
+          }
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const ymd = monthPrefix + String(d).padStart(2, '0');
+            const dow = new Date(year, month, d).getDay();
+            const isWknd = dow === 0 || dow === 6;
+            const isPicked = selected.has(ymd);
+            const existingCuti = state.user ? findCutiForUserDate(state.user.nama, ymd) : null;
+
+            let cls = 'cal-cell cuti-cal-cell';
+            if (isWknd) cls += ' wknd';
+            if (ymd === today) cls += ' today';
+            if (isPicked) cls += ' is-picked';
+            else if (existingCuti) cls += ' has-cuti';
+
+            const tag = isPicked
+              ? 'Dipilih'
+              : (existingCuti ? 'Cuti' : '');
+
+            cells.push(
+              '<button type="button" class="' + cls + '" data-cuti-ymd="' + esc(ymd) + '" aria-pressed="' + (isPicked ? 'true' : 'false') + '">' +
+                (isPicked ? '<span class="cal-check" aria-hidden="true">✓</span>' : '') +
+                '<span class="cal-day-num tabular">' + d + '</span>' +
+                (tag ? '<span class="cal-tag">' + esc(tag) + '</span>' : '') +
+              '</button>'
+            );
+          }
+
+          const pickedSorted = Array.from(selected).sort();
+          const pickedHtml = pickedSorted.length > 0
+            ? '<div class="cuti-picked-wrap">' +
+                '<div class="cuti-picked-head">' +
+                  '<span class="tabular">' + pickedSorted.length + ' tanggal dipilih</span>' +
+                  '<button type="button" id="btn-cuti-clear-dates" class="btn btn-outline btn-sm-inline" style="min-height:32px;padding:4px 10px;font-size:12px">Bersihkan</button>' +
+                '</div>' +
+                '<div class="cuti-picked-chips">' +
+                  pickedSorted.map((ymd) =>
+                    '<span class="cuti-chip tabular">' +
+                      esc(formatTanggalID(ymd, false)) +
+                      '<button type="button" class="cuti-chip-x" data-cuti-remove="' + esc(ymd) + '" aria-label="Hapus tanggal ' + esc(ymd) + '">×</button>' +
+                    '</span>'
+                  ).join('') +
+                '</div>' +
+              '</div>'
+            : '<p class="helper-text" style="margin:8px 0 0">Ketuk tanggal pada kalender di atas untuk memilih hari cuti (bisa 1 hari atau beberapa hari).</p>';
+
+          container.innerHTML =
+            '<div class="cal-toolbar">' +
+              '<div class="cal-nav-group">' +
+                '<button type="button" class="cal-nav-btn cuti-cal-prev" aria-label="Bulan sebelumnya">◀</button>' +
+                '<div class="cal-month-title">' + esc(BULAN_PANJANG_ID[month] + ' ' + year) + '</div>' +
+                '<button type="button" class="cal-nav-btn cuti-cal-next" aria-label="Bulan berikutnya">▶</button>' +
+              '</div>' +
+              '<button type="button" class="btn btn-outline btn-sm-inline cuti-cal-today">Bulan Ini</button>' +
+            '</div>' +
+            '<div class="cal-weekdays">' +
+              '<div class="cal-weekday">Sen</div>' +
+              '<div class="cal-weekday">Sel</div>' +
+              '<div class="cal-weekday">Rab</div>' +
+              '<div class="cal-weekday">Kam</div>' +
+              '<div class="cal-weekday">Jum</div>' +
+              '<div class="cal-weekday wknd">Sab</div>' +
+              '<div class="cal-weekday wknd">Min</div>' +
+            '</div>' +
+            '<div class="cal-grid">' + cells.join('') + '</div>' +
+            pickedHtml;
+
+          container.querySelector('.cuti-cal-prev').addEventListener('click', () => {
+            state.cutiCal.month--;
+            if (state.cutiCal.month < 0) {
+              state.cutiCal.month = 11;
+              state.cutiCal.year--;
+            }
+            renderCutiCalendarPicker();
+          });
+          container.querySelector('.cuti-cal-next').addEventListener('click', () => {
+            state.cutiCal.month++;
+            if (state.cutiCal.month > 11) {
+              state.cutiCal.month = 0;
+              state.cutiCal.year++;
+            }
+            renderCutiCalendarPicker();
+          });
+          container.querySelector('.cuti-cal-today').addEventListener('click', () => {
+            const now = new Date();
+            state.cutiCal.year = now.getFullYear();
+            state.cutiCal.month = now.getMonth();
+            renderCutiCalendarPicker();
+          });
+          container.querySelectorAll('[data-cuti-ymd]').forEach((cell) => {
+            cell.addEventListener('click', () => {
+              const ymd = cell.dataset.cutiYmd;
+              const set = new Set(state.cutiCal.selectedDates);
+              if (set.has(ymd)) set.delete(ymd);
+              else set.add(ymd);
+              state.cutiCal.selectedDates = Array.from(set).sort();
+              renderCutiCalendarPicker();
+            });
+          });
+          container.querySelectorAll('[data-cuti-remove]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.dataset.cutiRemove;
+              state.cutiCal.selectedDates = state.cutiCal.selectedDates.filter((d) => d !== target);
+              renderCutiCalendarPicker();
+            });
+          });
+          const clearBtn = $('btn-cuti-clear-dates');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              state.cutiCal.selectedDates = [];
+              renderCutiCalendarPicker();
+            });
+          }
+        }
+
         async function submitCuti(e) {
           e.preventDefault();
           if (!state.user) return;
-          const dari = $('cuti-dari').value;
-          const sampai = $('cuti-sampai').value;
+          const selectedDates = Array.from(new Set(state.cutiCal.selectedDates || [])).sort();
           const keterangan = $('cuti-keterangan').value.trim();
 
-          if (!dari || !sampai) {
-            showAlert('cuti-feedback', 'error', 'Tanggal mulai dan tanggal selesai wajib diisi.');
-            return;
-          }
-          if (sampai < dari) {
-            showAlert('cuti-feedback', 'error', 'Tanggal "Sampai Tanggal" tidak boleh sebelum "Dari Tanggal".');
+          if (selectedDates.length === 0) {
+            showAlert('cuti-feedback', 'error', 'Pilih minimal 1 tanggal cuti pada kalender terlebih dahulu.');
             return;
           }
           if (!keterangan) {
@@ -6514,24 +7854,34 @@ function doPost(e) {
             return;
           }
 
+          const ranges = groupConsecutiveDates(selectedDates);
           const btn = $('btn-kirim-cuti');
           btn.disabled = true;
           btn.textContent = 'Mengirim...';
           showAlert('cuti-feedback', '', '');
 
           try {
-            await apiPost({
-              action: 'addCuti',
-              nama: state.user.nama,
-              dari,
-              sampai,
-              dariTanggal: dari,
-              sampaiTanggal: sampai,
-              keterangan
-            });
+            for (let i = 0; i < ranges.length; i++) {
+              const { dari, sampai } = ranges[i];
+              await apiPost({
+                action: 'addCuti',
+                nama: state.user.nama,
+                dari,
+                sampai,
+                dariTanggal: dari,
+                sampaiTanggal: sampai,
+                keterangan
+              });
+            }
+            state.cutiCal.selectedDates = [];
             $('cuti-keterangan').value = '';
-            showAlert('cuti-feedback', 'success', 'Pengajuan cuti berhasil dikirim dan menunggu persetujuan Admin.');
+            showAlert(
+              'cuti-feedback',
+              'success',
+              'Pengajuan cuti untuk ' + selectedDates.length + ' tanggal berhasil dikirim dan menunggu persetujuan Admin.'
+            );
             state.sheets.cuti = await loadSheetData('Cuti').catch(() => state.sheets.cuti);
+            renderCutiCalendarPicker();
             renderRiwayatCuti();
             if (state.adminUnlocked) renderApproveCuti();
           } catch (err) {
@@ -6598,6 +7948,7 @@ function doPost(e) {
                       '</div>' +
                       '<div class="list-item-sub tabular">' +
                         esc(info.shift) + ' · ' + esc(isLibur ? 'Tidak wajib presensi' : info.label) +
+                        (info.isDefault ? ' · Otomatis' : '') +
                       '</div>' +
                     '</div>' +
                     '<span class="status-text ' + badgeClass + '">' + esc(isLibur ? 'Libur' : info.start + '-' + info.end) + '</span>' +
@@ -6749,7 +8100,7 @@ function doPost(e) {
               '<h3 class="cal-detail-title tabular">' + esc(formatTanggalID(selYMD, true)) + '</h3>' +
               '<div class="cal-detail-row">' +
                 '<span>Shift</span>' +
-                '<strong class="tabular">' + esc(selShift.hasRecord ? selShift.shift + (selShift.shift === 'Libur' ? '' : ' (' + selShift.label + ')') : 'Belum ada jadwal') + '</strong>' +
+                '<strong class="tabular">' + esc(selShift.hasRecord ? selShift.shift + (selShift.shift === 'Libur' ? '' : ' (' + selShift.label + ')') + (selShift.isDefault ? ' · Otomatis' : '') : 'Belum ada jadwal') + '</strong>' +
               '</div>';
 
           if (selPres) {
@@ -7163,8 +8514,8 @@ function doPost(e) {
                             '<input type="tel" class="input tabular edit-emp-hp" value="' + esc(emp.noHp || '') + '" placeholder="08xxxxxxxxxx" />' +
                           '</div>' +
                           '<div class="field" style="grid-column: 1 / -1">' +
-                            '<label class="field-label">Password Baru (Opsional)</label>' +
-                            '<input type="password" class="input edit-emp-password" autocomplete="new-password" placeholder="Kosongkan jika password tidak diubah" />' +
+                            '<label class="field-label">Password Baru Angka (Opsional)</label>' +
+                            '<input type="password" inputmode="numeric" pattern="[0-9]*" data-numeric-only="true" class="input tabular edit-emp-password" autocomplete="new-password" placeholder="Angka, kosongkan jika tidak diubah" />' +
                           '</div>' +
                         '</div>' +
                         '<div class="action-pair">' +
@@ -7255,8 +8606,8 @@ function doPost(e) {
             $('add-emp-nama').focus();
             return;
           }
-          if (rawPw && rawPw.length < 4) {
-            showAlert('admin-pegawai-feedback', 'error', 'Password pegawai minimal 4 karakter (atau kosongkan untuk 123456).');
+          if (rawPw && !/^\d{4,}$/.test(rawPw)) {
+            showAlert('admin-pegawai-feedback', 'error', 'Password pegawai harus berupa angka (minimal 4 angka, atau kosongkan untuk 123456).');
             $('add-emp-password').focus();
             return;
           }
@@ -7330,8 +8681,8 @@ function doPost(e) {
             showAlert('admin-pegawai-feedback', 'error', 'Nama pegawai tidak boleh kosong.');
             return;
           }
-          if (newPw && newPw.length < 4) {
-            showAlert('admin-pegawai-feedback', 'error', 'Password baru minimal 4 karakter (atau kosongkan jika tidak diubah).');
+          if (newPw && !/^\d{4,}$/.test(newPw)) {
+            showAlert('admin-pegawai-feedback', 'error', 'Password baru harus berupa angka (minimal 4 angka, atau kosongkan jika tidak diubah).');
             return;
           }
           const dup = state.employees.findIndex(
@@ -7461,25 +8812,119 @@ function doPost(e) {
           btn.disabled = true;
           btn.textContent = 'Memuat...';
           try {
-            localStorage.removeItem(EMP_STORAGE_KEY);
-          } catch (_) {}
-          await loadEmployees(true);
-          btn.disabled = false;
-          btn.textContent = 'Sinkron Server';
-          showAlert('admin-pegawai-feedback', 'info', 'Daftar pegawai disinkronkan ulang dari Sheet Karyawan server (' + state.employees.length + ' orang).');
+            const res = await loadEmployees(true);
+            if (res && res.ok) {
+              showAlert('admin-pegawai-feedback', 'success', 'Berhasil menarik ' + res.count + ' pegawai langsung dari Sheet Karyawan.');
+            } else {
+              const detail = res && res.error ? ' (' + res.error + ')' : '';
+              showAlert('admin-pegawai-feedback', 'warning', 'Belum bisa menarik data dari Sheet Karyawan' + detail + '. Menampilkan daftar cadangan (' + state.employees.length + ' orang).');
+            }
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Muat Ulang dari Sheet';
+          }
         }
 
         // ============================================================
         // MENU 4A: ADMIN - ATUR JADWAL PER PEGAWAI (KALENDER & BULK)
         // ============================================================
+        function renderShiftJamForm() {
+          const sj = state.shiftJam || DEFAULT_SHIFT_JAM;
+          const setVal = (id, v) => { const el = $(id); if (el) el.value = v || ''; };
+          setVal('sj-admin-start', (sj['Administrasi'] || DEFAULT_SHIFT_JAM['Administrasi']).start);
+          setVal('sj-admin-end', (sj['Administrasi'] || DEFAULT_SHIFT_JAM['Administrasi']).end);
+          setVal('sj-admin-sat', (sj['Administrasi'] || DEFAULT_SHIFT_JAM['Administrasi']).satEnd);
+          setVal('sj-umum-start', (sj['Staf Bag. Umum'] || DEFAULT_SHIFT_JAM['Staf Bag. Umum']).start);
+          setVal('sj-umum-end', (sj['Staf Bag. Umum'] || DEFAULT_SHIFT_JAM['Staf Bag. Umum']).end);
+          setVal('sj-konselor-start', (sj['Konselor Aktif'] || DEFAULT_SHIFT_JAM['Konselor Aktif']).start);
+          setVal('sj-konselor-end', (sj['Konselor Aktif'] || DEFAULT_SHIFT_JAM['Konselor Aktif']).end);
+          setVal('sj-pm-start', (sj['Program Manager'] || DEFAULT_SHIFT_JAM['Program Manager']).start);
+          setVal('sj-pm-end', (sj['Program Manager'] || DEFAULT_SHIFT_JAM['Program Manager']).end);
+          setVal('sj-mod-start', (sj['Konselor (MOD)'] || DEFAULT_SHIFT_JAM['Konselor (MOD)']).start);
+          setVal('sj-mod-end', (sj['Konselor (MOD)'] || DEFAULT_SHIFT_JAM['Konselor (MOD)']).end);
+        }
+
+        async function handleSaveShiftJam(e) {
+          e.preventDefault();
+          const readTime = (id) => {
+            const el = $(id);
+            return el ? String(el.value || '').trim() : '';
+          };
+          const next = {
+            'Administrasi': { start: readTime('sj-admin-start'), end: readTime('sj-admin-end'), satEnd: readTime('sj-admin-sat') },
+            'Staf Bag. Umum': { start: readTime('sj-umum-start'), end: readTime('sj-umum-end') },
+            'Konselor Aktif': { start: readTime('sj-konselor-start'), end: readTime('sj-konselor-end') },
+            'Program Manager': { start: readTime('sj-pm-start'), end: readTime('sj-pm-end') },
+            'Konselor (MOD)': { start: readTime('sj-mod-start'), end: readTime('sj-mod-end') }
+          };
+          const allTimes = [
+            next['Administrasi'].start, next['Administrasi'].end, next['Administrasi'].satEnd,
+            next['Staf Bag. Umum'].start, next['Staf Bag. Umum'].end,
+            next['Konselor Aktif'].start, next['Konselor Aktif'].end,
+            next['Program Manager'].start, next['Program Manager'].end,
+            next['Konselor (MOD)'].start, next['Konselor (MOD)'].end
+          ];
+          if (allTimes.some((t) => !/^\d{2}:\d{2}$/.test(t))) {
+            showAlert('shift-jam-feedback', 'error', 'Pastikan seluruh kolom jam masuk dan jam pulang terisi dengan format HH:MM.');
+            return;
+          }
+
+          const btn = $('btn-save-shift-jam');
+          if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+          state.shiftJam = sanitizeShiftJamMap(next);
+          saveLocalShiftJam(state.shiftJam);
+          populateEmployeeSelects();
+          updateGreetingAndShift();
+          renderJadwalSaya();
+          if (state.activeAdminTab === 'kalender') renderAdminKalender();
+
+          try {
+            await apiPost({
+              action: 'setConfig',
+              shiftJam: JSON.stringify(state.shiftJam),
+              admin: state.user ? state.user.nama : 'Admin'
+            });
+            showAlert('shift-jam-feedback', 'success', 'Pengaturan jam masuk & pulang berhasil disimpan dan disinkronkan ke server.');
+          } catch (_) {
+            showAlert('shift-jam-feedback', 'info', 'Pengaturan jam masuk & pulang tersimpan di perangkat ini. Untuk sinkron semua HP, perbarui Code.gs terbaru lalu Deploy Versi Baru.');
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = 'Simpan Jam Masuk & Pulang'; }
+          }
+        }
+
+        async function handleResetShiftJam() {
+          state.shiftJam = cloneDefaultShiftJam();
+          saveLocalShiftJam(state.shiftJam);
+          renderShiftJamForm();
+          populateEmployeeSelects();
+          updateGreetingAndShift();
+          renderJadwalSaya();
+          if (state.activeAdminTab === 'kalender') renderAdminKalender();
+          try {
+            await apiPost({
+              action: 'setConfig',
+              shiftJam: JSON.stringify(state.shiftJam),
+              admin: state.user ? state.user.nama : 'Admin'
+            });
+            showAlert('shift-jam-feedback', 'success', 'Jam masuk & pulang dikembalikan ke default dan disinkronkan ke server.');
+          } catch (_) {
+            showAlert('shift-jam-feedback', 'info', 'Jam masuk & pulang dikembalikan ke default di perangkat ini.');
+          }
+        }
+
         function setAJMode(mode) {
           state.ajMode = mode;
           const isCal = mode === 'calendar';
+          const isBulk = mode === 'bulk';
+          const isJam = mode === 'jam';
           $('aj-mode-cal').classList.toggle('active', isCal);
-          $('aj-mode-bulk').classList.toggle('active', !isCal);
+          $('aj-mode-bulk').classList.toggle('active', isBulk);
+          $('aj-mode-jam').classList.toggle('active', isJam);
           $('aj-panel-cal').classList.toggle('hidden', !isCal);
-          $('aj-panel-bulk').classList.toggle('hidden', isCal);
+          $('aj-panel-bulk').classList.toggle('hidden', !isBulk);
+          $('aj-panel-jam').classList.toggle('hidden', !isJam);
           if (isCal) renderAturJadwalKalender();
+          if (isJam) renderShiftJamForm();
         }
 
         function getEmpJadwalDrafts(nama) {
@@ -7550,7 +8995,9 @@ function doPost(e) {
             const isWknd = dow === 0 || dow === 6;
             const hasDraft = empDrafts[ymd] !== undefined;
             const serverInfo = findShiftForUserDate(nama, ymd);
-            const activeShift = hasDraft ? empDrafts[ymd] : (serverInfo.hasRecord ? serverInfo.shift : '');
+            const activeShift = hasDraft ? empDrafts[ymd] : serverInfo.shift;
+            const isAutoSundayLibur = !hasDraft && serverInfo.source === 'Otomatis (Minggu)';
+            const isAuto = !hasDraft && Boolean(serverInfo.isDefault);
             const activeSched = activeShift ? getShiftSchedule(activeShift, ymd) : null;
             const isMultiPicked = multiMode && selSet.has(ymd);
 
@@ -7560,13 +9007,19 @@ function doPost(e) {
             if (!multiMode && ymd === selYMD) cls += ' selected';
             if (isMultiPicked) cls += ' is-multi-selected';
             if (hasDraft) cls += ' is-dirty';
+            if (isAuto) cls += ' is-auto';
+            if (isAutoSundayLibur) cls += ' is-sunday-auto';
 
             if (activeShift) {
               cls += ' ' + shiftCalendarClass(activeShift);
             }
 
-            const tagMain = activeShift ? shortShiftLabel(activeShift) + (hasDraft ? '*' : '') : '+';
-            const tagSub = activeSched && activeShift !== 'Libur' ? activeSched.start + '-' + activeSched.end : '';
+            const tagMain = activeShift
+              ? shortShiftLabel(activeShift) + (hasDraft ? '*' : '')
+              : '+';
+            const tagSub = activeSched && activeShift !== 'Libur'
+              ? activeSched.start + '-' + activeSched.end
+              : (isAutoSundayLibur ? 'Minggu' : '');
 
             cells.push(
               '<button type="button" class="' + cls + '" data-aj-ymd="' + esc(ymd) + '">' +
@@ -7583,7 +9036,7 @@ function doPost(e) {
           const primaryYMD = targetDates[0] || selYMD;
           const selHasDraft = empDrafts[primaryYMD] !== undefined;
           const selServer = findShiftForUserDate(nama, primaryYMD);
-          const selCurrentShift = selHasDraft ? empDrafts[primaryYMD] : (selServer.hasRecord ? selServer.shift : '');
+          const selCurrentShift = selHasDraft ? empDrafts[primaryYMD] : selServer.shift;
           const selCurrentSched = selCurrentShift ? getShiftSchedule(selCurrentShift, primaryYMD) : null;
 
           // Ringkasan semua draft lintas pegawai sebelum Simpan Final
@@ -7610,25 +9063,32 @@ function doPost(e) {
             commonShift = selCurrentShift;
           }
 
-          const shiftButtonsHtml = SHIFT_OPTIONS.map((opt) => {
-            const sched = getShiftSchedule(opt, primaryYMD);
-            const isSel = opt === commonShift;
-            let selClass = '';
-            if (isSel) {
-              if (opt === 'Libur') selClass = ' selected-libur';
-              else if (opt === 'Konselor (MOD)') selClass = ' selected';
-              else if (opt === 'Program Manager') selClass = ' selected-pm';
-              else selClass = ' selected-green';
-            }
-            return (
-              '<button type="button" class="shift-pick-btn' + selClass + '" data-pick-shift="' + esc(opt) + '">' +
-                '<strong>' + esc(opt) + '</strong>' +
-                '<small class="tabular">' + esc(opt === 'Libur' ? 'Tidak wajib presensi (Merah)' : sched.label) + '</small>' +
-              '</button>'
-            );
-          }).join('');
+          const modAllowed = isModEligibleEmployee(emp);
+          const baseBagianShift = normalizeBagianKey(emp);
+          const baseDefaultForPrimary = defaultShiftForEmployee(emp, primaryYMD);
+          const baseDefaultSched = getShiftSchedule(baseDefaultForPrimary, primaryYMD);
+          const modSched = getShiftSchedule('Konselor (MOD)', primaryYMD);
+          const liburSelected = commonShift === 'Libur';
+          const modSelected = commonShift === 'Konselor (MOD)';
 
-          const defaultApplyShift = commonShift || defaultShiftForEmployee(emp);
+          const shiftButtonsHtml =
+            '<button type="button" class="shift-pick-btn' + (liburSelected ? ' selected-libur' : '') + '" data-pick-shift="Libur">' +
+              '<strong>Libur</strong>' +
+              '<small class="tabular">Tidak wajib presensi (Merah)</small>' +
+            '</button>' +
+            (modAllowed
+              ? '<button type="button" class="shift-pick-btn' + (modSelected ? ' selected' : '') + '" data-pick-shift="Konselor (MOD)">' +
+                  '<strong>MOD</strong>' +
+                  '<small class="tabular">' + esc(modSched.label) + ' (Ungu)</small>' +
+                '</button>'
+              : '');
+
+          const canResetToDefault = multiMode
+            ? targetDates.length > 0
+            : (selHasDraft || selCurrentShift === 'Libur' || selCurrentShift === 'Konselor (MOD)');
+          const resetLabel = multiMode
+            ? 'Kembalikan ' + targetDates.length + ' Tanggal ke Masuk (' + baseBagianShift + ')'
+            : 'Kembalikan ke ' + (baseDefaultForPrimary === 'Libur' ? 'Libur Otomatis (Minggu)' : 'Masuk (' + baseDefaultForPrimary + ' · ' + baseDefaultSched.start + '-' + baseDefaultSched.end + ')');
 
           const previewDatesText = multiMode
             ? (targetDates.length === 0
@@ -7708,14 +9168,16 @@ function doPost(e) {
                   : '') +
               '</div>' +
               '<p class="helper-text" style="margin:0 0 8px">' +
-                'Pegawai: <strong>' + esc(nama) + '</strong> · ' +
+                'Pegawai: <strong>' + esc(nama) + '</strong> (' + esc(baseBagianShift) + ') · ' +
                 (multiMode
                   ? esc(previewDatesText)
-                  : 'Pilih bagian/shift di bawah untuk dimasukkan ke draft.') +
+                  : (modAllowed
+                      ? 'Jam masuk/pulang otomatis sesuai bagian. Pilih <strong>Libur</strong> atau <strong>MOD</strong> di bawah bila ada perubahan.'
+                      : 'Jam masuk/pulang otomatis sesuai bagian. Pilih <strong>Libur</strong> di bawah bila ada hari libur.')) +
               '</p>' +
-              '<div class="shift-pick-grid">' + shiftButtonsHtml + '</div>' +
-              (!multiMode
-                ? '<button type="button" id="btn-aj-fill-weekday" class="btn btn-outline-purple">Masukkan "' + esc(shortShiftLabel(defaultApplyShift)) + '" Sen-Jum ke Draft</button>'
+              '<div class="shift-pick-grid ' + (modAllowed ? 'cols-2' : 'cols-1') + '">' + shiftButtonsHtml + '</div>' +
+              (canResetToDefault
+                ? '<button type="button" id="btn-aj-reset-default" class="btn btn-outline-purple">' + esc(resetLabel) + '</button>'
                 : '') +
             '</div>' +
             finalBarHtml;
@@ -7812,18 +9274,24 @@ function doPost(e) {
             });
           });
 
-          const fillBtn = $('btn-aj-fill-weekday');
-          if (fillBtn) {
-            fillBtn.addEventListener('click', () => {
-              const fillShift = empDrafts[selYMD] || selCurrentShift || defaultShiftForEmployee(emp);
-              for (let d = 1; d <= daysInMonth; d++) {
-                const dow = new Date(year, month, d).getDay();
-                if (dow >= 1 && dow <= 5) {
-                  const ymd = monthPrefix + String(d).padStart(2, '0');
-                  setEmpJadwalDraft(nama, ymd, fillShift);
+          const resetBtn = $('btn-aj-reset-default');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              if (state.jadwalCal.multiMode) {
+                const list = state.jadwalCal.selectedDates;
+                if (!list.length) {
+                  showAlert('admin-jadwal-feedback', 'warning', 'Pilih minimal 1 tanggal di kalender terlebih dahulu.');
+                  return;
                 }
+                list.forEach((ymd) => {
+                  setEmpJadwalDraft(nama, ymd, defaultShiftForEmployee(emp, ymd));
+                });
+                showAlert('admin-jadwal-feedback', 'info', list.length + ' tanggal untuk ' + nama + ' dikembalikan ke jadwal sesuai bagian (' + baseBagianShift + '). Tekan "Simpan Final" jika sudah selesai.');
+              } else {
+                const targetShift = defaultShiftForEmployee(emp, selYMD);
+                setEmpJadwalDraft(nama, selYMD, targetShift);
+                showAlert('admin-jadwal-feedback', 'info', formatTanggalID(selYMD, true) + ' untuk ' + nama + ' dikembalikan ke "' + targetShift + '". Tekan "Simpan Final" jika sudah selesai.');
               }
-              showAlert('admin-jadwal-feedback', 'info', 'Draft "' + fillShift + '" diterapkan ke Senin–Jumat bulan ini untuk ' + nama + '. Belum dikirim — tekan "Simpan Final" jika semua sudah selesai.');
               renderAturJadwalKalender();
             });
           }
@@ -7934,9 +9402,7 @@ function doPost(e) {
           state.adminJadwalDraft = {};
           state.employees.forEach((emp) => {
             const existing = findShiftForUserDate(emp.nama, tgl);
-            state.adminJadwalDraft[emp.nama] = existing.hasRecord
-              ? existing.shift
-              : defaultShiftForEmployee(emp);
+            state.adminJadwalDraft[emp.nama] = existing.shift || defaultShiftForEmployee(emp, tgl);
           });
 
           renderAdminJadwalEditor(tgl);
@@ -7949,14 +9415,27 @@ function doPost(e) {
           const cardsWrap = $('admin-jadwal-cards');
           const tbody = $('admin-jadwal-tbody');
 
-          const shiftOptionsHtml = (selected) =>
-            SHIFT_OPTIONS.map(
-              (s) => '<option value="' + esc(s) + '"' + (s === selected ? ' selected' : '') + '>' + esc(s) + '</option>'
+          const shiftOptionsForEmp = (emp, selected) => {
+            const baseShift = defaultShiftForEmployee(emp, tgl);
+            const opts = [];
+            if (baseShift !== 'Libur') {
+              opts.push({ value: baseShift, label: 'Masuk (' + baseShift + ')' });
+            }
+            opts.push({ value: 'Libur', label: 'Libur' });
+            if (isModEligibleEmployee(emp) || selected === 'Konselor (MOD)') {
+              opts.push({ value: 'Konselor (MOD)', label: 'MOD' });
+            }
+            if (selected && !opts.some((o) => o.value === selected)) {
+              opts.unshift({ value: selected, label: selected });
+            }
+            return opts.map(
+              (o) => '<option value="' + esc(o.value) + '"' + (o.value === selected ? ' selected' : '') + '>' + esc(o.label) + '</option>'
             ).join('');
+          };
 
           cardsWrap.innerHTML = state.employees
             .map((emp, idx) => {
-              const selShift = state.adminJadwalDraft[emp.nama] || defaultShiftForEmployee(emp);
+              const selShift = state.adminJadwalDraft[emp.nama] || defaultShiftForEmployee(emp, tgl);
               const sched = getShiftSchedule(selShift, tgl);
               return (
                 '<div class="jadwal-card">' +
@@ -7965,7 +9444,7 @@ function doPost(e) {
                     '<span style="font-size:12.5px;color:var(--text-muted);font-weight:700">' + esc(emp.bagian) + '</span>' +
                   '</div>' +
                   '<select class="select admin-shift-select" data-nama="' + esc(emp.nama) + '" data-idx="' + idx + '">' +
-                    shiftOptionsHtml(selShift) +
+                    shiftOptionsForEmp(emp, selShift) +
                   '</select>' +
                   '<div class="jadwal-card-hours tabular" data-hours-for="' + idx + '">' + esc(sched.label) + '</div>' +
                 '</div>'
@@ -7975,7 +9454,7 @@ function doPost(e) {
 
           tbody.innerHTML = state.employees
             .map((emp, idx) => {
-              const selShift = state.adminJadwalDraft[emp.nama] || defaultShiftForEmployee(emp);
+              const selShift = state.adminJadwalDraft[emp.nama] || defaultShiftForEmployee(emp, tgl);
               const sched = getShiftSchedule(selShift, tgl);
               return (
                 '<tr>' +
@@ -7984,7 +9463,7 @@ function doPost(e) {
                   '<td>' + esc(emp.bagian) + '</td>' +
                   '<td>' +
                     '<select class="select admin-shift-select" style="min-height:46px" data-nama="' + esc(emp.nama) + '" data-idx="' + idx + '">' +
-                      shiftOptionsHtml(selShift) +
+                      shiftOptionsForEmp(emp, selShift) +
                     '</select>' +
                   '</td>' +
                   '<td class="tabular" data-hours-for="' + idx + '" style="font-weight:700;color:var(--purple);white-space:nowrap">' +
@@ -8022,7 +9501,7 @@ function doPost(e) {
           const list = state.employees.map((emp) => ({
             tanggal: tgl,
             nama: emp.nama,
-            shift: state.adminJadwalDraft[emp.nama] || defaultShiftForEmployee(emp)
+            shift: state.adminJadwalDraft[emp.nama] || defaultShiftForEmployee(emp, tgl)
           }));
 
           const btn = $('btn-simpan-jadwal');
@@ -8096,7 +9575,7 @@ function doPost(e) {
           const catatan = $('mod-catatan').value.trim();
 
           if (!tanggal || !nama) {
-            showAlert('admin-mod-feedback', 'error', 'Pilih tanggal MOD dan 1 Konselor.');
+            showAlert('admin-mod-feedback', 'error', 'Pilih tanggal MOD dan 1 Konselor / Program Manager.');
             return;
           }
 
@@ -8402,6 +9881,16 @@ function doPost(e) {
             });
           });
 
+          // Batasi semua input password agar hanya menerima angka
+          document.addEventListener('input', (e) => {
+            const el = e.target;
+            if (!el || !el.dataset || el.dataset.numericOnly !== 'true') return;
+            const cleaned = String(el.value || '').replace(/\D+/g, '');
+            if (cleaned !== el.value) {
+              el.value = cleaned;
+            }
+          });
+
           // Ubah password pribadi (semua pegawai)
           $('btn-toggle-my-pw').addEventListener('click', () => {
             const panel = $('panel-ubah-password');
@@ -8459,6 +9948,7 @@ function doPost(e) {
           $('btn-test-api').addEventListener('click', testApiConnection);
           $('btn-save-api-url').addEventListener('click', handleSaveApiUrl);
           $('btn-reset-api-url').addEventListener('click', handleResetApiUrl);
+          $('btn-pull-all-sheets').addEventListener('click', () => pullAllSpreadsheetData('api-conn-feedback', $('btn-pull-all-sheets')));
 
           $('btn-copy-gs').addEventListener('click', async () => {
             const box = $('gs-code-box');
@@ -8534,9 +10024,12 @@ function doPost(e) {
             btn.textContent = 'Muat Ulang';
           });
 
-          // Admin A: Jadwal (Kalender Per Pegawai & Bulk)
+          // Admin A: Jadwal (Kalender Per Pegawai, Bulk, & Jam Masuk/Pulang)
           $('aj-mode-cal').addEventListener('click', () => setAJMode('calendar'));
           $('aj-mode-bulk').addEventListener('click', () => setAJMode('bulk'));
+          $('aj-mode-jam').addEventListener('click', () => setAJMode('jam'));
+          $('form-shift-jam').addEventListener('submit', handleSaveShiftJam);
+          $('btn-reset-shift-jam').addEventListener('click', handleResetShiftJam);
           $('aj-cal-nama').addEventListener('change', (e) => {
             state.jadwalCal.nama = e.target.value;
             state.jadwalCal.selectedDates = [];
@@ -8639,12 +10132,18 @@ function doPost(e) {
           });
 
           window.addEventListener('beforeunload', stopCamera);
+          window.addEventListener('online', () => {
+            syncQueue();
+          });
         }
 
         async function init() {
           loadLocalLocationConfig();
+          loadLocalShiftJam();
           populateEmployeeSelects();
           bindEvents();
+          setupPwaInstallListeners();
+          registerServiceWorker();
           updateConfigUI();
 
           // Muat sesi tersimpan jika ada
@@ -8658,6 +10157,18 @@ function doPost(e) {
               }
             }
           } catch (_) {}
+
+          // Muat badge pending & jalankan syncQueue saat aplikasi dibuka
+          await updatePendingBadge();
+          syncQueue();
+
+          // Coba kirim ulang setiap 30 detik jika masih ada pending
+          if (syncIntervalHandle) clearInterval(syncIntervalHandle);
+          syncIntervalHandle = setInterval(() => {
+            if (pendingCountCache > 0 && navigator.onLine) {
+              syncQueue();
+            }
+          }, 30000);
 
           // Sinkronisasi config & data karyawan di latar belakang
           await Promise.all([loadConfig(), loadEmployees()]);
