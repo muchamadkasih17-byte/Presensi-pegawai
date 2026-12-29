@@ -2773,6 +2773,7 @@ function onOpen() {
       .createMenu('Presensi Nawasena')
       .addItem('Setup 6 Sheet &amp; Perindah Tampilan', 'setup6Sheet')
       .addItem('Perbaiki Koordinat Config', 'repairConfigCoords')
+      .addItem('Tes Akses Folder Drive', 'tesIzinDrive')
       .addItem('Perbarui Tampilan Jadwal', 'rebuildJadwalSekarang')
       .addItem('Tampilkan Jadwal Bulan Ini', 'rebuildJadwalBulanIni')
       .addItem('Pilih Bulan &amp; Tahun...', 'promptRebuildJadwalBulan')
@@ -3897,15 +3898,95 @@ function renameEmployeeAcrossSchedules(oldNamaLower, newNama) {
 // ============================================================
 // DRIVE &amp; SHIFT HELPERS
 // ============================================================
+function extractDriveId(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/\/folders\/([a-zA-Z0-9_-]{10,})/) || s.match(/[?&amp;]id=([a-zA-Z0-9_-]{10,})/);
+  return m ? m[1] : s;
+}
+
+function checkDriveAccess() {
+  const cfg = getConfigMap();
+  const res = { ok: true, masuk: null, pulang: null, error: '' };
+  try {
+    const fMasukId = extractDriveId(cfg.FOLDER_MASUK_ID);
+    const fMasuk = DriveApp.getFolderById(fMasukId);
+    res.masuk = fMasuk.getName();
+  } catch (err) {
+    res.ok = false;
+    res.error = 'Folder Masuk gagal diakses: ' + err.message;
+  }
+  try {
+    const fPulangId = extractDriveId(cfg.FOLDER_PULANG_ID);
+    const fPulang = DriveApp.getFolderById(fPulangId);
+    res.pulang = fPulang.getName();
+  } catch (err) {
+    res.ok = false;
+    res.error = (res.error ? res.error + ' | ' : '') + 'Folder Pulang gagal diakses: ' + err.message;
+  }
+  return res;
+}
+
+function tesIzinDrive() {
+  const r = checkDriveAccess();
+  try {
+    if (r.ok) {
+      SpreadsheetApp.getUi().alert('Akses Google Drive OK!\n- Folder Masuk: ' + r.masuk + '\n- Folder Pulang: ' + r.pulang);
+    } else {
+      SpreadsheetApp.getUi().alert('Akses Google Drive bermasalah:\n' + r.error + '\n\nPastikan ID Folder benar dan akun Google ini memiliki akses Editor ke kedua folder tersebut.');
+    }
+  } catch (err) {}
+  return r;
+}
+
 function savePhotoToDrive(base64Str, folderId, filename) {
-  if (!base64Str) return '';
-  const parts = String(base64Str).split(',');
-  const mimeMatch = parts[0].match(/data:(.*?);base64/);
+  if (!base64Str) {
+    throw new Error('Data foto kosong. Silakan ambil ulang foto selfie.');
+  }
+  const cleanFolderId = extractDriveId(folderId);
+  if (!cleanFolderId) {
+    throw new Error('ID Folder Google Drive belum diatur di sheet Config.');
+  }
+  const str = String(base64Str).trim();
+  const parts = str.split(',');
+  const mimeMatch = parts[0].match(/data:(.*?);base64/i);
   const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-  const raw = parts.length &gt; 1 ? parts[1] : parts[0];
-  const blob = Utilities.newBlob(Utilities.base64Decode(raw), mime, filename);
-  const file = DriveApp.getFolderById(folderId).createFile(blob);
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  const raw = (parts.length &gt; 1 ? parts[1] : parts[0]).replace(/\s+/g, '');
+  if (!raw || raw.length &lt; 100) {
+    throw new Error('Format foto tidak valid. Silakan ambil ulang foto selfie.');
+  }
+
+  let bytes;
+  try {
+    bytes = Utilities.base64Decode(raw);
+  } catch (err) {
+    throw new Error('Gagal membaca data foto (base64): ' + err.message);
+  }
+
+  let folder;
+  try {
+    folder = DriveApp.getFolderById(cleanFolderId);
+  } catch (err) {
+    const em = String(err &amp;&amp; err.message ? err.message : '');
+    if (em.toLowerCase().includes('permission')) {
+      throw new Error('Izin Google Drive belum aktif. Buka Apps Script → pilih fungsi tesIzinDrive → klik Run → Izinkan akses Drive, lalu Deploy Versi Baru.');
+    }
+    throw new Error('Folder Drive tidak ditemukan/tidak dapat diakses (ID: ' + cleanFolderId + '). Pastikan akun script punya akses Editor.');
+  }
+
+  const blob = Utilities.newBlob(bytes, mime, filename);
+  let file;
+  try {
+    file = folder.createFile(blob);
+  } catch (err) {
+    throw new Error('Gagal menyimpan foto ke Google Drive: ' + err.message);
+  }
+
+  // Jangan gagalkan upload jika domain Workspace membatasi setSharing
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (err) {}
+
   return file.getUrl();
 }
 
@@ -3962,6 +4043,9 @@ function doGet(e) {
         folderMasuk: 'https://drive.google.com/drive/folders/' + cfg.FOLDER_MASUK_ID,
         folderPulang: 'https://drive.google.com/drive/folders/' + cfg.FOLDER_PULANG_ID
       });
+    }
+    if (params.action === 'testDrive') {
+      return jsonOut(checkDriveAccess());
     }
     if (params.sheet) {
       if (params.sheet === SHEET_JADWAL) return jsonOut(getAllJadwalObjects());
@@ -4858,7 +4942,7 @@ function doPost(e) {
           return data;
         }
 
-        async function apiPost(payload) {
+        async function apiPost(payload, timeoutMs) {
           const baseUrl = getApiUrl();
           // Gunakan text/plain agar Google Apps Script tidak terblokir CORS OPTIONS preflight
           const res = await fetchWithTimeout(
@@ -4869,7 +4953,7 @@ function doPost(e) {
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(payload)
             },
-            30000
+            timeoutMs || 30000
           );
           const text = await res.text();
           let data;
@@ -5143,9 +5227,10 @@ function doPost(e) {
           if (btn) { btn.disabled = true; btn.textContent = 'Menguji...'; }
           showAlert('api-conn-feedback', 'info', 'Menghubungi Google Apps Script...');
           try {
-            const [cfg, kary] = await Promise.all([
+            const [cfg, kary, drv] = await Promise.all([
               apiGet({ action: 'config' }),
-              apiGet({ sheet: 'Karyawan' }).catch(() => [])
+              apiGet({ sheet: 'Karyawan' }).catch(() => []),
+              apiGet({ action: 'testDrive' }).catch(() => null)
             ]);
             const src = cfg.data && typeof cfg.data === 'object' ? cfg.data : cfg;
             const lat = parseNumberLocale(src.yayasanLat);
@@ -5161,10 +5246,13 @@ function doPost(e) {
               return;
             }
             state.serverCoordCorrupted = false;
+            const driveInfo = drv && typeof drv.ok === 'boolean'
+              ? (drv.ok ? ' · Drive Foto: OK' : ' · Drive Foto BERMASALAH: ' + (drv.error || 'izin belum aktif'))
+              : ' · Jalankan tesIzinDrive di Apps Script untuk cek izin upload foto';
             showAlert(
               'api-conn-feedback',
-              'success',
-              'Terhubung! Titik server: ' + lat + ', ' + lng + ' · Radius ' + normalizeRadius(src.radius) + 'm · Data Karyawan: ' + empRows.length + ' baris.'
+              drv && drv.ok === false ? 'warning' : 'success',
+              'Terhubung! Titik server: ' + lat + ', ' + lng + ' · Radius ' + normalizeRadius(src.radius) + 'm · Karyawan: ' + empRows.length + driveInfo
             );
           } catch (err) {
             showAlert(
@@ -6158,10 +6246,16 @@ function doPost(e) {
           btnOpen.textContent = 'Membuka kamera...';
 
           try {
-            const stream = await navigator.mediaDevices.getUserMedia({
-              video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
-              audio: false
-            });
+            let stream;
+            try {
+              stream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } },
+                audio: false
+              });
+            } catch (_) {
+              // Fallback jika perangkat tidak mendukung facingMode 'user' / resolusi ideal
+              stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+            }
             state.cameraStream = stream;
             video.srcObject = stream;
             await video.play();
@@ -6172,7 +6266,7 @@ function doPost(e) {
             showAlert(
               'presensi-feedback',
               'error',
-              'Tidak bisa membuka kamera depan: ' + (err.message || 'Pastikan izin kamera diaktifkan.')
+              'Tidak bisa membuka kamera: ' + (err.message || 'Pastikan izin kamera diaktifkan di browser.')
             );
           } finally {
             syncPresensiFlowUI();
@@ -6224,7 +6318,7 @@ function doPost(e) {
           if (!state.cameraStream || !video.videoWidth || !video.videoHeight) {
             return '';
           }
-          const maxDim = 800;
+          const maxDim = 640;
           let w = video.videoWidth;
           let h = video.videoHeight;
           if (w > maxDim || h > maxDim) {
@@ -6241,7 +6335,8 @@ function doPost(e) {
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(video, 0, 0, w, h);
-          return canvas.toDataURL('image/jpeg', 0.7);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          return dataUrl && dataUrl.startsWith('data:image/') ? dataUrl : '';
         }
 
         async function submitPresensi() {
@@ -6310,9 +6405,8 @@ function doPost(e) {
               alasanPulangCepat: alasanPulang,
               alasan: alasanPulang,
               keterangan: alasanPulang,
-              foto: photoDataUrl,
               fotoBase64: photoDataUrl
-            });
+            }, 45000);
 
             const d = resp.data && typeof resp.data === 'object' ? resp.data : resp;
             const jamNow = new Date();
@@ -6335,8 +6429,13 @@ function doPost(e) {
             $('res-jarak').textContent = String(resJarak).endsWith('m') ? resJarak : resJarak + 'm';
             $('res-link-maps').href = mapsUrl;
             const linkFoto = $('res-link-foto');
-            linkFoto.href = fotoUrl || photoDataUrl;
-            linkFoto.classList.remove('hidden');
+            if (fotoUrl) {
+              linkFoto.href = fotoUrl;
+              linkFoto.classList.remove('hidden');
+            } else {
+              linkFoto.href = '#';
+              linkFoto.classList.add('hidden');
+            }
 
             $('presensi-result-card').classList.remove('hidden');
             $('alasan-pulang-cepat').value = '';
@@ -6346,7 +6445,10 @@ function doPost(e) {
             showAlert('presensi-feedback', 'success', 'Laporan presensi ' + state.presensiMode + ' berhasil dikirim.');
             $('presensi-result-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           } catch (err) {
-            showAlert('presensi-feedback', 'error', 'Gagal mengirim laporan presensi: ' + err.message);
+            const msg = err && err.name === 'AbortError'
+              ? 'Waktu upload foto habis (jaringan lambat). Coba tekan "Kirim Laporan Presensi" lagi.'
+              : (err && err.message ? err.message : 'Periksa koneksi internet & izin Drive di Apps Script.');
+            showAlert('presensi-feedback', 'error', 'Gagal mengirim laporan presensi: ' + msg);
           } finally {
             syncPresensiFlowUI();
           }
