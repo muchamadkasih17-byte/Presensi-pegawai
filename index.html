@@ -607,39 +607,64 @@
         line-height: 1.2;
       }
       .mode-masuk {
-        background: var(--purple);
-        color: #FFFFFF;
-        opacity: 0.78;
+        background: #BFDBFE;
+        color: #1E3A8A;
+        border-color: #93C5FD;
+        opacity: 0.68;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+      }
+      .mode-masuk:hover {
+        opacity: 0.85;
       }
       .mode-masuk.active {
-        background: var(--purple-dark);
-        opacity: 1;
-        border-color: #21072D;
-        box-shadow: 0 4px 14px rgba(60, 17, 80, 0.3);
-      }
-      .mode-pulang {
-        background: var(--green);
-        color: var(--green-ink);
-        opacity: 0.8;
-      }
-      .mode-pulang.active {
-        background: var(--green-dark);
+        background: #1E3A8A;
         color: #FFFFFF;
         opacity: 1;
-        border-color: #2E4B0A;
-        box-shadow: 0 4px 14px rgba(75, 120, 21, 0.3);
+        border-color: #172554;
+        box-shadow: 0 4px 14px rgba(30, 58, 138, 0.38);
+      }
+      .mode-masuk.locked-prev {
+        background: #E2E8F0;
+        color: #64748B;
+        border-color: #CBD5E1;
+        opacity: 0.72;
+      }
+      .mode-btn.done-today {
+        border-style: dashed;
+      }
+      .mode-pulang {
+        background: #D9F0B3;
+        color: #2E4B0A;
+        border-color: #B4D97A;
+        opacity: 0.68;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+      }
+      .mode-pulang:hover {
+        opacity: 0.85;
+      }
+      .mode-pulang.active {
+        background: #365314;
+        color: #FFFFFF;
+        opacity: 1;
+        border-color: #1A2E05;
+        box-shadow: 0 4px 14px rgba(54, 83, 20, 0.38);
       }
       .mode-ijin {
-        background: #F59E0B;
-        color: #451A03;
+        background: #FDE68A;
+        color: #78350F;
+        border-color: #FCD34D;
+        opacity: 0.68;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+      }
+      .mode-ijin:hover {
         opacity: 0.85;
       }
       .mode-ijin.active {
-        background: #B45309;
+        background: #92400E;
         color: #FFFFFF;
         opacity: 1;
-        border-color: #78350F;
-        box-shadow: 0 4px 14px rgba(180, 83, 9, 0.3);
+        border-color: #451A03;
+        box-shadow: 0 4px 14px rgba(146, 64, 14, 0.38);
       }
 
       /* PHOTO VIEWER MODAL */
@@ -2126,6 +2151,295 @@
         text-align: center;
       }
 
+      /* POPUP KONFIRMASI PRESENSI */
+      .presensi-popup-card {
+        background: #FFFFFF;
+        border-radius: 20px;
+        max-width: 360px;
+        width: 100%;
+        padding: 24px 20px 20px;
+        box-shadow: 0 22px 50px rgba(15, 23, 42, 0.32);
+        text-align: center;
+      }
+      .presensi-popup-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        margin: 0 auto 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 800;
+      }
+      .presensi-popup-icon.masuk {
+        background: #DBEAFE;
+        color: #1E3A8A;
+        border: 2px solid #93C5FD;
+      }
+      .presensi-popup-icon.pulang {
+        background: var(--green-soft);
+        color: var(--green-ink);
+        border: 2px solid var(--green-border);
+      }
+      .presensi-popup-icon.ijin {
+        background: #FEF3C7;
+        color: #92400E;
+        border: 2px solid #FCD34D;
+      }
+      .presensi-popup-title {
+        font-size: 20px;
+        font-weight: 800;
+        color: #111827;
+        margin: 0 0 6px;
+        line-height: 1.25;
+      }
+      .presensi-popup-sub {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin: 0 0 16px;
+        line-height: 1.45;
+      }
+      .presensi-popup-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 18px;
+        text-align: left;
+      }
+      .presensi-popup-meta-item {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 8px 10px;
+      }
+      .presensi-popup-meta-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .presensi-popup-meta-value {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #111827;
+        margin-top: 2px;
+      }
+
+      /* KEAKTIFAN PRESENSI SEMUA USER */
+      .keaktifan-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .keaktifan-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .keaktifan-month-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 3px 6px;
+      }
+      .keaktifan-month-nav button {
+        border: none;
+        background: transparent;
+        color: var(--purple-dark);
+        font-weight: 800;
+        font-size: 15px;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .keaktifan-month-nav button:hover {
+        background: #E2E8F0;
+      }
+      .keaktifan-month-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1E293B;
+        min-width: 112px;
+        text-align: center;
+      }
+      .keaktifan-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 520px) {
+        .keaktifan-kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .keaktifan-kpi {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 9px 10px;
+        text-align: center;
+      }
+      .keaktifan-kpi.ok {
+        background: var(--green-soft);
+        border-color: var(--green-border);
+      }
+      .keaktifan-kpi.blue {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+      }
+      .keaktifan-kpi.warn {
+        background: var(--warning-soft);
+        border-color: var(--warning-border);
+      }
+      .keaktifan-kpi.err {
+        background: #FEF2F2;
+        border-color: #FECACA;
+      }
+      .keaktifan-kpi-num {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0F172A;
+        line-height: 1.15;
+      }
+      .keaktifan-kpi-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .keaktifan-bar-wrap {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 88px;
+      }
+      .keaktifan-bar-track {
+        flex: 1;
+        height: 7px;
+        border-radius: 99px;
+        background: #E2E8F0;
+        overflow: hidden;
+      }
+      .keaktifan-bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: var(--green-dark);
+      }
+      .keaktifan-bar-fill.mid {
+        background: #D97706;
+      }
+      .keaktifan-bar-fill.low {
+        background: #DC2626;
+      }
+      .keaktifan-pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .keaktifan-pill.hadir { background: var(--green-soft); color: var(--green-ink); }
+      .keaktifan-pill.telat { background: var(--warning-soft); color: var(--warning); }
+      .keaktifan-pill.ijin { background: #DBEAFE; color: #1E3A8A; }
+      .keaktifan-pill.libur { background: #F1F5F9; color: #475569; }
+      .keaktifan-pill.belum { background: #FEF2F2; color: #991B1B; }
+      .keaktifan-search {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .keaktifan-emp-sub {
+        display: block;
+        font-size: 11.5px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .keaktifan-note {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .keaktifan-toggle-wrap {
+        margin-top: 12px;
+        margin-bottom: 12px;
+      }
+      .btn-keaktifan-toggle {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .pending-pulang-banner {
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1.5px solid #F59E0B;
+        background: #FFFBEB;
+        color: #92400E;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .pending-pulang-banner strong {
+        display: block;
+        font-size: 13.5px;
+        color: #78350F;
+        margin-bottom: 2px;
+      }
+      .pending-pulang-banner .delay-chip {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: #FEF3C7;
+        border: 1px solid #FCD34D;
+        font-weight: 800;
+        color: #78350F;
+        font-size: 12.5px;
+      }
+      .presensi-popup-icon.warn {
+        background: #FEF3C7;
+        color: #B45309;
+        border: 2px solid #F59E0B;
+      }
+      .presensi-popup-delay-box {
+        background: #FFFBEB;
+        border: 1.5px solid #F59E0B;
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .presensi-popup-delay-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #92400E;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .presensi-popup-delay-value {
+        font-size: 18px;
+        font-weight: 800;
+        color: #78350F;
+        margin-top: 2px;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           transition: none !important;
@@ -2300,8 +2614,17 @@
             <div id="step-ind-3" class="presensi-step">3. Kirim Laporan</div>
           </div>
 
+          <div id="pending-pulang-banner" class="pending-pulang-banner hidden" role="alert">
+            <strong>Kamu belum presensi pulang di hari sebelumnya</strong>
+            <span id="pending-pulang-banner-text">Selesaikan presensi pulang terlebih dahulu sebelum presensi datang hari ini.</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px">
+              <span id="pending-pulang-banner-delay" class="delay-chip tabular" style="margin-top:0">Telat: -</span>
+              <button id="btn-banner-pulang-tertunda" type="button" class="btn btn-green btn-sm-inline">Presensi Pulang Sekarang</button>
+            </div>
+          </div>
+
           <div class="mode-grid" role="group" aria-label="Jenis presensi">
-            <button id="mode-masuk" type="button" class="mode-btn mode-masuk active" aria-pressed="true">
+            <button id="mode-masuk" type="button" class="mode-btn mode-masuk" aria-pressed="false">
               <span>MASUK</span>
               <small id="mode-masuk-sub">Jam masuk 08:00</small>
             </button>
@@ -2375,6 +2698,18 @@
             </div>
           </div>
 
+          <!-- ALASAN TELAT PRESENSI (OPSIONAL, MUNCUL OTOMATIS SAAT MASUK TELAT) -->
+          <div id="alasan-telat-wrap" class="field hidden">
+            <label class="field-label" for="alasan-telat" id="alasan-telat-label">Alasan Telat Presensi (Opsional)</label>
+            <textarea
+              id="alasan-telat"
+              class="textarea"
+              rows="2"
+              placeholder="Boleh dikosongkan. Contoh: Macet di jalan / urusan mendadak"
+            ></textarea>
+            <p class="helper-text" id="alasan-telat-helper">Anda melewati jam masuk shift hari ini. Alasan boleh dikosongkan.</p>
+          </div>
+
           <!-- ALASAN PULANG CEPAT -->
           <div id="alasan-pulang-wrap" class="field hidden">
             <label class="field-label" for="alasan-pulang-cepat" id="alasan-pulang-label">Alasan Pulang Cepat (Wajib diisi)</label>
@@ -2412,11 +2747,11 @@
           </button>
         </div>
 
-        <!-- HASIL PRESENSI SUKSES / MENUNGGU TERKIRIM -->
+        <!-- HASIL PRESENSI SUKSES -->
         <div id="presensi-result-card" class="card hidden" aria-live="polite">
-          <span id="res-sync-pill" class="result-status-pill pending">Menunggu Terkirim</span>
-          <h2 class="card-title" id="res-title">Presensi Tercatat</h2>
-          <p class="card-subtitle" id="res-jenis-info">Presensi tercatat.</p>
+          <span id="res-sync-pill" class="result-status-pill sent">Terkirim</span>
+          <h2 class="card-title" id="res-title">Sudah Presensi Masuk</h2>
+          <p class="card-subtitle" id="res-jenis-info">Presensi berhasil dicatat.</p>
           <div class="result-grid tabular">
             <div class="result-item">
               <div class="result-label">Jam</div>
@@ -2442,6 +2777,49 @@
           <div style="margin-top:12px">
             <button id="btn-presensi-baru" type="button" class="btn btn-outline-purple">Buka Form Presensi Lagi</button>
           </div>
+        </div>
+
+        <!-- TOMBOL LIHAT / TUTUP KEAKTIFAN PRESENSI -->
+        <div class="keaktifan-toggle-wrap">
+          <button
+            id="btn-toggle-keaktifan"
+            type="button"
+            class="btn btn-outline-purple btn-keaktifan-toggle"
+            aria-expanded="false"
+            aria-controls="keaktifan-presensi-card"
+          >
+            Lihat Keaktifan Presensi
+          </button>
+        </div>
+
+        <!-- KEAKTIFAN PRESENSI SEMUA USER (TERSEMBUNYI DEFAULT) -->
+        <div id="keaktifan-presensi-card" class="card hidden" aria-label="Daftar Keaktifan Presensi Semua Karyawan">
+          <div class="keaktifan-head">
+            <div>
+              <h2 class="card-title" style="margin-bottom:2px">Keaktifan Presensi</h2>
+              <p class="card-subtitle" id="keaktifan-subtitle" style="margin-bottom:0">Daftar presensi seluruh pegawai hari ini.</p>
+            </div>
+            <button id="btn-refresh-keaktifan" type="button" class="btn btn-outline btn-sm-inline">Muat Ulang</button>
+          </div>
+
+          <div class="keaktifan-controls">
+            <div class="view-toggle" role="tablist" aria-label="Periode keaktifan presensi" style="margin-bottom:0">
+              <button id="keaktifan-mode-today" type="button" class="view-toggle-btn active" role="tab" aria-selected="true">Hari Ini</button>
+              <button id="keaktifan-mode-month" type="button" class="view-toggle-btn" role="tab" aria-selected="false">1 Bulan</button>
+            </div>
+            <div id="keaktifan-month-nav" class="keaktifan-month-nav hidden">
+              <button id="keaktifan-prev-month" type="button" aria-label="Bulan sebelumnya">&lsaquo;</button>
+              <span id="keaktifan-month-label" class="keaktifan-month-label">-</span>
+              <button id="keaktifan-next-month" type="button" aria-label="Bulan berikutnya">&rsaquo;</button>
+            </div>
+          </div>
+
+          <div id="keaktifan-kpi-row" class="keaktifan-kpi-grid tabular"></div>
+
+          <div id="keaktifan-table-wrap">
+            <div class="empty-state">Memuat data keaktifan presensi...</div>
+          </div>
+          <p class="keaktifan-note" id="keaktifan-note"></p>
         </div>
       </section>
 
@@ -5317,13 +5695,10 @@ function doPost(e) {
       const lat = Number(body.latitude != null ? body.latitude : body.lat);
       const lng = Number(body.longitude != null ? body.longitude : body.lng);
       if (!nama) return jsonOut({ status: 'error', message: 'Nama wajib diisi' });
-      if (isNaN(lat) || isNaN(lng)) return jsonOut({ status: 'error', message: 'Lokasi GPS tidak terbaca' });
-
-      const jarak = haversineMeters(lat, lng, cfg.YAYASAN_LAT, cfg.YAYASAN_LNG);
       const isIjin = tipe === 'IJIN';
-      if (!isIjin &amp;&amp; jarak &gt; cfg.RADIUS_METER) {
-        return jsonOut({ status: 'error', message: 'Di luar area yayasan (' + jarak + 'm, batas ' + cfg.RADIUS_METER + 'm)' });
-      }
+      const reqTanggal = fmtDate(body.tanggal);
+      const isPulangTertunda = tipe === 'PULANG' &amp;&amp; (body.pulangTertunda === true || String(body.pulangTertunda || '').toLowerCase() === 'true') &amp;&amp; /^\d{4}-\d{2}-\d{2}$/.test(reqTanggal);
+      const rawFoto = String(body.foto || body.fotoBase64 || '').trim();
 
       let eventTime = new Date();
       let hasClientTime = false;
@@ -5334,10 +5709,27 @@ function doPost(e) {
           hasClientTime = true;
         }
       }
-      const ymd = (hasClientTime ? Utilities.formatDate(eventTime, tz, 'yyyy-MM-dd') : '') || fmtDate(body.tanggal) || Utilities.formatDate(eventTime, tz, 'yyyy-MM-dd');
+      const ymd = isPulangTertunda
+        ? reqTanggal
+        : ((hasClientTime ? Utilities.formatDate(eventTime, tz, 'yyyy-MM-dd') : '') || reqTanggal || Utilities.formatDate(eventTime, tz, 'yyyy-MM-dd'));
       const jamNow = Utilities.formatDate(eventTime, tz, 'HH:mm');
       const shift = String(body.shift || findShiftFor(nama, ymd) || 'Staf Bag. Umum');
-      if (!isIjin &amp;&amp; shift === 'Libur') {
+      const jamShift = getShiftJam(shift, ymd, cfg);
+      const mNowCheck = toMinutes(jamNow);
+      const mEndCheck = toMinutes(jamShift.end || '17:00');
+      const isLatePulangServer = tipe === 'PULANG' &amp;&amp; (
+        isPulangTertunda ||
+        (mEndCheck !== null &amp;&amp; mNowCheck !== null &amp;&amp; mNowCheck &gt; mEndCheck + 30)
+      );
+      const skipGeoCheck = isIjin || isLatePulangServer;
+      const jarak = (isNaN(lat) || isNaN(lng)) ? 0 : haversineMeters(lat, lng, cfg.YAYASAN_LAT, cfg.YAYASAN_LNG);
+      if (!skipGeoCheck &amp;&amp; (isNaN(lat) || isNaN(lng))) {
+        return jsonOut({ status: 'error', message: 'Lokasi GPS tidak terbaca' });
+      }
+      if (!skipGeoCheck &amp;&amp; jarak &gt; cfg.RADIUS_METER) {
+        return jsonOut({ status: 'error', message: 'Di luar area yayasan (' + jarak + 'm, batas ' + cfg.RADIUS_METER + 'm)' });
+      }
+      if (!isIjin &amp;&amp; !isPulangTertunda &amp;&amp; shift === 'Libur') {
         return jsonOut({ status: 'error', message: 'Hari ini jadwal Anda Libur, tidak wajib presensi.' });
       }
 
@@ -5351,17 +5743,27 @@ function doPost(e) {
         }
       }
 
-      const mapsUrl = 'https://maps.google.com/?q=' + lat + ',' + lng;
+      const mapsUrl = (isNaN(lat) || isNaN(lng)) ? '' : ('https://maps.google.com/?q=' + lat + ',' + lng);
       const folderId = tipe === 'PULANG'
         ? cfg.FOLDER_PULANG_ID
         : (isIjin ? cfg.FOLDER_IJIN_ID : cfg.FOLDER_MASUK_ID);
-      const fotoUrl = savePhotoToDrive(
-        body.foto || body.fotoBase64 || '', folderId,
-        ymd + '_' + tipe + '_' + nama.replace(/\s+/g, '_') + '.jpg'
-      );
-      const jamShift = getShiftJam(shift, ymd, cfg);
+      const fotoUrl = (isPulangTertunda &amp;&amp; !rawFoto)
+        ? ''
+        : savePhotoToDrive(
+            rawFoto, folderId,
+            ymd + '_' + tipe + '_' + nama.replace(/\s+/g, '_') + '.jpg'
+          );
 
       if (isIjin) {
+        if (foundRow !== -1 &amp;&amp; (rows[foundRow - 1][3] || rows[foundRow - 1][5])) {
+          const prevSt = String(rows[foundRow - 1][4] || '').toLowerCase();
+          return jsonOut({
+            status: 'error',
+            message: prevSt.includes('ijin')
+              ? 'Sudah presensi/ijin hari ini.'
+              : 'Sudah presensi hari ini, tidak bisa mengajukan ijin ulang.'
+          });
+        }
         const alasanIjin = String(body.alasan || body.keterangan || '').trim();
         const ketIjin = '[IJIN] ' + (alasanIjin || 'Keperluan urgent');
         if (foundRow === -1) {
@@ -5375,25 +5777,45 @@ function doPost(e) {
       }
 
       if (tipe === 'MASUK') {
+        if (foundRow !== -1 &amp;&amp; String(rows[foundRow - 1][4] || '').toLowerCase().includes('ijin')) {
+          return jsonOut({ status: 'error', message: 'Sudah presensi/ijin hari ini.' });
+        }
         if (foundRow !== -1 &amp;&amp; rows[foundRow - 1][3]) {
           return jsonOut({ status: 'error', message: 'Anda sudah presensi MASUK hari ini.' });
         }
         const statusMasuk = toMinutes(jamNow) &gt; toMinutes(jamShift.start || '08:00') ? 'Terlambat' : 'Tepat Waktu';
+        const alasanTelat = String(body.alasanTelat || body.keterangan || body.alasan || '').trim();
         if (foundRow === -1) {
-          sh.appendRow([ymd, nama, shift, jamNow, statusMasuk, '', '', jarak + 'm', mapsUrl, fotoUrl, '', '', '', body.keterangan || '']);
+          sh.appendRow([ymd, nama, shift, jamNow, statusMasuk, '', '', jarak + 'm', mapsUrl, fotoUrl, '', '', '', alasanTelat]);
         } else {
           sh.getRange(foundRow, 3, 1, 3).setValues([[shift, jamNow, statusMasuk]]);
           sh.getRange(foundRow, 8, 1, 3).setValues([[jarak + 'm', mapsUrl, fotoUrl]]);
+          if (alasanTelat) sh.getRange(foundRow, 14).setValue(alasanTelat);
         }
         return jsonOut({ status: 'success', data: { jam: jamNow, shift, status: statusMasuk, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl } });
+      }
+
+      if (!isPulangTertunda &amp;&amp; foundRow !== -1) {
+        if (String(rows[foundRow - 1][4] || '').toLowerCase().includes('ijin')) {
+          return jsonOut({ status: 'error', message: 'Sudah presensi/ijin hari ini.' });
+        }
+        if (rows[foundRow - 1][5]) {
+          return jsonOut({ status: 'error', message: 'Anda sudah presensi PULANG hari ini.' });
+        }
       }
 
       const mNow = toMinutes(jamNow);
       const mEnd = toMinutes(jamShift.end || '17:00');
       let statusPulang = 'Tepat Waktu';
-      const alasan = String(body.alasanPulangCepat || body.alasan || body.keterangan || '').trim();
-      if (mEnd !== null &amp;&amp; mNow &lt; mEnd) {
-        if (!alasan) return jsonOut({ status: 'error', message: 'Alasan pulang cepat wajib diisi.' });
+      const alasanRaw = String(body.alasanPulangCepat || body.alasan || body.keterangan || '').trim();
+      let alasan = alasanRaw;
+      if (isPulangTertunda) {
+        statusPulang = 'Telat Pulang';
+        const telatLabel = String(body.telatPulangText || '').trim();
+        const prefix = telatLabel ? ('[Pulang Tertunda - Telat ' + telatLabel + ']') : '[Pulang Tertunda]';
+        alasan = alasanRaw ? (alasanRaw.indexOf('[Pulang Tertunda') === 0 ? alasanRaw : prefix + ' ' + alasanRaw) : prefix;
+      } else if (mEnd !== null &amp;&amp; mNow &lt; mEnd) {
+        if (!alasanRaw) return jsonOut({ status: 'error', message: 'Alasan pulang cepat wajib diisi.' });
         statusPulang = 'Pulang Cepat';
       } else if (mEnd !== null &amp;&amp; mNow &gt; mEnd + 30) {
         statusPulang = 'Telat Pulang';
@@ -5403,7 +5825,11 @@ function doPost(e) {
         sh.appendRow([ymd, nama, shift, '', '', jamNow, statusPulang, '', '', '', jarak + 'm', mapsUrl, fotoUrl, alasan]);
       } else {
         sh.getRange(foundRow, 6, 1, 2).setValues([[jamNow, statusPulang]]);
-        sh.getRange(foundRow, 11, 1, 4).setValues([[jarak + 'm', mapsUrl, fotoUrl, alasan || rows[foundRow - 1][13] || '']]);
+        const prevNote = String(rows[foundRow - 1][13] || '').trim();
+        const mergedNote = isPulangTertunda
+          ? (prevNote ? (prevNote + ' | ' + alasan) : alasan)
+          : (alasan || prevNote);
+        sh.getRange(foundRow, 11, 1, 4).setValues([[jarak + 'm', mapsUrl, fotoUrl, mergedNote]]);
       }
       return jsonOut({ status: 'success', data: { jam: jamNow, shift, status: statusPulang, jarak: jarak + 'm', linkMaps: mapsUrl, linkFoto: fotoUrl } });
     }
@@ -5794,6 +6220,92 @@ function doPost(e) {
       </div>
     </nav>
 
+    <!-- MODAL LIHAT FOTO PRESENSI (DARI PENYIMPANAN APLIKASI) -->
+    <div id="photo-viewer-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="photo-viewer-title">
+      <div class="photo-modal-card">
+        <div class="section-head" style="margin-bottom:4px">
+          <div>
+            <h3 id="photo-viewer-title" class="card-title" style="margin:0;font-size:17px">Foto Presensi</h3>
+            <p id="photo-viewer-sub" class="helper-text" style="margin:2px 0 0">Tersimpan di aplikasi.</p>
+          </div>
+          <button id="btn-photo-modal-close-top" type="button" class="ios-banner-close" aria-label="Tutup">&times;</button>
+        </div>
+        <img id="photo-viewer-img" class="photo-modal-img" alt="Foto bukti presensi" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+          <a id="photo-viewer-drive" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm-inline hidden">Buka di Drive</a>
+          <button id="btn-photo-modal-close" type="button" class="btn btn-purple btn-sm-inline">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL POPUP KONFIRMASI PRESENSI -->
+    <div id="presensi-success-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="presensi-popup-title">
+      <div class="presensi-popup-card">
+        <div id="presensi-popup-icon" class="presensi-popup-icon masuk" aria-hidden="true">&#10003;</div>
+        <h3 id="presensi-popup-title" class="presensi-popup-title">Sudah Presensi Masuk</h3>
+        <p id="presensi-popup-sub" class="presensi-popup-sub">Presensi masuk Anda telah tercatat. Selamat bertugas.</p>
+        <div class="presensi-popup-meta tabular">
+          <div class="presensi-popup-meta-item">
+            <div class="presensi-popup-meta-label">Jam</div>
+            <div class="presensi-popup-meta-value" id="presensi-popup-jam">-</div>
+          </div>
+          <div class="presensi-popup-meta-item">
+            <div class="presensi-popup-meta-label">Shift</div>
+            <div class="presensi-popup-meta-value" id="presensi-popup-shift">-</div>
+          </div>
+        </div>
+        <button id="btn-presensi-popup-ok" type="button" class="btn btn-purple">OK</button>
+      </div>
+    </div>
+
+    <!-- MODAL POPUP BELUM PRESENSI PULANG HARI SEBELUMNYA -->
+    <div id="pulang-tertunda-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pulang-tertunda-title">
+      <div class="presensi-popup-card">
+        <div class="presensi-popup-icon warn" aria-hidden="true">&#9888;</div>
+        <h3 id="pulang-tertunda-title" class="presensi-popup-title">Belum Presensi Pulang</h3>
+        <p id="pulang-tertunda-desc" class="presensi-popup-sub">
+          Kamu belum presensi pulang di hari sebelumnya. Wajib presensi pulang terlebih dahulu sebelum presensi datang hari ini.
+        </p>
+        <div class="presensi-popup-delay-box tabular">
+          <div class="presensi-popup-delay-label">Telat Presensi Pulang</div>
+          <div id="pulang-tertunda-delay" class="presensi-popup-delay-value">-</div>
+        </div>
+        <div class="presensi-popup-meta tabular">
+          <div class="presensi-popup-meta-item">
+            <div class="presensi-popup-meta-label">Tanggal</div>
+            <div class="presensi-popup-meta-value" id="pulang-tertunda-tgl">-</div>
+          </div>
+          <div class="presensi-popup-meta-item">
+            <div class="presensi-popup-meta-label">Jam Masuk</div>
+            <div class="presensi-popup-meta-value" id="pulang-tertunda-masuk">-</div>
+          </div>
+        </div>
+        <button id="btn-pulang-tertunda-go" type="button" class="btn btn-green">Presensi Pulang Sekarang</button>
+      </div>
+    </div>
+
+    <!-- MODAL POPUP SUDAH PRESENSI HARI INI -->
+    <div id="sudah-presensi-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sudah-presensi-title">
+      <div class="presensi-popup-card">
+        <div class="presensi-popup-icon masuk" aria-hidden="true">&#10003;</div>
+        <h3 id="sudah-presensi-title" class="presensi-popup-title">Sudah Presensi Hari Ini</h3>
+        <p id="sudah-presensi-desc" class="presensi-popup-sub">
+          Kamu sudah melakukan presensi hari ini. Presensi yang sama tidak dapat diulang di hari yang sama.
+        </p>
+        <div class="presensi-popup-meta tabular">
+          <div class="presensi-popup-meta-item">
+            <div class="presensi-popup-meta-label">Jam Tercatat</div>
+            <div class="presensi-popup-meta-value" id="sudah-presensi-jam">-</div>
+          </div>
+          <div class="presensi-popup-meta-item">
+            <div class="presensi-popup-meta-label">Status</div>
+            <div class="presensi-popup-meta-value" id="sudah-presensi-status">-</div>
+          </div>
+        </div>
+        <button id="btn-sudah-presensi-ok" type="button" class="btn btn-purple">Mengerti</button>
+      </div>
+    </div>
+
     <script>
       (function () {
         'use strict';
@@ -5901,7 +6413,7 @@ function doPost(e) {
           activeTab: 'presensi',
           activeAdminTab: 'jadwal',
           jadwalViewMode: 'list', // 'list' | 'calendar'
-          presensiMode: 'MASUK',
+          presensiMode: '',
           gps: null, // { lat, lng, accuracy, distance, inside }
           cameraStream: null,
           lastPhotoDataUrl: '',
@@ -5913,6 +6425,16 @@ function doPost(e) {
             tukar: []
           },
           localPhotos: [],
+          pendingLocalRows: [],
+          keaktifan: {
+            visible: false,
+            mode: 'today', // 'today' | 'month'
+            year: new Date().getFullYear(),
+            month: new Date().getMonth()
+          },
+          pulangTertundaPopupShownKey: '',
+          activePulangTertunda: null,
+          sudahPresensiPopupShownKey: '',
           cutiSubMode: 'cuti',
           adminJadwalDraft: {},
           editingEmpIndex: -1,
@@ -6597,7 +7119,11 @@ function doPost(e) {
             'Titik Yayasan: ' + state.config.yayasanLat + ', ' + state.config.yayasanLng +
             ' · Radius ' + state.config.radius + 'm' + lockLabel +
             (state.config.alamat ? ' · ' + state.config.alamat : '');
-          $('radius-text').textContent = 'Batas radius: ' + state.config.radius + 'm';
+          if (!state.gps) {
+            $('radius-text').textContent = state.presensiMode === 'IJIN'
+              ? 'Mode Ijin: lokasi luar diizinkan'
+              : (isLatePulangNow() ? 'Pulang telat: lokasi luar diizinkan' : ('Batas radius: ' + state.config.radius + 'm'));
+          }
 
           const addrEl = $('presensi-alamat-info');
           if (addrEl) {
@@ -7185,24 +7711,531 @@ function doPost(e) {
             notice.textContent = '';
           }
 
+          updateMasukTelatVisibility();
           updatePulangCepatVisibility();
         }
 
         function getEffectiveShiftInfo() {
-          const fallbackEnd = ((state.shiftJam && state.shiftJam['Staf Bag. Umum']) || DEFAULT_SHIFT_JAM['Staf Bag. Umum']).end || '17:00';
-          if (!state.user) return { hasRecord: false, shift: '', end: fallbackEnd, isDefault: true };
+          const fallback = (state.shiftJam && state.shiftJam['Staf Bag. Umum']) || DEFAULT_SHIFT_JAM['Staf Bag. Umum'];
+          const fallbackStart = fallback.start || '08:00';
+          const fallbackEnd = fallback.end || '17:00';
+          if (!state.user) return { hasRecord: false, shift: '', start: fallbackStart, end: fallbackEnd, isDefault: true };
           const myShift = findShiftForUserDate(state.user.nama, todayYMD());
           if (myShift.hasRecord && myShift.shift === 'Libur') {
-            return { ...myShift, end: '', isDefault: Boolean(myShift.isDefault) };
+            return { ...myShift, start: '', end: '', isDefault: Boolean(myShift.isDefault) };
           }
-          if (myShift.hasRecord && myShift.end) {
-            return { ...myShift };
+          if (myShift.hasRecord && (myShift.start || myShift.end)) {
+            return { ...myShift, start: myShift.start || fallbackStart, end: myShift.end || fallbackEnd };
           }
-          return { ...myShift, end: fallbackEnd, isDefault: true };
+          return { ...myShift, start: fallbackStart, end: fallbackEnd, isDefault: true };
+        }
+
+        function getLateMinutes() {
+          if (!state.user) return 0;
+          const eff = getEffectiveShiftInfo();
+          if (eff.shift === 'Libur' || !eff.start) return 0;
+          const parts = eff.start.split(':').map(Number);
+          if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return 0;
+          const now = new Date();
+          const nowMin = now.getHours() * 60 + now.getMinutes();
+          const startMin = parts[0] * 60 + parts[1];
+          return nowMin > startMin ? (nowMin - startMin) : 0;
+        }
+
+        function isAfterShiftStart() {
+          return getLateMinutes() > 0;
+        }
+
+        function updateMasukTelatVisibility() {
+          const wrap = $('alasan-telat-wrap');
+          const helper = $('alasan-telat-helper');
+          if (!wrap) return;
+          if (state.presensiMode !== 'MASUK') {
+            wrap.classList.add('hidden');
+            return;
+          }
+          const lateMin = getLateMinutes();
+          if (lateMin > 0) {
+            const eff = getEffectiveShiftInfo();
+            wrap.classList.remove('hidden');
+            if (helper) {
+              const info = eff.isDefault
+                ? 'Jam masuk default hari ini ' + eff.start + '.'
+                : 'Jam masuk shift Anda (' + eff.shift + ') hari ini adalah ' + eff.start + '.';
+              helper.textContent = info + ' Anda telat sekitar ' + lateMin + ' menit. Kolom alasan ini boleh dikosongkan.';
+            }
+          } else {
+            wrap.classList.add('hidden');
+          }
+        }
+
+        function formatDurationHoursMinutes(totalMin) {
+          const mTotal = Math.max(0, Math.round(Number(totalMin) || 0));
+          const jam = Math.floor(mTotal / 60);
+          const menit = mTotal % 60;
+          if (jam > 0 && menit > 0) return jam + ' jam ' + menit + ' menit';
+          if (jam > 0) return jam + ' jam';
+          return menit + ' menit';
+        }
+
+        function findUnclosedPreviousPresensi(nama) {
+          const target = String(nama || (state.user && state.user.nama) || '').trim().toLowerCase();
+          if (!target) return null;
+          const today = todayYMD();
+          const allRows = getMergedPresensiRows();
+          const unclosed = allRows
+            .filter((r) => {
+              if (!r || !r.tanggal || r.tanggal >= today) return false;
+              if (String(r.nama || '').trim().toLowerCase() !== target) return false;
+              if (!r.jamMasuk) return false;
+              if (String(r.statusMasuk || '').toLowerCase().includes('ijin')) return false;
+              return !r.jamPulang;
+            })
+            .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+          if (!unclosed.length) return null;
+
+          const row = unclosed[0];
+          const shInfo = findShiftForUserDate(row.nama, row.tanggal);
+          const fallbackEnd = ((state.shiftJam && state.shiftJam['Staf Bag. Umum']) || DEFAULT_SHIFT_JAM['Staf Bag. Umum']).end || '17:00';
+          const shiftName = row.shift || (shInfo && shInfo.shift) || '';
+          let endTime = (shInfo && shInfo.shift !== 'Libur' && shInfo.end) ? shInfo.end : fallbackEnd;
+          if (!/^\d{2}:\d{2}$/.test(String(endTime || ''))) endTime = fallbackEnd;
+
+          const dParts = row.tanggal.split('-').map(Number);
+          const eParts = endTime.split(':').map(Number);
+          const scheduledEnd = new Date(dParts[0], dParts[1] - 1, dParts[2], eParts[0], eParts[1], 0, 0);
+          const now = new Date();
+          const diffMin = Math.max(0, Math.round((now.getTime() - scheduledEnd.getTime()) / 60000));
+          return {
+            tanggal: row.tanggal,
+            nama: row.nama,
+            shift: shiftName || '-',
+            jamMasuk: row.jamMasuk,
+            statusMasuk: row.statusMasuk || '',
+            keterangan: row.keterangan || '',
+            jamPulangShift: endTime,
+            diffMin,
+            lateText: formatDurationHoursMinutes(diffMin)
+          };
+        }
+
+        function openPulangTertundaPopup(info) {
+          const modal = $('pulang-tertunda-modal');
+          if (!modal || !info) return;
+          state.activePulangTertunda = info;
+          const desc = $('pulang-tertunda-desc');
+          const delayEl = $('pulang-tertunda-delay');
+          const tglEl = $('pulang-tertunda-tgl');
+          const masukEl = $('pulang-tertunda-masuk');
+          const goBtn = $('btn-pulang-tertunda-go');
+          if (desc) {
+            desc.textContent =
+              'Kamu belum presensi pulang di hari sebelumnya (' +
+              formatTanggalID(info.tanggal, true) +
+              '). Tekan tombol di bawah untuk cek lokasi dan ambil foto presensi pulang pada tanggal tersebut (boleh di luar lokasi Yayasan).';
+          }
+          if (delayEl) delayEl.textContent = info.lateText;
+          if (tglEl) tglEl.textContent = formatTanggalID(info.tanggal, false);
+          if (masukEl) masukEl.textContent = (info.jamMasuk || '-') + ' (pulang ' + info.jamPulangShift + ')';
+          if (goBtn) {
+            goBtn.disabled = false;
+            goBtn.textContent = 'Presensi Pulang Sekarang';
+          }
+          modal.classList.remove('hidden');
+        }
+
+        function closePulangTertundaPopup() {
+          const modal = $('pulang-tertunda-modal');
+          if (modal) modal.classList.add('hidden');
+          state.activePulangTertunda = null;
+        }
+
+        function goToPulangTertundaForm() {
+          const prevInfo = state.activePulangTertunda || (state.user ? findUnclosedPreviousPresensi(state.user.nama) : null);
+          closePulangTertundaPopup();
+          if (!prevInfo) {
+            updatePendingPulangUI(null);
+            return;
+          }
+          if ($('presensi-form-card')) $('presensi-form-card').classList.remove('hidden');
+          setPresensiMode('PULANG');
+          if (!state.gps && $('radius-text')) {
+            $('radius-text').textContent = 'Pulang telat: lokasi luar diizinkan';
+          }
+          syncPresensiFlowUI();
+          showAlert(
+            'presensi-feedback',
+            'info',
+            'Lanjutkan cek lokasi dan ambil foto untuk presensi pulang tanggal ' +
+            formatTanggalID(prevInfo.tanggal, false) +
+            ' (telat ' + prevInfo.lateText + '). Lokasi di luar area Yayasan tetap diizinkan.'
+          );
+          const scrollTarget = state.gps
+            ? ($('step-2-foto') || $('presensi-form-card'))
+            : ($('step-1-lokasi') || $('btn-cek-lokasi') || $('presensi-form-card'));
+          if (scrollTarget) {
+            scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        let isRecordingPulangTertunda = false;
+        async function recordPulangTertundaSekarang() {
+          if (isRecordingPulangTertunda || !state.user) return;
+          const prevInfo = state.activePulangTertunda || findUnclosedPreviousPresensi(state.user.nama);
+          if (!prevInfo) {
+            closePulangTertundaPopup();
+            updatePendingPulangUI(null);
+            return;
+          }
+
+          isRecordingPulangTertunda = true;
+          const goBtn = $('btn-pulang-tertunda-go');
+          const bannerBtn = $('btn-banner-pulang-tertunda');
+          if (goBtn) { goBtn.disabled = true; goBtn.textContent = 'Mencatat presensi pulang...'; }
+          if (bannerBtn) { bannerBtn.disabled = true; bannerBtn.textContent = 'Mencatat...'; }
+
+          try {
+            const waktuPresensi = new Date().toISOString();
+            const jamText = formatWaktuLokalFromISO(waktuPresensi);
+            const jamShort = formatJamFromISO(waktuPresensi);
+            const targetTanggal = prevInfo.tanggal;
+            const myShift = findShiftForUserDate(state.user.nama, targetTanggal);
+            const shiftFinal = (prevInfo.shift && prevInfo.shift !== '-') ? prevInfo.shift : (myShift.shift || '');
+            const telatNote = '[Pulang Tertunda - Telat ' + prevInfo.lateText + ']';
+            const prevNote = String(prevInfo.keterangan || '').trim();
+            const mergedNote = prevNote
+              ? (prevNote.includes('[Pulang Tertunda') ? prevNote : (prevNote + ' | ' + telatNote))
+              : telatNote;
+            const hasGps = state.gps && typeof state.gps.lat === 'number' && typeof state.gps.lng === 'number';
+            const lat = hasGps ? state.gps.lat : state.config.yayasanLat;
+            const lng = hasGps ? state.gps.lng : state.config.yayasanLng;
+            const accuracy = hasGps ? Math.round(state.gps.accuracy || 0) : 0;
+            const distRound = hasGps ? Math.round(state.gps.distance || 0) : 0;
+            const mapsUrl = hasGps ? ('https://maps.google.com/?q=' + encodeURIComponent(lat + ',' + lng)) : '';
+
+            const pendingRecord = {
+              id: generatePresensiId(),
+              status: 'pending',
+              nama: state.user.nama,
+              role: state.user.role || '',
+              tipe: 'PULANG',
+              jenis: 'PULANG',
+              tanggal: targetTanggal,
+              waktuPresensi: waktuPresensi,
+              jamPulang: jamShort,
+              jamMasuk: prevInfo.jamMasuk || '',
+              statusMasuk: prevInfo.statusMasuk || '',
+              statusPulang: 'Telat Pulang',
+              shift: shiftFinal,
+              jamPulangShift: prevInfo.jamPulangShift || (myShift.end || ''),
+              pulangTertunda: true,
+              quickPulangTertunda: true,
+              telatPulangMenit: prevInfo.diffMin || 0,
+              telatPulangText: prevInfo.lateText || '',
+              latitude: lat,
+              longitude: lng,
+              accuracy: accuracy,
+              jarak: distRound,
+              alasanPulangCepat: telatNote,
+              alasanTelat: '',
+              alasan: '',
+              keterangan: mergedNote,
+              foto: ''
+            };
+
+            await idbAddPending(pendingRecord);
+            lastLocalPresensiId = pendingRecord.id;
+            await updatePendingBadge();
+
+            closePulangTertundaPopup();
+            state.pulangTertundaPopupShownKey = '';
+            updatePendingPulangUI(null);
+
+            const todaySt = getTodayPresensiStatus(state.user.nama);
+            const nextMode = todaySt.hasMasuk && !todaySt.hasPulang ? 'PULANG' : 'MASUK';
+            state.presensiMode = nextMode;
+            if ($('mode-masuk')) {
+              $('mode-masuk').classList.toggle('active', nextMode === 'MASUK');
+              $('mode-masuk').setAttribute('aria-pressed', String(nextMode === 'MASUK'));
+            }
+            if ($('mode-pulang')) {
+              $('mode-pulang').classList.toggle('active', nextMode === 'PULANG');
+              $('mode-pulang').setAttribute('aria-pressed', String(nextMode === 'PULANG'));
+            }
+            if ($('mode-ijin')) {
+              $('mode-ijin').classList.remove('active');
+              $('mode-ijin').setAttribute('aria-pressed', 'false');
+            }
+            if ($('alasan-ijin-wrap')) $('alasan-ijin-wrap').classList.add('hidden');
+            syncTodayDoneModeUI({ autoSwitch: false, showPopup: false });
+            updateGreetingAndShift();
+            updateMasukTelatVisibility();
+            updatePulangCepatVisibility();
+            syncPresensiFlowUI();
+
+            const successMsg =
+              'Presensi pulang tanggal ' + formatTanggalID(targetTanggal, false) +
+              ' berhasil dicatat pukul ' + jamShort +
+              ' (telat ' + prevInfo.lateText + '). Sekarang Anda bisa presensi masuk hari ini.';
+            renderPresensiResultCard({
+              sent: true,
+              tipe: 'PULANG',
+              jamText: jamText,
+              jamDisplay: jamShort,
+              shift: shiftFinal || '-',
+              status: 'Telat Pulang',
+              jarak: hasGps ? (distRound + 'm') : '-',
+              mapsUrl: mapsUrl,
+              message: successMsg
+            });
+            openPresensiSuccessPopup({
+              tipe: 'PULANG',
+              title: 'Presensi Pulang Tercatat',
+              sub: successMsg,
+              jamDisplay: jamShort + ' (' + formatTanggalID(targetTanggal, false) + ')',
+              shift: shiftFinal || '-'
+            });
+            showAlert('presensi-feedback', 'success', successMsg);
+            renderKeaktifanPresensi();
+            renderJadwalSaya();
+
+            if (navigator.onLine) {
+              syncQueue();
+            }
+          } catch (err) {
+            const msg = err && err.message ? err.message : 'Gagal mencatat presensi pulang.';
+            showAlert('presensi-feedback', 'error', msg);
+            if (goBtn) { goBtn.disabled = false; goBtn.textContent = 'Presensi Pulang Sekarang'; }
+            if (bannerBtn) { bannerBtn.disabled = false; bannerBtn.textContent = 'Presensi Pulang Sekarang'; }
+          } finally {
+            isRecordingPulangTertunda = false;
+            if (goBtn) { goBtn.disabled = false; goBtn.textContent = 'Presensi Pulang Sekarang'; }
+            if (bannerBtn) { bannerBtn.disabled = false; bannerBtn.textContent = 'Presensi Pulang Sekarang'; }
+          }
+        }
+
+        function getTodayPresensiStatus(nama) {
+          const target = String(nama || (state.user && state.user.nama) || '').trim().toLowerCase();
+          if (!target) {
+            return { row: null, hasMasuk: false, hasPulang: false, hasIjin: false, jamMasuk: '', jamPulang: '', shift: '', statusMasuk: '', statusPulang: '' };
+          }
+          const today = todayYMD();
+          const row = getMergedPresensiRows().find(
+            (r) => r && r.tanggal === today && String(r.nama || '').trim().toLowerCase() === target
+          ) || null;
+          if (!row) {
+            return { row: null, hasMasuk: false, hasPulang: false, hasIjin: false, jamMasuk: '', jamPulang: '', shift: '', statusMasuk: '', statusPulang: '' };
+          }
+          const stM = String(row.statusMasuk || '');
+          const hasIjin = stM.toLowerCase().includes('ijin');
+          const hasMasuk = Boolean(row.jamMasuk) && !hasIjin;
+          const hasPulang = Boolean(row.jamPulang) && !hasIjin;
+          return {
+            row,
+            hasMasuk,
+            hasPulang,
+            hasIjin,
+            jamMasuk: row.jamMasuk || '',
+            jamPulang: row.jamPulang || '',
+            shift: row.shift || '',
+            statusMasuk: stM,
+            statusPulang: String(row.statusPulang || '')
+          };
+        }
+
+        function getDuplicatePresensiInfo(mode, nama) {
+          const m = String(mode || state.presensiMode || 'MASUK').toUpperCase();
+          const nm = String(nama || (state.user && state.user.nama) || '').trim();
+          if (!nm) return null;
+          // Jika sedang menyelesaikan presensi pulang tertunda hari sebelumnya, jangan blok sebagai duplikat hari ini
+          if (m === 'PULANG' && findUnclosedPreviousPresensi(nm)) return null;
+          const st = getTodayPresensiStatus(nm);
+          if (st.hasIjin) {
+            return {
+              mode: m,
+              title: 'Sudah Presensi Hari Ini',
+              message: 'Kamu sudah mengajukan ijin hari ini' + (st.jamMasuk ? ' pukul ' + st.jamMasuk : '') + '. Tidak perlu presensi ulang hari ini.',
+              jam: st.jamMasuk || '-',
+              status: 'Ijin'
+            };
+          }
+          if (m === 'MASUK' && st.hasMasuk) {
+            return {
+              mode: m,
+              title: 'Sudah Presensi Hari Ini',
+              message: 'Kamu sudah presensi MASUK hari ini pukul ' + st.jamMasuk + '. Presensi datang tidak dapat diulang di hari yang sama.',
+              jam: st.jamMasuk,
+              status: st.statusMasuk || 'Sudah Masuk'
+            };
+          }
+          if (m === 'PULANG' && st.hasPulang) {
+            return {
+              mode: m,
+              title: 'Sudah Presensi Hari Ini',
+              message: 'Kamu sudah presensi PULANG hari ini pukul ' + st.jamPulang + '. Presensi pulang tidak dapat diulang di hari yang sama.',
+              jam: st.jamPulang,
+              status: st.statusPulang || 'Sudah Pulang'
+            };
+          }
+          if (m === 'IJIN' && (st.hasMasuk || st.hasPulang)) {
+            return {
+              mode: m,
+              title: 'Sudah Presensi Hari Ini',
+              message: 'Kamu sudah presensi hari ini' + (st.jamMasuk ? ' (masuk pukul ' + st.jamMasuk + ')' : '') + '. Tidak bisa mengajukan ijin ulang hari ini.',
+              jam: st.jamMasuk || st.jamPulang || '-',
+              status: st.statusMasuk || 'Sudah Presensi'
+            };
+          }
+          return null;
+        }
+
+        function openSudahPresensiPopup(info) {
+          const modal = $('sudah-presensi-modal');
+          if (!modal || !info) return;
+          const titleEl = $('sudah-presensi-title');
+          const descEl = $('sudah-presensi-desc');
+          const jamEl = $('sudah-presensi-jam');
+          const stEl = $('sudah-presensi-status');
+          if (titleEl) titleEl.textContent = info.title || 'Sudah Presensi Hari Ini';
+          if (descEl) descEl.textContent = info.message || 'Kamu sudah presensi hari ini.';
+          if (jamEl) jamEl.textContent = info.jam || '-';
+          if (stEl) stEl.textContent = info.status || 'Tercatat';
+          modal.classList.remove('hidden');
+        }
+
+        function closeSudahPresensiPopup() {
+          const modal = $('sudah-presensi-modal');
+          if (modal) modal.classList.add('hidden');
+        }
+
+        function syncTodayDoneModeUI(opts) {
+          if (!state.user) return;
+          const prevInfo = findUnclosedPreviousPresensi(state.user.nama);
+          const st = getTodayPresensiStatus(state.user.nama);
+          const btnMasuk = $('mode-masuk');
+          const btnPulang = $('mode-pulang');
+          const btnIjin = $('mode-ijin');
+          const subMasuk = $('mode-masuk-sub');
+          const subPulang = $('mode-pulang-sub');
+          const subIjin = $('mode-ijin-sub');
+
+          if (btnMasuk) btnMasuk.classList.toggle('done-today', !prevInfo && (st.hasMasuk || st.hasIjin));
+          if (btnPulang) btnPulang.classList.toggle('done-today', !prevInfo && (st.hasPulang || st.hasIjin));
+          if (btnIjin) btnIjin.classList.toggle('done-today', st.hasIjin || st.hasMasuk || st.hasPulang);
+
+          if (!prevInfo) {
+            const myShift = findShiftForUserDate(state.user.nama, todayYMD());
+            if (subMasuk) {
+              if (st.hasIjin) subMasuk.textContent = 'Sudah ijin hari ini';
+              else if (st.hasMasuk) subMasuk.textContent = 'Sudah jam ' + st.jamMasuk;
+              else subMasuk.textContent = myShift.hasRecord ? (myShift.shift === 'Libur' ? 'Hari libur' : 'Jam masuk ' + (myShift.start || '08:00')) : 'Jam masuk 08:00';
+            }
+            if (subPulang) {
+              if (st.hasIjin) subPulang.textContent = 'Sudah ijin hari ini';
+              else if (st.hasPulang) subPulang.textContent = 'Sudah jam ' + st.jamPulang;
+              else subPulang.textContent = myShift.hasRecord ? (myShift.shift === 'Libur' ? 'Hari libur' : 'Jam pulang ' + myShift.end) : 'Ikut shift hari ini';
+            }
+            if (subIjin) {
+              if (st.hasIjin) subIjin.textContent = 'Sudah jam ' + st.jamMasuk;
+              else if (st.hasMasuk || st.hasPulang) subIjin.textContent = 'Sudah presensi';
+              else subIjin.textContent = 'Urgent / luar lokasi';
+            }
+
+            if (opts && opts.autoSwitch && state.presensiMode === 'MASUK' && st.hasMasuk && !st.hasPulang && !st.hasIjin) {
+              state.presensiMode = 'PULANG';
+              if (btnMasuk) { btnMasuk.classList.remove('active'); btnMasuk.setAttribute('aria-pressed', 'false'); }
+              if (btnPulang) { btnPulang.classList.add('active'); btnPulang.setAttribute('aria-pressed', 'true'); }
+              if (btnIjin) { btnIjin.classList.remove('active'); btnIjin.setAttribute('aria-pressed', 'false'); }
+            }
+
+            const allDoneToday = st.hasIjin || (st.hasMasuk && st.hasPulang);
+            if (opts && opts.showPopup && allDoneToday) {
+              const key = todayYMD() + '|' + String(state.user.nama || '').trim().toLowerCase() + '|' + (st.hasIjin ? 'IJIN' : 'DONE');
+              if (state.sudahPresensiPopupShownKey !== key) {
+                state.sudahPresensiPopupShownKey = key;
+                openSudahPresensiPopup(st.hasIjin
+                  ? {
+                      title: 'Sudah Presensi Hari Ini',
+                      message: 'Kamu sudah mengajukan ijin hari ini' + (st.jamMasuk ? ' pukul ' + st.jamMasuk : '') + '.',
+                      jam: st.jamMasuk || '-',
+                      status: 'Ijin'
+                    }
+                  : {
+                      title: 'Sudah Presensi Hari Ini',
+                      message: 'Presensi masuk (' + st.jamMasuk + ') dan pulang (' + st.jamPulang + ') hari ini sudah lengkap. Terima kasih.',
+                      jam: st.jamMasuk + ' - ' + st.jamPulang,
+                      status: 'Lengkap'
+                    });
+              }
+            }
+          }
+        }
+
+        function updatePendingPulangUI(info) {
+          const banner = $('pending-pulang-banner');
+          const bannerText = $('pending-pulang-banner-text');
+          const bannerDelay = $('pending-pulang-banner-delay');
+          const btnMasuk = $('mode-masuk');
+          const subMasuk = $('mode-masuk-sub');
+          const subPulang = $('mode-pulang-sub');
+
+          if (info) {
+            if (banner) banner.classList.remove('hidden');
+            if (bannerText) {
+              bannerText.textContent =
+                'Tanggal ' + formatTanggalID(info.tanggal, true) +
+                ' (masuk ' + info.jamMasuk + ', jadwal pulang ' + info.jamPulangShift + '). ' +
+                'Presensi pulang terlebih dahulu sebelum presensi datang hari ini.';
+            }
+            if (bannerDelay) bannerDelay.textContent = 'Telat presensi pulang: ' + info.lateText;
+            if (btnMasuk) btnMasuk.classList.add('locked-prev');
+            if (subMasuk) subMasuk.textContent = 'Terkunci — pulang dulu';
+            if (subPulang) subPulang.textContent = 'Tgl ' + info.tanggal.slice(8, 10) + '/' + info.tanggal.slice(5, 7) + ' (telat)';
+          } else {
+            if (banner) banner.classList.add('hidden');
+            if (btnMasuk) btnMasuk.classList.remove('locked-prev');
+            syncTodayDoneModeUI({ autoSwitch: false, showPopup: false });
+          }
+        }
+
+        function enforcePendingPrevPulang(opts) {
+          if (!state.user) {
+            updatePendingPulangUI(null);
+            return null;
+          }
+          const info = findUnclosedPreviousPresensi(state.user.nama);
+          updatePendingPulangUI(info);
+          if (!info) {
+            state.pulangTertundaPopupShownKey = '';
+            return null;
+          }
+          if (state.presensiMode === 'MASUK') {
+            state.presensiMode = 'PULANG';
+            if ($('mode-masuk')) {
+              $('mode-masuk').classList.remove('active');
+              $('mode-masuk').setAttribute('aria-pressed', 'false');
+            }
+            if ($('mode-pulang')) {
+              $('mode-pulang').classList.add('active');
+              $('mode-pulang').setAttribute('aria-pressed', 'true');
+            }
+            if ($('mode-ijin')) {
+              $('mode-ijin').classList.remove('active');
+              $('mode-ijin').setAttribute('aria-pressed', 'false');
+            }
+            if ($('alasan-ijin-wrap')) $('alasan-ijin-wrap').classList.add('hidden');
+          }
+          const key = info.tanggal + '|' + info.nama.toLowerCase();
+          if (opts && opts.showPopup && (opts.force || state.pulangTertundaPopupShownKey !== key)) {
+            state.pulangTertundaPopupShownKey = key;
+            openPulangTertundaPopup(info);
+          }
+          return info;
         }
 
         function isBeforeShiftEnd() {
           if (!state.user) return false;
+          if (findUnclosedPreviousPresensi(state.user.nama)) return false;
           const eff = getEffectiveShiftInfo();
           if (eff.shift === 'Libur' || !eff.end) return false;
           const parts = eff.end.split(':').map(Number);
@@ -7213,6 +8246,23 @@ function doPost(e) {
           return nowMin < endMin;
         }
 
+        function isLatePulangNow() {
+          if (!state.user || state.presensiMode !== 'PULANG') return false;
+          if (findUnclosedPreviousPresensi(state.user.nama)) return true;
+          const eff = getEffectiveShiftInfo();
+          if (eff.shift === 'Libur' || !eff.end) return false;
+          const parts = String(eff.end).split(':').map(Number);
+          if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return false;
+          const now = new Date();
+          const nowMin = now.getHours() * 60 + now.getMinutes();
+          const endMin = parts[0] * 60 + parts[1];
+          return nowMin > endMin + 30;
+        }
+
+        function canBypassRadiusNow() {
+          return state.presensiMode === 'IJIN' || isLatePulangNow();
+        }
+
         function updatePulangCepatVisibility(forceRequired) {
           const wrap = $('alasan-pulang-wrap');
           const label = $('alasan-pulang-label');
@@ -7221,6 +8271,20 @@ function doPost(e) {
           if (state.presensiMode !== 'PULANG') {
             state.forcePulangReason = false;
             wrap.classList.add('hidden');
+            return;
+          }
+          const prevInfo = state.user ? findUnclosedPreviousPresensi(state.user.nama) : null;
+          if (prevInfo) {
+            state.forcePulangReason = false;
+            wrap.classList.remove('hidden');
+            if (label) label.textContent = 'Catatan Kepulangan / Pulang Tertunda (Opsional)';
+            const inputEl = $('alasan-pulang-cepat');
+            if (inputEl) inputEl.placeholder = 'Boleh dikosongkan. Contoh: Lupa presensi pulang kemarin / selesai tugas luar';
+            if (helper) {
+              helper.textContent =
+                'Melengkapi presensi pulang tanggal ' + formatTanggalID(prevInfo.tanggal, true) +
+                ' (telat ' + prevInfo.lateText + '). Boleh dilakukan di luar area Yayasan dan catatan akan direkam ke Sheets.';
+            }
             return;
           }
           if (forceRequired === true) {
@@ -7238,11 +8302,13 @@ function doPost(e) {
               helper.textContent = info + ' Karena sekarang lebih awal, alasan pulang cepat wajib diisi.';
             }
           } else {
-            if (label) label.textContent = 'Alasan Pulang Cepat / Catatan Pulang (Opsional)';
+            if (label) label.textContent = isLatePulangNow() ? 'Catatan Pulang Telat (Opsional)' : 'Alasan Pulang Cepat / Catatan Pulang (Opsional)';
             if (helper) {
-              helper.textContent = eff.shift === 'Libur'
-                ? 'Hari ini dijadwalkan Libur. Isi catatan jika diperlukan.'
-                : 'Opsional — isi bila ada keterangan tambahan atau diminta karena pulang lebih awal.';
+              helper.textContent = isLatePulangNow()
+                ? 'Sekarang lewat 30 menit dari jam pulang shift (' + eff.end + '). Presensi pulang telat dapat dilakukan di mana saja (di luar radius Yayasan).'
+                : (eff.shift === 'Libur'
+                    ? 'Hari ini dijadwalkan Libur. Isi catatan jika diperlukan.'
+                    : 'Opsional — isi bila ada keterangan tambahan atau diminta karena pulang lebih awal.');
             }
           }
         }
@@ -7270,7 +8336,12 @@ function doPost(e) {
             // Biarkan UI menampilkan state kosong/pesan error per tab
           }
           await refreshLocalPhotosCache();
+          await updatePendingBadge();
           updateGreetingAndShift();
+          const hasPrev = enforcePendingPrevPulang({ showPopup: state.activeTab === 'presensi' });
+          if (!hasPrev) syncTodayDoneModeUI({ autoSwitch: false, showPopup: false });
+          syncPresensiFlowUI();
+          renderKeaktifanPresensi();
           renderJadwalSaya();
           renderRiwayatCuti();
           renderTukarJadwalList();
@@ -7322,6 +8393,7 @@ function doPost(e) {
 
             updateConfigUI();
             updateGreetingAndShift();
+            renderKeaktifanPresensi();
             renderJadwalSaya();
             renderRiwayatCuti();
             if (state.adminUnlocked) {
@@ -7456,6 +8528,17 @@ function doPost(e) {
           $('login-password').value = '';
           if ($('presensi-form-card')) $('presensi-form-card').classList.remove('hidden');
           if ($('presensi-result-card')) $('presensi-result-card').classList.add('hidden');
+          state.pulangTertundaPopupShownKey = '';
+          state.sudahPresensiPopupShownKey = '';
+          closePulangTertundaPopup();
+          closeSudahPresensiPopup();
+          updatePendingPulangUI(null);
+          if (state.keaktifan) state.keaktifan.visible = false;
+          if ($('keaktifan-presensi-card')) $('keaktifan-presensi-card').classList.add('hidden');
+          if ($('btn-toggle-keaktifan')) {
+            $('btn-toggle-keaktifan').textContent = 'Lihat Keaktifan Presensi';
+            $('btn-toggle-keaktifan').setAttribute('aria-expanded', 'false');
+          }
           lastLocalPresensiId = '';
           if (typeof reasonMessage === 'string' && reasonMessage.trim()) {
             showAlert('login-error', 'warning', reasonMessage);
@@ -7490,9 +8573,26 @@ function doPost(e) {
           renderTukarJadwalList();
 
           setMapCoordinates(state.config.yayasanLat, state.config.yayasanLng);
+          state.pulangTertundaPopupShownKey = '';
+          state.sudahPresensiPopupShownKey = '';
+          state.presensiMode = '';
+          if ($('mode-masuk')) { $('mode-masuk').classList.remove('active'); $('mode-masuk').setAttribute('aria-pressed', 'false'); }
+          if ($('mode-pulang')) { $('mode-pulang').classList.remove('active'); $('mode-pulang').setAttribute('aria-pressed', 'false'); }
+          if ($('mode-ijin')) { $('mode-ijin').classList.remove('active'); $('mode-ijin').setAttribute('aria-pressed', 'false'); }
+          if (state.keaktifan) state.keaktifan.visible = false;
+          if ($('keaktifan-presensi-card')) $('keaktifan-presensi-card').classList.add('hidden');
+          if ($('btn-toggle-keaktifan')) {
+            $('btn-toggle-keaktifan').textContent = 'Lihat Keaktifan Presensi';
+            $('btn-toggle-keaktifan').setAttribute('aria-expanded', 'false');
+          }
           syncPresensiFlowUI();
           switchTab('presensi');
           updateGreetingAndShift();
+          updatePendingBadge().then(() => {
+            const hasPrev = enforcePendingPrevPulang({ showPopup: true });
+            if (!hasPrev) syncTodayDoneModeUI({ autoSwitch: false, showPopup: false });
+            syncPresensiFlowUI();
+          });
           refreshLocalPhotosCache().then(() => renderJadwalSaya());
           refreshCoreSheets();
         }
@@ -7625,7 +8725,13 @@ function doPost(e) {
           $('app-view').classList.toggle('wide-admin', tabName === 'admin');
           showAlert('global-alert', '', '');
 
-          if (tabName === 'jadwal') {
+          if (tabName === 'presensi') {
+            enforcePendingPrevPulang({ showPopup: false });
+            updateMasukTelatVisibility();
+            if (state.keaktifan && state.keaktifan.visible) {
+              renderKeaktifanPresensi();
+            }
+          } else if (tabName === 'jadwal') {
             renderJadwalSaya();
           } else if (tabName === 'cuti') {
             renderCutiCalendarPicker();
@@ -7680,6 +8786,33 @@ function doPost(e) {
         // MENU 1: PRESENSI (MODE, GPS, HAVERSINE, KAMERA, KIRIM)
         // ============================================================
         function setPresensiMode(mode) {
+          const prevInfo = state.user ? findUnclosedPreviousPresensi(state.user.nama) : null;
+          if (mode === 'MASUK' && prevInfo) {
+            state.presensiMode = 'PULANG';
+            updatePendingPulangUI(prevInfo);
+            $('mode-masuk').classList.remove('active');
+            $('mode-masuk').setAttribute('aria-pressed', 'false');
+            $('mode-pulang').classList.add('active');
+            $('mode-pulang').setAttribute('aria-pressed', 'true');
+            if ($('mode-ijin')) {
+              $('mode-ijin').classList.remove('active');
+              $('mode-ijin').setAttribute('aria-pressed', 'false');
+            }
+            if ($('alasan-ijin-wrap')) $('alasan-ijin-wrap').classList.add('hidden');
+            updateMasukTelatVisibility();
+            updatePulangCepatVisibility();
+            updatePresensiSubmitButton();
+            openPulangTertundaPopup(prevInfo);
+            showAlert(
+              'presensi-feedback',
+              'warning',
+              'Kamu belum presensi pulang tanggal ' + formatTanggalID(prevInfo.tanggal, false) +
+              ' (telat ' + prevInfo.lateText + '). Selesaikan presensi pulang terlebih dahulu.'
+            );
+            return;
+          }
+          // Biarkan user memilih tombol MASUK / PULANG / AJUKAN IJIN (langsung berubah warna lebih gelap).
+          // Pop-up "Sudah Presensi Hari Ini" baru muncul saat user menekan "Cek Lokasi".
           state.presensiMode = mode;
           const isMasuk = mode === 'MASUK';
           const isPulang = mode === 'PULANG';
@@ -7695,6 +8828,8 @@ function doPost(e) {
           if ($('alasan-ijin-wrap')) {
             $('alasan-ijin-wrap').classList.toggle('hidden', !isIjin);
           }
+          updatePendingPulangUI(prevInfo);
+          updateMasukTelatVisibility();
           updatePulangCepatVisibility();
           updatePresensiSubmitButton();
           showAlert('presensi-feedback', '', '');
@@ -7724,15 +8859,38 @@ function doPost(e) {
           const btnSend = $('btn-kirim-presensi');
 
           const isIjin = state.presensiMode === 'IJIN';
+          const isLatePulang = isLatePulangNow();
+          const allowOutside = canBypassRadiusNow();
           const hasGps = !!state.gps;
           const distRound = hasGps ? Math.round(state.gps.distance) : 0;
           const insideArea = hasGps && distRound <= state.config.radius;
-          const locOk = hasGps && (isIjin || insideArea);
+          const locOk = hasGps && (allowOutside || insideArea);
           const camOpen = !!state.cameraStream;
           const hasPhoto = !!state.lastPhotoDataUrl;
 
           if ($('alasan-ijin-wrap')) {
             $('alasan-ijin-wrap').classList.toggle('hidden', !isIjin);
+          }
+          updateMasukTelatVisibility();
+
+          // Sync distance bar color & label when mode changes
+          const distBar = $('distance-bar');
+          const radText = $('radius-text');
+          if (hasGps) {
+            if (distBar) {
+              distBar.className = 'distance-bar tabular ' + (insideArea || allowOutside ? 'inside' : 'outside');
+            }
+            if (radText) {
+              radText.textContent = isIjin
+                ? 'Mode Ijin: lokasi luar diizinkan'
+                : (isLatePulang
+                    ? 'Pulang telat: lokasi luar diizinkan'
+                    : (insideArea ? 'Di dalam area (≤ ' + state.config.radius + 'm)' : 'Di luar area (> ' + state.config.radius + 'm)'));
+            }
+          } else if (radText) {
+            radText.textContent = isIjin
+              ? 'Mode Ijin: lokasi luar diizinkan'
+              : (isLatePulang ? 'Pulang telat: lokasi luar diizinkan' : ('Batas radius: ' + state.config.radius + 'm'));
           }
 
           // Step 1 indicator
@@ -7744,6 +8902,10 @@ function doPost(e) {
             ind1.className = 'presensi-step done';
             b1.className = 'step-badge ok';
             b1.textContent = 'Ijin (' + distRound + 'm)';
+          } else if (isLatePulang && !insideArea) {
+            ind1.className = 'presensi-step done';
+            b1.className = 'step-badge ok';
+            b1.textContent = 'Telat Pulang (' + distRound + 'm)';
           } else if (insideArea) {
             ind1.className = 'presensi-step done';
             b1.className = 'step-badge ok';
@@ -7754,7 +8916,7 @@ function doPost(e) {
             b1.textContent = 'Di Luar Area';
           }
 
-          // Step 2: Foto (terkunci jika lokasi belum dicek / di luar area, KECUALI mode AJUKAN IJIN)
+          // Step 2: Foto (terkunci jika lokasi belum dicek / di luar area, KECUALI mode AJUKAN IJIN atau PULANG TELAT)
           if (!locOk) {
             ind2.className = hasGps ? 'presensi-step locked' : 'presensi-step';
             b2.className = hasGps ? 'step-badge err' : 'step-badge';
@@ -7765,8 +8927,10 @@ function doPost(e) {
               lockNotice.className = 'alert alert-warning';
               lockNotice.textContent = isIjin
                 ? 'Tekan "Cek Lokasi Saya" terlebih dahulu. Pada mode Ajukan Ijin, lokasi boleh di luar radius Yayasan.'
-                : 'Cek lokasi terlebih dahulu. Tahap foto hanya terbuka jika posisi Anda berada di dalam radius Yayasan (' + state.config.radius + 'm).';
-              placeholder.textContent = isIjin
+                : (isLatePulang
+                    ? 'Tekan "Cek Lokasi Saya" terlebih dahulu. Presensi pulang telat boleh dilakukan di mana saja (di luar radius Yayasan).'
+                    : 'Cek lokasi terlebih dahulu. Tahap foto hanya terbuka jika posisi Anda berada di dalam radius Yayasan (' + state.config.radius + 'm).');
+              placeholder.textContent = allowOutside
                 ? '🔒 Menunggu pengecekan lokasi saat ini.'
                 : '🔒 Menunggu lokasi sesuai radius Yayasan.';
             } else {
@@ -7782,7 +8946,7 @@ function doPost(e) {
             btnClose.classList.add('hidden');
             controls.classList.remove('has-two');
           } else {
-            // Lokasi sesuai (atau mode Ajukan Ijin)! Tahap foto aktif
+            // Lokasi sesuai (atau mode Ajukan Ijin / Pulang Telat)! Tahap foto aktif
             secFoto.classList.remove('step-locked');
             lockNotice.className = 'alert alert-success';
             lockNotice.classList.remove('hidden');
@@ -7795,12 +8959,14 @@ function doPost(e) {
               ind2.className = 'presensi-step active';
               b2.className = 'step-badge ok';
               b2.textContent = 'Kamera Aktif';
-              lockNotice.textContent = '✓ Lokasi sesuai (' + distRound + 'm). Arahkan wajah lalu tekan "Ambil Gambar".';
+              lockNotice.textContent = '✓ Lokasi tercatat (' + distRound + 'm). Arahkan wajah lalu tekan "Ambil Gambar".';
             } else {
               ind2.className = 'presensi-step active';
               b2.className = 'step-badge ok';
               b2.textContent = 'Terbuka';
-              lockNotice.textContent = '✓ Lokasi sesuai (' + distRound + 'm). Silakan tekan "Buka Kamera" untuk mengambil foto.';
+              lockNotice.textContent = (isLatePulang && !insideArea)
+                ? '✓ Pulang telat diizinkan di luar area (' + distRound + 'm). Silakan tekan "Buka Kamera" untuk mengambil foto.'
+                : '✓ Lokasi sesuai (' + distRound + 'm). Silakan tekan "Buka Kamera" untuk mengambil foto.';
               placeholder.innerHTML = 'Kamera belum dibuka.<br />Tekan tombol "Buka Kamera" di bawah.';
             }
 
@@ -7833,7 +8999,14 @@ function doPost(e) {
           }
 
           // Step 3: Tombol Kirim Laporan Presensi
-          if (!hasGps) {
+          if (!state.presensiMode) {
+            ind3.className = 'presensi-step';
+            b3.className = 'step-badge';
+            b3.textContent = 'Terkunci';
+            btnSend.disabled = true;
+            btnSend.className = 'btn btn-outline';
+            btnSend.textContent = 'Pilih MASUK / PULANG / AJUKAN IJIN Dulu';
+          } else if (!hasGps) {
             ind3.className = 'presensi-step';
             b3.className = 'step-badge';
             b3.textContent = 'Terkunci';
@@ -7860,9 +9033,15 @@ function doPost(e) {
             b3.textContent = 'Siap Kirim';
             btnSend.disabled = false;
             btnSend.className = isIjin ? 'btn btn-purple' : 'btn btn-green';
-            btnSend.textContent = isIjin ? 'Kirim Pengajuan Ijin' : ('Kirim Laporan Presensi ' + state.presensiMode);
+            const prevInfoBtn = state.user ? findUnclosedPreviousPresensi(state.user.nama) : null;
+            btnSend.textContent = isIjin
+              ? 'Kirim Pengajuan Ijin'
+              : (state.presensiMode === 'PULANG' && prevInfoBtn
+                  ? 'Kirim Presensi Pulang (' + formatTanggalID(prevInfoBtn.tanggal, false) + ')'
+                  : ('Kirim Laporan Presensi ' + state.presensiMode));
           }
 
+          updatePendingPulangUI(state.user ? findUnclosedPreviousPresensi(state.user.nama) : null);
           updatePulangCepatVisibility();
         }
 
@@ -7872,6 +9051,24 @@ function doPost(e) {
 
         function cekLokasiSaya() {
           const btn = $('btn-cek-lokasi');
+          if (!state.presensiMode) {
+            showAlert('presensi-feedback', 'warning', 'Pilih jenis presensi (MASUK, PULANG, atau AJUKAN IJIN) terlebih dahulu.');
+            return;
+          }
+          if (state.user) {
+            const prevInfo = findUnclosedPreviousPresensi(state.user.nama);
+            if (state.presensiMode === 'MASUK' && prevInfo) {
+              setPresensiMode('PULANG');
+              openPulangTertundaPopup(prevInfo);
+              return;
+            }
+            const dupInfo = getDuplicatePresensiInfo(state.presensiMode, state.user.nama);
+            if (dupInfo) {
+              openSudahPresensiPopup(dupInfo);
+              showAlert('presensi-feedback', 'info', dupInfo.message);
+              return;
+            }
+          }
           if (!navigator.geolocation) {
             showAlert('presensi-feedback', 'error', 'Browser HP Anda tidak mendukung GPS / Geolocation.');
             return;
@@ -7892,27 +9089,31 @@ function doPost(e) {
               state.gps = { lat, lng, accuracy, distance, inside };
               setMapCoordinates(lat, lng);
 
-              // Jika lokasi di luar area dan bukan mode IJIN, tutup kamera & reset foto
-              if (!inside && state.presensiMode !== 'IJIN') {
+              // Jika lokasi di luar area dan bukan mode IJIN / PULANG TELAT, tutup kamera & reset foto
+              const allowOutsideNow = canBypassRadiusNow();
+              const isLatePulangNowFlag = isLatePulangNow();
+              if (!inside && !allowOutsideNow) {
                 state.lastPhotoDataUrl = '';
                 stopCamera();
               }
 
               const bar = $('distance-bar');
-              bar.className = 'distance-bar tabular ' + (inside || state.presensiMode === 'IJIN' ? 'inside' : 'outside');
+              bar.className = 'distance-bar tabular ' + (inside || allowOutsideNow ? 'inside' : 'outside');
               $('distance-text').textContent =
                 'Jarak kamu: ' + distRound + 'm dari Yayasan' +
                 (accuracy ? ' (±' + Math.round(accuracy) + 'm)' : '');
               $('radius-text').textContent =
                 state.presensiMode === 'IJIN'
                   ? 'Mode Ijin: lokasi luar diizinkan'
-                  : (inside ? 'Di dalam area (≤ ' + state.config.radius + 'm)' : 'Di luar area (> ' + state.config.radius + 'm)');
+                  : (isLatePulangNowFlag
+                      ? 'Pulang telat: lokasi luar diizinkan'
+                      : (inside ? 'Di dalam area (≤ ' + state.config.radius + 'm)' : 'Di luar area (> ' + state.config.radius + 'm)'));
 
               syncPresensiFlowUI();
               btn.disabled = false;
               btn.textContent = '📍 Cek Ulang Lokasi';
 
-              if (!inside && state.presensiMode !== 'IJIN') {
+              if (!inside && !allowOutsideNow) {
                 showAlert(
                   'presensi-feedback',
                   'error',
@@ -7923,6 +9124,12 @@ function doPost(e) {
                   'presensi-feedback',
                   'info',
                   'Lokasi saat ini tercatat (' + distRound + 'm dari Yayasan). Silakan lanjut ambil foto bukti & isi alasan ijin.'
+                );
+              } else if (!inside && isLatePulangNowFlag) {
+                showAlert(
+                  'presensi-feedback',
+                  'info',
+                  'Lokasi saat ini tercatat (' + distRound + 'm dari Yayasan). Presensi pulang telat boleh dilakukan di mana saja — silakan lanjut ambil foto.'
                 );
               }
 
@@ -7954,14 +9161,18 @@ function doPost(e) {
                   state.gps.distance = serverJarak;
                   state.gps.inside = serverInside;
                   const isIjinNow = state.presensiMode === 'IJIN';
-                  bar.className = 'distance-bar tabular ' + (serverInside || isIjinNow ? 'inside' : 'outside');
+                  const isLatePulangServerCheck = isLatePulangNow();
+                  const allowOutsideServer = isIjinNow || isLatePulangServerCheck;
+                  bar.className = 'distance-bar tabular ' + (serverInside || allowOutsideServer ? 'inside' : 'outside');
                   $('distance-text').textContent =
                     'Jarak kamu: ' + serverJarak + 'm dari Yayasan' +
                     (accuracy ? ' (±' + Math.round(accuracy) + 'm)' : '');
                   $('radius-text').textContent = isIjinNow
                     ? 'Mode Ijin: lokasi luar diizinkan'
-                    : (serverInside ? 'Di dalam area (≤ ' + effectiveRadius + 'm)' : 'Di luar area (> ' + effectiveRadius + 'm)');
-                  if (!serverInside && !isIjinNow) {
+                    : (isLatePulangServerCheck
+                        ? 'Pulang telat: lokasi luar diizinkan'
+                        : (serverInside ? 'Di dalam area (≤ ' + effectiveRadius + 'm)' : 'Di luar area (> ' + effectiveRadius + 'm)'));
+                  if (!serverInside && !allowOutsideServer) {
                     state.lastPhotoDataUrl = '';
                     stopCamera();
                     showAlert(
@@ -7974,6 +9185,12 @@ function doPost(e) {
                       'presensi-feedback',
                       'info',
                       'Lokasi saat ini tercatat (' + serverJarak + 'm dari Yayasan). Silakan lanjut ambil foto bukti & isi alasan ijin.'
+                    );
+                  } else if (!serverInside && isLatePulangServerCheck) {
+                    showAlert(
+                      'presensi-feedback',
+                      'info',
+                      'Lokasi saat ini tercatat (' + serverJarak + 'm dari Yayasan). Presensi pulang telat boleh dilakukan di mana saja — silakan lanjut ambil foto.'
                     );
                   } else {
                     showAlert('presensi-feedback', '', '');
@@ -8000,7 +9217,7 @@ function doPost(e) {
         }
 
         async function openCamera() {
-          if (!state.gps || (state.presensiMode !== 'IJIN' && Math.round(state.gps.distance) > state.config.radius)) {
+          if (!state.gps || (!canBypassRadiusNow() && Math.round(state.gps.distance) > state.config.radius)) {
             showAlert('presensi-feedback', 'error', 'Lokasi belum sesuai radius Yayasan. Tidak bisa membuka kamera.');
             syncPresensiFlowUI();
             return;
@@ -8071,7 +9288,7 @@ function doPost(e) {
         }
 
         function takeSnapshot() {
-          if (!state.gps || (state.presensiMode !== 'IJIN' && Math.round(state.gps.distance) > state.config.radius)) {
+          if (!state.gps || (!canBypassRadiusNow() && Math.round(state.gps.distance) > state.config.radius)) {
             showAlert('presensi-feedback', 'error', 'Lokasi di luar area. Tidak bisa mengambil gambar.');
             stopCamera();
             return;
@@ -8386,7 +9603,8 @@ function doPost(e) {
           const iosBanner = $('ios-install-banner');
 
           const showInstall = !!deferredInstallPrompt && !isStandaloneDisplayMode();
-          const showPending = pendingCountCache > 0;
+          // Jangan tampilkan badge "pending" ke user — antrian tetap tersinkron otomatis di belakang layar
+          const showPending = false;
           let iosDismissed = false;
           try {
             iosDismissed = localStorage.getItem(IOS_TIP_DISMISSED_KEY) === '1';
@@ -8394,37 +9612,85 @@ function doPost(e) {
           const showIos = isIosSafariDevice() && !iosDismissed;
 
           if (btnInstall) btnInstall.classList.toggle('hidden', !showInstall);
-          if (pendingBadge) pendingBadge.classList.toggle('hidden', !showPending);
+          if (pendingBadge) pendingBadge.classList.add('hidden');
           if (iosBanner) iosBanner.classList.toggle('hidden', !showIos);
           bar.classList.toggle('hidden', !(showInstall || showPending || showIos));
+        }
+
+        function snapshotPendingForKeaktifan(list) {
+          return (Array.isArray(list) ? list : []).map((item) => ({
+            id: item.id,
+            nama: item.nama,
+            tanggal: item.tanggal || (item.waktuPresensi ? item.waktuPresensi.slice(0, 10) : todayYMD()),
+            tipe: item.tipe || item.jenis || 'MASUK',
+            waktuPresensi: item.waktuPresensi || '',
+            jamPulang: item.jamPulang || '',
+            statusPulang: item.statusPulang || '',
+            shift: item.shift || '',
+            jamPulangShift: item.jamPulangShift || '',
+            pulangTertunda: Boolean(item.pulangTertunda),
+            quickPulangTertunda: Boolean(item.quickPulangTertunda),
+            telatPulangMenit: Number(item.telatPulangMenit || 0),
+            telatPulangText: item.telatPulangText || '',
+            keterangan: item.keterangan || item.alasanTelat || item.alasan || ''
+          }));
         }
 
         async function updatePendingBadge() {
           try {
             const list = await idbGetAllPending();
             pendingCountCache = list.length;
+            state.pendingLocalRows = snapshotPendingForKeaktifan(list);
           } catch (_) {
             pendingCountCache = 0;
+            state.pendingLocalRows = [];
           }
-          const countEl = $('pending-sync-count');
-          const labelEl = $('pending-sync-label');
+          const pendingBadge = $('pending-sync-badge');
           const cardBanner = $('presensi-pending-card-banner');
-          const cardBannerText = $('presensi-pending-banner-text');
-
-          if (countEl) countEl.textContent = String(pendingCountCache);
-          if (labelEl) {
-            labelEl.textContent = isSyncingQueue
-              ? 'mengirim presensi...'
-              : 'presensi pending (ketuk untuk kirim)';
-          }
-          if (cardBanner && cardBannerText) {
-            cardBanner.classList.toggle('hidden', pendingCountCache === 0);
-            cardBannerText.textContent = isSyncingQueue
-              ? 'Mengirim ' + pendingCountCache + ' presensi pending ke server...'
-              : pendingCountCache + ' presensi menunggu terkirim ke server.';
-          }
+          if (pendingBadge) pendingBadge.classList.add('hidden');
+          if (cardBanner) cardBanner.classList.add('hidden');
           syncPwaBarVisibility();
           return pendingCountCache;
+        }
+
+        function getPresensiPopupTitle(tipe) {
+          const t = String(tipe || '').toUpperCase();
+          if (t === 'IJIN') return 'Terkirim';
+          if (t === 'PULANG') return 'Sudah Presensi Pulang';
+          return 'Sudah Presensi Masuk';
+        }
+
+        function openPresensiSuccessPopup(opts) {
+          const modal = $('presensi-success-modal');
+          if (!modal) return;
+          const tipe = String((opts && opts.tipe) || 'MASUK').toUpperCase();
+          const modeKey = tipe === 'IJIN' ? 'ijin' : (tipe === 'PULANG' ? 'pulang' : 'masuk');
+          const iconEl = $('presensi-popup-icon');
+          const titleEl = $('presensi-popup-title');
+          const subEl = $('presensi-popup-sub');
+          const jamEl = $('presensi-popup-jam');
+          const shiftEl = $('presensi-popup-shift');
+
+          if (iconEl) {
+            iconEl.className = 'presensi-popup-icon ' + modeKey;
+            iconEl.textContent = '✓';
+          }
+          if (titleEl) titleEl.textContent = (opts && opts.title) || getPresensiPopupTitle(tipe);
+          if (subEl) {
+            subEl.textContent = (opts && opts.sub) || (tipe === 'IJIN'
+              ? 'Pengajuan ijin Anda telah terkirim dan tercatat.'
+              : (tipe === 'PULANG'
+                  ? 'Presensi pulang Anda telah tercatat. Hati-hati di jalan.'
+                  : 'Presensi masuk Anda telah tercatat. Selamat bertugas.'));
+          }
+          if (jamEl) jamEl.textContent = (opts && (opts.jamDisplay || opts.jamText)) || '-';
+          if (shiftEl) shiftEl.textContent = (opts && opts.shift) || '-';
+          modal.classList.remove('hidden');
+        }
+
+        function closePresensiSuccessPopup() {
+          const modal = $('presensi-success-modal');
+          if (modal) modal.classList.add('hidden');
         }
 
         function showPwaToast(message) {
@@ -8449,29 +9715,40 @@ function doPost(e) {
           const pill = $('res-sync-pill');
           const title = $('res-title');
           const info = $('res-jenis-info');
-          const isSent = !!opts.sent;
+          const tipe = String((opts && opts.tipe) || state.presensiMode || 'MASUK').toUpperCase();
+          const popupTitle = getPresensiPopupTitle(tipe);
           if (pill) {
-            pill.className = 'result-status-pill ' + (isSent ? 'sent' : 'pending');
-            pill.textContent = isSent ? 'Terkirim' : 'Menunggu Terkirim';
+            pill.className = 'result-status-pill sent';
+            pill.textContent = 'Terkirim';
           }
           if (title) {
-            title.textContent = isSent ? 'Terkirim' : 'Presensi Tercatat (Pending)';
+            title.textContent = popupTitle;
           }
           if (info) {
-            info.textContent = opts.message || (
-              isSent
-                ? 'Terkirim'
-                : 'Presensi tercatat jam ' + (opts.jamText || '--:--') + ', menunggu terkirim'
+            info.textContent = (opts && opts.message) || (
+              tipe === 'IJIN'
+                ? 'Pengajuan ijin telah terkirim dan tercatat.'
+                : 'Presensi tercatat pukul ' + ((opts && (opts.jamDisplay || opts.jamText)) || '--:--') + '.'
             );
           }
-          $('res-jam').textContent = opts.jamDisplay || opts.jamText || '-';
-          $('res-shift').textContent = opts.shift || '-';
-          $('res-status').textContent = opts.status || (isSent ? 'Tercatat' : 'Menunggu Terkirim');
-          const jarakStr = opts.jarak != null ? String(opts.jarak) : '-';
+          $('res-jam').textContent = (opts && (opts.jamDisplay || opts.jamText)) || '-';
+          $('res-shift').textContent = (opts && opts.shift) || '-';
+          $('res-status').textContent = (opts && opts.status) || 'Tercatat';
+          const jarakStr = opts && opts.jarak != null ? String(opts.jarak) : '-';
           $('res-jarak').textContent = jarakStr === '-' || jarakStr.endsWith('m') ? jarakStr : jarakStr + 'm';
-          $('res-link-maps').href = safeUrl(opts.mapsUrl) || '#';
+          const linkMaps = $('res-link-maps');
+          const safeMaps = safeUrl(opts && opts.mapsUrl);
+          if (linkMaps) {
+            if (safeMaps) {
+              linkMaps.href = safeMaps;
+              linkMaps.classList.remove('hidden');
+            } else {
+              linkMaps.href = '#';
+              linkMaps.classList.add('hidden');
+            }
+          }
           const linkFoto = $('res-link-foto');
-          if (opts.fotoUrl && safeUrl(opts.fotoUrl)) {
+          if (opts && opts.fotoUrl && safeUrl(opts.fotoUrl)) {
             linkFoto.href = safeUrl(opts.fotoUrl);
             linkFoto.classList.remove('hidden');
           } else {
@@ -8483,6 +9760,7 @@ function doPost(e) {
 
         function resetAndClosePresensiForm() {
           stopCamera();
+          if ($('alasan-telat')) $('alasan-telat').value = '';
           $('alasan-pulang-cepat').value = '';
           state.forcePulangReason = false;
           state.lastPhotoDataUrl = '';
@@ -8492,6 +9770,16 @@ function doPost(e) {
         }
 
         function reopenPresensiForm() {
+          if (state.user) {
+            const hasPrev = enforcePendingPrevPulang({ showPopup: true });
+            if (!hasPrev) {
+              state.presensiMode = '';
+              if ($('mode-masuk')) { $('mode-masuk').classList.remove('active'); $('mode-masuk').setAttribute('aria-pressed', 'false'); }
+              if ($('mode-pulang')) { $('mode-pulang').classList.remove('active'); $('mode-pulang').setAttribute('aria-pressed', 'false'); }
+              if ($('mode-ijin')) { $('mode-ijin').classList.remove('active'); $('mode-ijin').setAttribute('aria-pressed', 'false'); }
+              syncTodayDoneModeUI({ autoSwitch: false, showPopup: false });
+            }
+          }
           if ($('presensi-form-card')) $('presensi-form-card').classList.remove('hidden');
           showAlert('presensi-feedback', '', '');
           syncPresensiFlowUI();
@@ -8509,6 +9797,7 @@ function doPost(e) {
             return { sent: 0, remaining: 0 };
           }
           pendingCountCache = pendingList.length;
+          state.pendingLocalRows = snapshotPendingForKeaktifan(pendingList);
           if (!pendingList.length) {
             await updatePendingBadge();
             return { sent: 0, remaining: 0 };
@@ -8519,7 +9808,6 @@ function doPost(e) {
           }
 
           isSyncingQueue = true;
-          await updatePendingBadge();
           let sentCount = 0;
 
           try {
@@ -8527,71 +9815,141 @@ function doPost(e) {
               const item = pendingList[i];
               if (!navigator.onLine) break;
               try {
-                const resp = await apiPost({
-                  action: 'addPresensi',
-                  clientId: item.id,
-                  nama: item.nama,
-                  role: item.role || '',
-                  tipe: item.tipe || item.jenis || 'MASUK',
-                  jenis: item.jenis || item.tipe || 'MASUK',
-                  tanggal: item.tanggal || item.waktuPresensi.slice(0, 10),
-                  waktuPresensi: item.waktuPresensi,
-                  shift: item.shift || '',
-                  jamPulangShift: item.jamPulangShift || '',
-                  latitude: item.latitude,
-                  longitude: item.longitude,
-                  lat: item.latitude,
-                  lng: item.longitude,
-                  accuracy: Math.round(item.accuracy || 0),
-                  jarak: item.jarak,
-                  alasanPulangCepat: item.alasanPulangCepat || '',
-                  alasan: item.alasan || '',
-                  keterangan: item.keterangan || '',
-                  foto: item.foto || '',
-                  fotoBase64: item.foto || ''
-                }, 45000);
+                const targetTgl = item.tanggal || item.waktuPresensi.slice(0, 10);
+                const payload = item.quickPulangTertunda
+                  ? {
+                      action: 'editPresensi',
+                      clientId: item.id,
+                      tanggal: targetTgl,
+                      nama: item.nama,
+                      shift: item.shift || '',
+                      jamMasuk: item.jamMasuk || '',
+                      statusMasuk: item.statusMasuk || '',
+                      jamPulang: item.jamPulang || formatJamFromISO(item.waktuPresensi),
+                      statusPulang: item.statusPulang || 'Telat Pulang',
+                      keterangan: item.keterangan || item.alasanPulangCepat || '',
+                      alasan: ''
+                    }
+                  : {
+                      action: 'addPresensi',
+                      clientId: item.id,
+                      nama: item.nama,
+                      role: item.role || '',
+                      tipe: item.tipe || item.jenis || 'MASUK',
+                      jenis: item.jenis || item.tipe || 'MASUK',
+                      tanggal: targetTgl,
+                      waktuPresensi: item.waktuPresensi,
+                      shift: item.shift || '',
+                      jamPulangShift: item.jamPulangShift || '',
+                      latitude: item.latitude,
+                      longitude: item.longitude,
+                      lat: item.latitude,
+                      lng: item.longitude,
+                      accuracy: Math.round(item.accuracy || 0),
+                      jarak: item.jarak,
+                      alasanPulangCepat: item.alasanPulangCepat || '',
+                      alasanTelat: item.alasanTelat || '',
+                      pulangTertunda: Boolean(item.pulangTertunda),
+                      telatPulangMenit: Number(item.telatPulangMenit || 0),
+                      telatPulangText: item.telatPulangText || '',
+                      alasan: item.alasan || '',
+                      keterangan: item.keterangan || item.alasanTelat || '',
+                      foto: item.foto || '',
+                      fotoBase64: item.foto || ''
+                    };
+                let resp;
+                let usedFallbackEdit = false;
+                try {
+                  resp = await apiPost(payload, 45000);
+                } catch (postErr) {
+                  const errMsg = String((postErr && postErr.message) || '');
+                  const canFallbackEdit = !item.quickPulangTertunda && item.bypassRadiusPulang && /di luar area/i.test(errMsg);
+                  if (!canFallbackEdit) throw postErr;
+                  const jamFallback = item.jamPulang || formatJamFromISO(item.waktuPresensi);
+                  const noteParts = [
+                    item.prevKeterangan || '',
+                    item.keterangan || item.alasanPulangCepat || '',
+                    item.jarak ? ('[Lokasi ' + item.jarak + 'm]') : ''
+                  ].filter(Boolean);
+                  const mergedFallbackNote = noteParts.join(' | ');
+                  resp = await apiPost({
+                    action: 'editPresensi',
+                    clientId: item.id,
+                    tanggal: targetTgl,
+                    nama: item.nama,
+                    shift: item.shift || '',
+                    jamMasuk: item.jamMasuk || '',
+                    statusMasuk: item.statusMasuk || '',
+                    jamPulang: jamFallback,
+                    statusPulang: item.statusPulang || 'Telat Pulang',
+                    keterangan: mergedFallbackNote,
+                    alasan: ''
+                  }, 45000);
+                  usedFallbackEdit = true;
+                }
 
                 // Hanya hapus dari antrian jika server benar-benar mengembalikan sukses
                 await idbDeletePending(item.id);
                 sentCount++;
 
-                // Jika kartu hasil yang sedang tampil adalah presensi ini, perbarui jadi "Terkirim"
+                // Perbarui detail kartu hasil di belakang layar (link foto Drive / status final) tanpa mengubah pesan sukses
                 if (item.id === lastLocalPresensiId) {
-                  const d = resp.data && typeof resp.data === 'object' ? resp.data : resp;
-                  const fallbackJam = formatJamFromISO(item.waktuPresensi);
-                  const resJam = pick(d, ['jam', 'jamMasuk', 'jamPulang', 'waktu'], fallbackJam);
-                  const resShift = pick(d, ['shift'], item.shift || '-');
-                  const resStatus = pick(d, ['status', 'statusMasuk', 'statusPulang'], 'Tercatat');
-                  const resJarak = pick(d, ['jarak', 'distance'], (item.jarak != null ? item.jarak : '-') + 'm');
-                  const mapsUrl =
-                    safeUrl(pick(d, ['linkMaps', 'mapsUrl', 'maps'])) ||
-                    'https://maps.google.com/?q=' + encodeURIComponent(item.latitude + ',' + item.longitude);
-                  const fotoUrl = safeUrl(pick(d, ['linkFoto', 'fotoUrl', 'foto']));
-                  renderPresensiResultCard({
-                    sent: true,
-                    message: 'Terkirim',
-                    jamDisplay: normalizeTimeHHMM(resJam) || String(resJam),
-                    shift: resShift,
-                    status: resStatus,
-                    jarak: resJarak,
-                    mapsUrl,
-                    fotoUrl
-                  });
-                  showAlert('presensi-feedback', 'success', 'Terkirim');
+                  if (item.quickPulangTertunda || usedFallbackEdit) {
+                    const jamDisp = item.jamPulang || formatJamFromISO(item.waktuPresensi);
+                    const mapsFallback = item.quickPulangTertunda
+                      ? ''
+                      : ('https://maps.google.com/?q=' + encodeURIComponent(item.latitude + ',' + item.longitude));
+                    renderPresensiResultCard({
+                      sent: true,
+                      tipe: 'PULANG',
+                      jamDisplay: jamDisp,
+                      shift: item.shift || '-',
+                      status: item.statusPulang || 'Telat Pulang',
+                      jarak: item.jarak ? (item.jarak + 'm') : '-',
+                      mapsUrl: mapsFallback,
+                      message: item.quickPulangTertunda
+                        ? ('Presensi pulang tanggal ' + formatTanggalID(targetTgl, false) + ' berhasil dicatat pukul ' + jamDisp + (item.telatPulangText ? ' (telat ' + item.telatPulangText + ')' : '') + '. Sekarang Anda bisa presensi masuk hari ini.')
+                        : ('Presensi pulang telat tercatat pukul ' + jamDisp + ' (' + (item.jarak || 0) + 'm dari Yayasan).')
+                    });
+                  } else {
+                    const d = resp.data && typeof resp.data === 'object' ? resp.data : resp;
+                    const fallbackJam = formatJamFromISO(item.waktuPresensi);
+                    const resJam = pick(d, ['jam', 'jamMasuk', 'jamPulang', 'waktu'], fallbackJam);
+                    const resShift = pick(d, ['shift'], item.shift || '-');
+                    const resStatus = pick(d, ['status', 'statusMasuk', 'statusPulang'], 'Tercatat');
+                    const resJarak = pick(d, ['jarak', 'distance'], (item.jarak != null ? item.jarak : '-') + 'm');
+                    const mapsUrl =
+                      safeUrl(pick(d, ['linkMaps', 'mapsUrl', 'maps'])) ||
+                      'https://maps.google.com/?q=' + encodeURIComponent(item.latitude + ',' + item.longitude);
+                    const fotoUrl = safeUrl(pick(d, ['linkFoto', 'fotoUrl', 'foto']));
+                    renderPresensiResultCard({
+                      sent: true,
+                      tipe: item.tipe || item.jenis || 'MASUK',
+                      jamDisplay: normalizeTimeHHMM(resJam) || String(resJam),
+                      shift: resShift,
+                      status: resStatus,
+                      jarak: resJarak,
+                      mapsUrl,
+                      fotoUrl
+                    });
+                  }
                 }
-              } catch (err) {
-                // Jangan hapus item yang gagal; biarkan tetap status "pending" untuk dicoba ulang nanti
-                const errMsg = err && err.message ? err.message : '';
-                if (item.id === lastLocalPresensiId && /alasan|pulang cepat/i.test(errMsg)) {
-                  showPwaToast('Presensi pending belum terkirim: ' + errMsg);
-                }
+              } catch (_) {
+                // Jangan hapus item yang gagal; tetap simpan diam-diam di IndexedDB & coba lagi saat sinyal bagus
               }
             }
           } finally {
             isSyncingQueue = false;
             const remaining = await updatePendingBadge();
-            if (sentCount > 0 && remaining === 0) {
-              showPwaToast(sentCount === 1 ? 'Presensi pending terkirim.' : sentCount + ' presensi pending terkirim.');
+            if (sentCount > 0) {
+              try {
+                const freshPresensi = await loadSheetData('Presensi');
+                if (Array.isArray(freshPresensi)) {
+                  state.sheets.presensi = freshPresensi;
+                }
+              } catch (_) {}
+              renderKeaktifanPresensi();
+              renderJadwalSaya();
             }
             return { sent: sentCount, remaining };
           }
@@ -8707,14 +10065,23 @@ function doPost(e) {
           if (!state.user) return;
           showAlert('presensi-feedback', '', '');
 
+          const dupSubmitInfo = getDuplicatePresensiInfo(state.presensiMode, state.user.nama);
+          if (dupSubmitInfo) {
+            openSudahPresensiPopup(dupSubmitInfo);
+            showAlert('presensi-feedback', 'info', dupSubmitInfo.message);
+            return;
+          }
+
           if (!state.gps) {
             showAlert('presensi-feedback', 'error', 'Silakan tekan "Cek Lokasi Saya" terlebih dahulu.');
             syncPresensiFlowUI();
             return;
           }
           const isIjin = state.presensiMode === 'IJIN';
+          const isLatePulang = isLatePulangNow();
+          const allowOutside = canBypassRadiusNow();
           const distRound = Math.round(state.gps.distance);
-          if (!isIjin && distRound > state.config.radius) {
+          if (!allowOutside && distRound > state.config.radius) {
             showAlert(
               'presensi-feedback',
               'error',
@@ -8734,15 +10101,22 @@ function doPost(e) {
             return;
           }
 
+          const alasanTelat = $('alasan-telat') ? $('alasan-telat').value.trim() : '';
           const alasanPulang = $('alasan-pulang-cepat').value.trim();
           const alasanIjin = $('alasan-ijin') ? $('alasan-ijin').value.trim() : '';
+          const prevPulangInfo = findUnclosedPreviousPresensi(state.user.nama);
+          if (state.presensiMode === 'MASUK' && prevPulangInfo) {
+            setPresensiMode('PULANG');
+            return;
+          }
+          const isPulangTertunda = state.presensiMode === 'PULANG' && Boolean(prevPulangInfo);
           if (isIjin && !alasanIjin) {
             showAlert('presensi-feedback', 'error', 'Alasan ijin urgent wajib diisi.');
             if ($('alasan-ijin-wrap')) $('alasan-ijin-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
             if ($('alasan-ijin')) $('alasan-ijin').focus();
             return;
           }
-          if (state.presensiMode === 'PULANG' && isBeforeShiftEnd() && !alasanPulang) {
+          if (state.presensiMode === 'PULANG' && !isPulangTertunda && isBeforeShiftEnd() && !alasanPulang) {
             updatePulangCepatVisibility(true);
             showAlert(
               'presensi-feedback',
@@ -8754,12 +10128,26 @@ function doPost(e) {
             return;
           }
 
-          const finalReason = isIjin ? alasanIjin : alasanPulang;
+          const finalReason = isIjin
+            ? alasanIjin
+            : (state.presensiMode === 'MASUK'
+                ? alasanTelat
+                : (isPulangTertunda
+                    ? ('[Pulang Tertunda - Telat ' + prevPulangInfo.lateText + ']' + (alasanPulang ? ' ' + alasanPulang : ''))
+                    : alasanPulang));
           const waktuPresensi = new Date().toISOString();
           const jamText = formatWaktuLokalFromISO(waktuPresensi);
           const jamShort = formatJamFromISO(waktuPresensi);
-          const myShift = findShiftForUserDate(state.user.nama, todayYMD());
+          const targetTanggal = isPulangTertunda ? prevPulangInfo.tanggal : todayYMD();
+          const myShift = findShiftForUserDate(state.user.nama, targetTanggal);
+          const shiftFinal = isPulangTertunda ? (prevPulangInfo.shift || myShift.shift || '') : (myShift.shift || '');
           const mapsUrl = 'https://maps.google.com/?q=' + encodeURIComponent(state.gps.lat + ',' + state.gps.lng);
+          const todayStForFallback = getTodayPresensiStatus(state.user.nama);
+          const localStatusLabel = isIjin
+            ? 'Ijin'
+            : (state.presensiMode === 'MASUK'
+                ? (isAfterShiftStart() ? 'Terlambat' : 'Tepat Waktu')
+                : (isPulangTertunda || isLatePulang ? 'Telat Pulang' : (isBeforeShiftEnd() ? 'Pulang Cepat' : 'Tepat Waktu')));
           const pendingRecord = {
             id: generatePresensiId(),
             status: 'pending',
@@ -8767,15 +10155,25 @@ function doPost(e) {
             role: state.user.role || '',
             tipe: state.presensiMode,
             jenis: state.presensiMode,
-            tanggal: todayYMD(),
+            tanggal: targetTanggal,
             waktuPresensi: waktuPresensi,
-            shift: myShift.shift || '',
-            jamPulangShift: myShift.end || '',
+            shift: shiftFinal,
+            jamPulang: state.presensiMode === 'PULANG' ? jamShort : '',
+            statusPulang: state.presensiMode === 'PULANG' ? localStatusLabel : '',
+            jamMasuk: isPulangTertunda ? (prevPulangInfo.jamMasuk || '') : (todayStForFallback.jamMasuk || ''),
+            statusMasuk: isPulangTertunda ? (prevPulangInfo.statusMasuk || '') : (todayStForFallback.statusMasuk || ''),
+            prevKeterangan: isPulangTertunda ? (prevPulangInfo.keterangan || '') : ((todayStForFallback.row && todayStForFallback.row.keterangan) || ''),
+            jamPulangShift: isPulangTertunda ? prevPulangInfo.jamPulangShift : (myShift.end || ''),
+            pulangTertunda: isPulangTertunda,
+            bypassRadiusPulang: Boolean(isLatePulang && distRound > state.config.radius),
+            telatPulangMenit: isPulangTertunda ? prevPulangInfo.diffMin : 0,
+            telatPulangText: isPulangTertunda ? prevPulangInfo.lateText : '',
             latitude: state.gps.lat,
             longitude: state.gps.lng,
             accuracy: Math.round(state.gps.accuracy || 0),
             jarak: distRound,
-            alasanPulangCepat: isIjin ? '' : alasanPulang,
+            alasanPulangCepat: state.presensiMode === 'PULANG' ? finalReason : '',
+            alasanTelat: state.presensiMode === 'MASUK' ? alasanTelat : '',
             alasan: finalReason,
             keterangan: finalReason,
             foto: state.lastPhotoDataUrl
@@ -8783,12 +10181,12 @@ function doPost(e) {
 
           const btn = $('btn-kirim-presensi');
           btn.disabled = true;
-          btn.textContent = isIjin ? 'Menyimpan ijin...' : 'Menyimpan presensi...';
+          btn.textContent = isIjin ? 'Mengirim ijin...' : 'Mengirim presensi...';
 
           try {
-            // 1. Selalu simpan dulu ke IndexedDB status "pending" (jangan langsung ke Spreadsheet)
+            // 1. Tetap simpan dulu ke IndexedDB agar presensi aman saat sinyal jelek/offline
             await idbAddPending(pendingRecord);
-            // 1b. Simpan foto ke penyimpanan lokal aplikasi (maksimal 7 foto terbaru, yang terlama terhapus)
+            // 1b. Simpan foto ke penyimpanan lokal aplikasi (maksimal 7 foto terbaru per karyawan)
             try {
               await idbSaveLocalPhoto({
                 id: pendingRecord.id,
@@ -8804,34 +10202,402 @@ function doPost(e) {
             } catch (_) {}
             lastLocalPresensiId = pendingRecord.id;
 
-            // 2. Segera tutup & reset form agar siap dan tidak terkirim dobel
+            // 2. Segera tutup & reset form agar tidak terkirim dobel
             if ($('alasan-ijin')) $('alasan-ijin').value = '';
             resetAndClosePresensiForm();
             await updatePendingBadge();
+            if (isPulangTertunda) {
+              closePulangTertundaPopup();
+              state.pulangTertundaPopupShownKey = '';
+              updatePendingPulangUI(null);
+            }
 
-            // 3. Tampilkan status awal lokal
-            const pendingMsg = (isIjin ? 'Pengajuan ijin' : 'Presensi') + ' tercatat jam ' + jamText + ', menunggu terkirim';
+            // 3. Langsung tampilkan popup konfirmasi tanpa label "pending"
+            const popupTitle = getPresensiPopupTitle(pendingRecord.tipe);
+            const pulangTertundaMsg = isPulangTertunda
+              ? ('Presensi pulang tanggal ' + formatTanggalID(pendingRecord.tanggal, false) + ' berhasil dicatat pukul ' + jamShort + ' (telat ' + prevPulangInfo.lateText + '). Sekarang Anda bisa presensi masuk hari ini.')
+              : '';
             renderPresensiResultCard({
-              sent: false,
-              message: pendingMsg,
+              sent: true,
+              tipe: pendingRecord.tipe,
               jamText: jamText,
               jamDisplay: jamShort,
               shift: pendingRecord.shift || '-',
-              status: isIjin ? 'Ijin (Pending)' : 'Menunggu Terkirim',
+              status: localStatusLabel,
               jarak: distRound + 'm',
-              mapsUrl
+              mapsUrl,
+              message: isPulangTertunda ? pulangTertundaMsg : undefined
             });
-            showAlert('presensi-feedback', 'info', pendingMsg);
-            $('presensi-result-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            openPresensiSuccessPopup({
+              tipe: pendingRecord.tipe,
+              title: isPulangTertunda ? 'Presensi Pulang Tercatat' : undefined,
+              sub: isPulangTertunda ? pulangTertundaMsg : undefined,
+              jamDisplay: isPulangTertunda ? (jamShort + ' (' + formatTanggalID(pendingRecord.tanggal, false) + ')') : jamShort,
+              shift: pendingRecord.shift || '-'
+            });
+            showAlert('presensi-feedback', 'success', isPulangTertunda ? pulangTertundaMsg : popupTitle);
+            renderKeaktifanPresensi();
 
-            // 4. Jika online, langsung jalankan syncQueue() agar status berubah jadi "Terkirim" (tetap upload ke Drive)
+            // 4. Sinkronisasi otomatis di belakang layar (jika sinyal bagus langsung terkirim, jika jelek dicoba lagi otomatis)
             if (navigator.onLine) {
-              await syncQueue();
+              syncQueue();
             }
           } catch (err) {
             const msg = err && err.message ? err.message : 'Gagal menyimpan presensi di perangkat.';
             showAlert('presensi-feedback', 'error', msg);
             syncPresensiFlowUI();
+          }
+        }
+
+        // ============================================================
+        // KEAKTIFAN PRESENSI SEMUA USER (HARI INI & 1 BULAN)
+        // ============================================================
+        function getMergedPresensiRows() {
+          const map = new Map();
+          const makeKey = (tgl, nama) => normalizeDateYMD(tgl) + '|' + String(nama || '').trim().toLowerCase();
+
+          (state.sheets.presensi || []).forEach((r) => {
+            const tgl = normalizeDateYMD(pick(r, ['tanggal', 'date', 'tgl']));
+            const nama = String(pick(r, ['nama', 'pegawai', 'name'])).trim();
+            if (!tgl || !nama) return;
+            map.set(makeKey(tgl, nama), {
+              tanggal: tgl,
+              nama,
+              shift: String(pick(r, ['shift'], '')),
+              jamMasuk: normalizeTimeHHMM(pick(r, ['jamMasuk', 'masuk', 'waktuMasuk'])),
+              statusMasuk: String(pick(r, ['statusMasuk', 'status'], '')),
+              jamPulang: normalizeTimeHHMM(pick(r, ['jamPulang', 'pulang', 'waktuPulang'])),
+              statusPulang: String(pick(r, ['statusPulang'], '')),
+              keterangan: String(pick(r, ['keterangan', 'catatan', 'alasanPulangCepat'], ''))
+            });
+          });
+
+          // Gabungkan data lokal yang belum selesai terkirim agar tampilan langsung ter-update meski offline
+          (state.pendingLocalRows || []).forEach((item) => {
+            const tgl = normalizeDateYMD(item.tanggal || (item.waktuPresensi ? item.waktuPresensi.slice(0, 10) : ''));
+            const nama = String(item.nama || '').trim();
+            if (!tgl || !nama) return;
+            const k = makeKey(tgl, nama);
+            const existing = map.get(k) || {
+              tanggal: tgl,
+              nama,
+              shift: item.shift || '',
+              jamMasuk: '',
+              statusMasuk: '',
+              jamPulang: '',
+              statusPulang: '',
+              keterangan: ''
+            };
+            const jam = formatJamFromISO(item.waktuPresensi);
+            const tipe = String(item.tipe || 'MASUK').toUpperCase();
+            if (!existing.shift && item.shift) existing.shift = item.shift;
+            if (tipe === 'IJIN') {
+              if (!existing.jamMasuk) existing.jamMasuk = jam;
+              existing.statusMasuk = 'Ijin';
+              if (item.keterangan) existing.keterangan = '[IJIN] ' + item.keterangan;
+            } else if (tipe === 'MASUK') {
+              if (!existing.jamMasuk) {
+                existing.jamMasuk = jam;
+                const shInfo = findShiftForUserDate(nama, tgl);
+                const startParts = String((shInfo && shInfo.start) || '08:00').split(':').map(Number);
+                const jamParts = String(jam || '').split(':').map(Number);
+                const late = jamParts.length >= 2 && startParts.length >= 2 &&
+                  (jamParts[0] * 60 + jamParts[1]) > (startParts[0] * 60 + startParts[1]);
+                existing.statusMasuk = late ? 'Terlambat' : 'Tepat Waktu';
+              }
+              if (!existing.keterangan && item.keterangan) existing.keterangan = item.keterangan;
+            } else if (tipe === 'PULANG') {
+              if (!existing.jamPulang) {
+                existing.jamPulang = item.jamPulang || jam;
+                if (item.pulangTertunda || item.statusPulang === 'Telat Pulang') {
+                  existing.statusPulang = item.statusPulang || 'Telat Pulang';
+                } else {
+                  const shInfo = findShiftForUserDate(nama, tgl);
+                  const endParts = String((shInfo && shInfo.end) || '17:00').split(':').map(Number);
+                  const jamParts = String(jam || '').split(':').map(Number);
+                  const nowMin = jamParts.length >= 2 ? (jamParts[0] * 60 + jamParts[1]) : NaN;
+                  const endMin = endParts.length >= 2 ? (endParts[0] * 60 + endParts[1]) : NaN;
+                  const early = shInfo && shInfo.shift !== 'Libur' && !Number.isNaN(nowMin) && !Number.isNaN(endMin) && nowMin < endMin;
+                  const lateOut = shInfo && shInfo.shift !== 'Libur' && !Number.isNaN(nowMin) && !Number.isNaN(endMin) && nowMin > endMin + 30;
+                  existing.statusPulang = early ? 'Pulang Cepat' : (lateOut ? 'Telat Pulang' : 'Tepat Waktu');
+                }
+              }
+              if (item.keterangan && !existing.keterangan.includes('[Pulang Tertunda')) {
+                existing.keterangan = (existing.keterangan && !item.keterangan.includes(existing.keterangan))
+                  ? (existing.keterangan + ' | ' + item.keterangan)
+                  : item.keterangan;
+              }
+            }
+            map.set(k, existing);
+          });
+
+          return Array.from(map.values());
+        }
+
+        function toggleKeaktifanPresensi(forceShow) {
+          const card = $('keaktifan-presensi-card');
+          const btn = $('btn-toggle-keaktifan');
+          if (!card || !btn) return;
+          const nextVisible = typeof forceShow === 'boolean' ? forceShow : !state.keaktifan.visible;
+          state.keaktifan.visible = nextVisible;
+          card.classList.toggle('hidden', !nextVisible);
+          btn.setAttribute('aria-expanded', String(nextVisible));
+          btn.textContent = nextVisible ? 'Tutup Keaktifan Presensi' : 'Lihat Keaktifan Presensi';
+          if (nextVisible) {
+            renderKeaktifanPresensi();
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+
+        function setKeaktifanMode(mode) {
+          state.keaktifan.mode = mode === 'month' ? 'month' : 'today';
+          const btnToday = $('keaktifan-mode-today');
+          const btnMonth = $('keaktifan-mode-month');
+          const monthNav = $('keaktifan-month-nav');
+          const isMonth = state.keaktifan.mode === 'month';
+          if (btnToday) {
+            btnToday.classList.toggle('active', !isMonth);
+            btnToday.setAttribute('aria-selected', String(!isMonth));
+          }
+          if (btnMonth) {
+            btnMonth.classList.toggle('active', isMonth);
+            btnMonth.setAttribute('aria-selected', String(isMonth));
+          }
+          if (monthNav) monthNav.classList.toggle('hidden', !isMonth);
+          renderKeaktifanPresensi();
+        }
+
+        function shiftKeaktifanMonth(delta) {
+          let y = state.keaktifan.year;
+          let m = state.keaktifan.month + delta;
+          if (m < 0) { m = 11; y -= 1; }
+          if (m > 11) { m = 0; y += 1; }
+          state.keaktifan.year = y;
+          state.keaktifan.month = m;
+          renderKeaktifanPresensi();
+        }
+
+        function renderKeaktifanPresensi() {
+          const wrap = $('keaktifan-table-wrap');
+          const kpiRow = $('keaktifan-kpi-row');
+          const sub = $('keaktifan-subtitle');
+          const note = $('keaktifan-note');
+          const monthLabel = $('keaktifan-month-label');
+          if (!wrap || !kpiRow) return;
+
+          const emps = Array.isArray(state.employees) ? state.employees : [];
+          if (!emps.length) {
+            kpiRow.innerHTML = '';
+            wrap.innerHTML = '<div class="empty-state">Data pegawai belum tersedia.</div>';
+            if (note) note.textContent = '';
+            return;
+          }
+
+          const allRows = getMergedPresensiRows();
+          const isMonth = state.keaktifan.mode === 'month';
+
+          if (!isMonth) {
+            const today = todayYMD();
+            if (sub) sub.textContent = 'Keaktifan seluruh pegawai · ' + formatTanggalID(today, true);
+            const todayByName = new Map();
+            allRows.forEach((r) => {
+              if (r.tanggal === today) todayByName.set(r.nama.toLowerCase(), r);
+            });
+
+            let countHadir = 0;
+            let countTelat = 0;
+            let countIjin = 0;
+            let countBelum = 0;
+
+            const trs = emps.map((emp) => {
+              const nm = String(emp.nama || '').trim();
+              const bagian = String(emp.bagian || emp.role || '-').trim();
+              const shInfo = findShiftForUserDate(nm, today);
+              const shiftLabel = shInfo && shInfo.hasRecord ? shortShiftLabel(shInfo.shift) : '-';
+              const rec = todayByName.get(nm.toLowerCase()) || null;
+              const isLibur = shInfo && shInfo.hasRecord && shInfo.shift === 'Libur';
+
+              let jamMasuk = '-';
+              let jamPulang = '-';
+              let badgeHtml = '';
+
+              if (rec) {
+                const stLow = String(rec.statusMasuk || '').toLowerCase();
+                if (stLow.includes('ijin')) {
+                  countIjin++;
+                  jamMasuk = rec.jamMasuk || '-';
+                  jamPulang = '-';
+                  badgeHtml = '<span class="keaktifan-pill ijin">Ijin</span>';
+                } else if (rec.jamMasuk) {
+                  jamMasuk = rec.jamMasuk;
+                  jamPulang = rec.jamPulang || '-';
+                  if (stLow.includes('lambat') || stLow.includes('telat')) {
+                    countHadir++;
+                    countTelat++;
+                    badgeHtml = '<span class="keaktifan-pill telat">Terlambat</span>';
+                  } else {
+                    countHadir++;
+                    badgeHtml = '<span class="keaktifan-pill hadir">Hadir</span>';
+                  }
+                } else if (rec.jamPulang) {
+                  countHadir++;
+                  jamPulang = rec.jamPulang;
+                  badgeHtml = '<span class="keaktifan-pill hadir">Pulang</span>';
+                } else {
+                  if (!isLibur) countBelum++;
+                  badgeHtml = isLibur
+                    ? '<span class="keaktifan-pill libur">Libur</span>'
+                    : '<span class="keaktifan-pill belum">Belum</span>';
+                }
+              } else if (isLibur) {
+                badgeHtml = '<span class="keaktifan-pill libur">Libur</span>';
+              } else {
+                countBelum++;
+                badgeHtml = '<span class="keaktifan-pill belum">Belum</span>';
+              }
+
+              return (
+                '<tr>' +
+                  '<td><strong>' + esc(nm) + '</strong><span class="keaktifan-emp-sub">' + esc(bagian) + '</span></td>' +
+                  '<td>' + esc((rec && rec.shift ? shortShiftLabel(rec.shift) : shiftLabel) || '-') + '</td>' +
+                  '<td class="tabular">' + esc(jamMasuk) + '</td>' +
+                  '<td class="tabular">' + esc(jamPulang) + '</td>' +
+                  '<td>' + badgeHtml + '</td>' +
+                '</tr>'
+              );
+            }).join('');
+
+            kpiRow.innerHTML =
+              '<div class="keaktifan-kpi ok"><div class="keaktifan-kpi-num">' + countHadir + '</div><div class="keaktifan-kpi-label">Hadir</div></div>' +
+              '<div class="keaktifan-kpi warn"><div class="keaktifan-kpi-num">' + countTelat + '</div><div class="keaktifan-kpi-label">Terlambat</div></div>' +
+              '<div class="keaktifan-kpi blue"><div class="keaktifan-kpi-num">' + countIjin + '</div><div class="keaktifan-kpi-label">Ijin</div></div>' +
+              '<div class="keaktifan-kpi err"><div class="keaktifan-kpi-num">' + countBelum + '</div><div class="keaktifan-kpi-label">Belum Absen</div></div>';
+
+            wrap.innerHTML =
+              '<div class="table-scroll">' +
+                '<table class="data-table">' +
+                  '<thead><tr>' +
+                    '<th>Pegawai</th>' +
+                    '<th>Jadwal</th>' +
+                    '<th>Masuk</th>' +
+                    '<th>Pulang</th>' +
+                    '<th>Status</th>' +
+                  '</tr></thead>' +
+                  '<tbody>' + trs + '</tbody>' +
+                '</table>' +
+              '</div>';
+            if (note) note.textContent = 'Menampilkan ' + emps.length + ' pegawai terdaftar.';
+            return;
+          }
+
+          // Mode 1 Bulan
+          const y = state.keaktifan.year;
+          const m = state.keaktifan.month;
+          const ymPrefix = y + '-' + String(m + 1).padStart(2, '0');
+          const mTitle = BULAN_PANJANG_ID[m] + ' ' + y;
+          if (monthLabel) monthLabel.textContent = mTitle;
+          if (sub) sub.textContent = 'Rekap keaktifan seluruh pegawai · ' + mTitle;
+
+          const monthRows = allRows.filter((r) => r.tanggal.slice(0, 7) === ymPrefix);
+          const daysInMonth = new Date(y, m + 1, 0).getDate();
+          const now = new Date();
+          const isCurrentMonth = y === now.getFullYear() && m === now.getMonth();
+          const maxEvalDay = isCurrentMonth ? now.getDate() : ((y > now.getFullYear() || (y === now.getFullYear() && m > now.getMonth())) ? 0 : daysInMonth);
+
+          let totalHadirAll = 0;
+          let totalTelatAll = 0;
+          let totalIjinAll = 0;
+          let pctSum = 0;
+          let pctCount = 0;
+
+          const stats = emps.map((emp) => {
+            const nm = String(emp.nama || '').trim();
+            const nmLow = nm.toLowerCase();
+            const bagian = String(emp.bagian || emp.role || '-').trim();
+            const empRows = monthRows.filter((r) => r.nama.toLowerCase() === nmLow);
+
+            let hadir = 0;
+            let tepat = 0;
+            let telat = 0;
+            let pCepat = 0;
+            let ijin = 0;
+
+            empRows.forEach((r) => {
+              const stM = String(r.statusMasuk || '').toLowerCase();
+              const stP = String(r.statusPulang || '').toLowerCase();
+              if (stM.includes('ijin')) {
+                ijin++;
+              } else if (r.jamMasuk || r.jamPulang) {
+                hadir++;
+                if (stM.includes('lambat') || stM.includes('telat')) telat++;
+                else tepat++;
+              }
+              if (stP.includes('cepat')) pCepat++;
+            });
+
+            // Hitung hari kerja wajib (bukan Libur) sampai hari ini / akhir bulan
+            let hariKerja = 0;
+            for (let d = 1; d <= maxEvalDay; d++) {
+              const ymd = ymPrefix + '-' + String(d).padStart(2, '0');
+              const sh = findShiftForUserDate(nm, ymd);
+              if (!(sh && sh.hasRecord && sh.shift === 'Libur')) hariKerja++;
+            }
+
+            const pct = hariKerja > 0 ? Math.min(100, Math.round((hadir / hariKerja) * 100)) : 0;
+            totalHadirAll += hadir;
+            totalTelatAll += telat;
+            totalIjinAll += ijin;
+            if (hariKerja > 0) {
+              pctSum += pct;
+              pctCount++;
+            }
+            return { nm, bagian, hadir, tepat, telat, pCepat, ijin, hariKerja, pct };
+          }).sort((a, b) => b.pct - a.pct || b.hadir - a.hadir || a.nm.localeCompare(b.nm));
+
+          const avgPct = pctCount > 0 ? Math.round(pctSum / pctCount) : 0;
+          kpiRow.innerHTML =
+            '<div class="keaktifan-kpi ok"><div class="keaktifan-kpi-num">' + totalHadirAll + '</div><div class="keaktifan-kpi-label">Total Hadir</div></div>' +
+            '<div class="keaktifan-kpi warn"><div class="keaktifan-kpi-num">' + totalTelatAll + '</div><div class="keaktifan-kpi-label">Terlambat</div></div>' +
+            '<div class="keaktifan-kpi blue"><div class="keaktifan-kpi-num">' + totalIjinAll + '</div><div class="keaktifan-kpi-label">Ijin</div></div>' +
+            '<div class="keaktifan-kpi"><div class="keaktifan-kpi-num">' + avgPct + '%</div><div class="keaktifan-kpi-label">Rata-rata</div></div>';
+
+          const trs = stats.map((s) => {
+            const barClass = s.pct >= 80 ? '' : (s.pct >= 50 ? ' mid' : ' low');
+            return (
+              '<tr>' +
+                '<td><strong>' + esc(s.nm) + '</strong><span class="keaktifan-emp-sub">' + esc(s.bagian) + '</span></td>' +
+                '<td class="tabular"><strong>' + s.hadir + '</strong>' + (s.hariKerja > 0 ? '/' + s.hariKerja : '') + '</td>' +
+                '<td class="tabular">' + s.tepat + '</td>' +
+                '<td class="tabular">' + s.telat + '</td>' +
+                '<td class="tabular">' + s.ijin + '</td>' +
+                '<td class="tabular">' +
+                  '<div class="keaktifan-bar-wrap">' +
+                    '<div class="keaktifan-bar-track"><div class="keaktifan-bar-fill' + barClass + '" style="width:' + s.pct + '%"></div></div>' +
+                    '<span style="font-size:12px;font-weight:700;min-width:34px;text-align:right">' + s.pct + '%</span>' +
+                  '</div>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          wrap.innerHTML =
+            '<div class="table-scroll">' +
+              '<table class="data-table">' +
+                '<thead><tr>' +
+                  '<th>Pegawai</th>' +
+                  '<th>Hadir</th>' +
+                  '<th>Tepat</th>' +
+                  '<th>Telat</th>' +
+                  '<th>Ijin</th>' +
+                  '<th>Keaktifan</th>' +
+                '</tr></thead>' +
+                '<tbody>' + trs + '</tbody>' +
+              '</table>' +
+            '</div>';
+          if (note) {
+            note.textContent = maxEvalDay > 0
+              ? 'Persentase dihitung dari jumlah kehadiran dibagi hari kerja (selain Libur) pada ' + mTitle + (isCurrentMonth ? ' s.d. hari ini.' : '.')
+              : 'Belum ada hari kerja berjalan pada ' + mTitle + '.';
           }
         }
 
@@ -11639,6 +13405,61 @@ function doPost(e) {
             });
           }
 
+          // Presensi Success Popup Modal
+          if ($('btn-presensi-popup-ok')) $('btn-presensi-popup-ok').addEventListener('click', closePresensiSuccessPopup);
+          if ($('presensi-success-modal')) {
+            $('presensi-success-modal').addEventListener('click', (e) => {
+              if (e.target === $('presensi-success-modal')) closePresensiSuccessPopup();
+            });
+          }
+
+          // Pulang Tertunda Popup Modal & Banner Button
+          if ($('btn-pulang-tertunda-go')) {
+            $('btn-pulang-tertunda-go').addEventListener('click', goToPulangTertundaForm);
+          }
+          if ($('btn-banner-pulang-tertunda')) {
+            $('btn-banner-pulang-tertunda').addEventListener('click', goToPulangTertundaForm);
+          }
+          if ($('pulang-tertunda-modal')) {
+            $('pulang-tertunda-modal').addEventListener('click', (e) => {
+              if (e.target === $('pulang-tertunda-modal')) closePulangTertundaPopup();
+            });
+          }
+
+          // Sudah Presensi Hari Ini Popup Modal
+          if ($('btn-sudah-presensi-ok')) $('btn-sudah-presensi-ok').addEventListener('click', closeSudahPresensiPopup);
+          if ($('sudah-presensi-modal')) {
+            $('sudah-presensi-modal').addEventListener('click', (e) => {
+              if (e.target === $('sudah-presensi-modal')) closeSudahPresensiPopup();
+            });
+          }
+
+          // Keaktifan Presensi Toggle & Controls
+          if ($('btn-toggle-keaktifan')) $('btn-toggle-keaktifan').addEventListener('click', () => toggleKeaktifanPresensi());
+          if ($('keaktifan-mode-today')) $('keaktifan-mode-today').addEventListener('click', () => setKeaktifanMode('today'));
+          if ($('keaktifan-mode-month')) $('keaktifan-mode-month').addEventListener('click', () => setKeaktifanMode('month'));
+          if ($('keaktifan-prev-month')) $('keaktifan-prev-month').addEventListener('click', () => shiftKeaktifanMonth(-1));
+          if ($('keaktifan-next-month')) $('keaktifan-next-month').addEventListener('click', () => shiftKeaktifanMonth(1));
+          if ($('btn-refresh-keaktifan')) {
+            $('btn-refresh-keaktifan').addEventListener('click', async () => {
+              const btn = $('btn-refresh-keaktifan');
+              btn.disabled = true;
+              btn.textContent = 'Memuat...';
+              try {
+                await syncQueue();
+                const rows = await loadSheetData('Presensi');
+                if (Array.isArray(rows)) state.sheets.presensi = rows;
+                await updatePendingBadge();
+                renderKeaktifanPresensi();
+              } catch (_) {
+                renderKeaktifanPresensi();
+              } finally {
+                btn.disabled = false;
+                btn.textContent = 'Muat Ulang';
+              }
+            });
+          }
+
           // Cuti & Tukar Jadwal
           if ($('cuti-mode-cuti')) $('cuti-mode-cuti').addEventListener('click', () => setCutiSubMode('cuti'));
           if ($('cuti-mode-tukar')) $('cuti-mode-tukar').addEventListener('click', () => setCutiSubMode('tukar'));
@@ -11870,23 +13691,5 @@ function doPost(e) {
         init();
       })();
     </script>
-
-    <!-- MODAL LIHAT FOTO PRESENSI (DARI PENYIMPANAN APLIKASI) -->
-    <div id="photo-viewer-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="photo-viewer-title">
-      <div class="photo-modal-card">
-        <div class="section-head" style="margin-bottom:4px">
-          <div>
-            <h3 id="photo-viewer-title" class="card-title" style="margin:0;font-size:17px">Foto Presensi</h3>
-            <p id="photo-viewer-sub" class="helper-text" style="margin:2px 0 0">Tersimpan di aplikasi.</p>
-          </div>
-          <button id="btn-photo-modal-close-top" type="button" class="ios-banner-close" aria-label="Tutup">&times;</button>
-        </div>
-        <img id="photo-viewer-img" class="photo-modal-img" alt="Foto bukti presensi" />
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-          <a id="photo-viewer-drive" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm-inline hidden">Buka di Drive</a>
-          <button id="btn-photo-modal-close" type="button" class="btn btn-purple btn-sm-inline">Tutup</button>
-        </div>
-      </div>
-    </div>
   </body>
 </html>

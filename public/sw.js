@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'nawasena-shell-v7';
+const CACHE_VERSION = 'nawasena-shell-v11';
 const APP_SHELL_URLS = [
   '/',
   '/index.html',
